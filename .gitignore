@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+node_modules/
+.next/
+.venv/
+coverage/results.csv
+coverage/summary.txt

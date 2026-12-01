@@ -1,0 +1,37 @@
+# startup-intel
+
+Know the startup before you apply. A free, open-source, India-first tool that turns
+any startup job link into a sourced company brief and an honest application guide.
+
+## Principles
+
+- **Every fact has a source, a date and a label:** Verified, Reported, Estimate or Unavailable.
+- **The AI is never the source.** It only extracts from cited text, and a code check rejects
+  any value that does not appear in the quoted source.
+- **Application help never invents skills, experience or achievements.** It can reorder,
+  reword or emphasise what is already in your resume; anything new is asked as a question.
+- **Legal sources only:** public ATS job board APIs, government registries, news RSS and
+  companies' own sites. No crawling of LinkedIn, Naukri, Crunchbase, Glassdoor or AmbitionBox.
+- **Resumes stay in your browser.**
+
+## Status
+
+Week 1: data coverage test. `coverage/probe_ats.py` checks how many of 100 Bengaluru
+startups publish jobs on a public ATS board (Greenhouse, Lever, Ashby and others).
+Run it locally with `cd coverage && python probe_ats.py`, or from the Actions tab.
+
+## Planned stack
+
+| Layer | Choice |
+|---|---|
+| Web app | Next.js on a free host |
+| Fetchers | Python, scheduled by GitHub Actions |
+| Database | Postgres (Supabase free tier) |
+| AI extraction | A free Gemini or Groq API tier, cached briefs |
+| Browser extension | Manifest V3, reads only the job page you have open |
+
+See [docs/trust-model.md](docs/trust-model.md) for the labelling rules.
+
+## Licence
+
+Code: MIT. Dataset (when published): CC BY 4.0.
