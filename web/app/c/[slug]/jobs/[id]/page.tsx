@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getJob } from "@/lib/db";
 import { Label } from "../../../../Label";
 import { highlights, resumeTips } from "./advice";
+import ResumeMatch from "./ResumeMatch";
 
 export const revalidate = 600;
 
@@ -100,6 +101,8 @@ export default async function JobPage({ params }: Props) {
               <Label label="verified" /> Taken from the posting. Tap a skill to see the exact words it came from.
             </p>
           </section>
+
+          <ResumeMatch skills={a.skills} />
 
           <section>
             <h2>What you could highlight in your resume</h2>
