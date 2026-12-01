@@ -4,14 +4,44 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
+import urllib.error
 import urllib.request
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+API = "https://generativelanguage.googleapis.com/v1beta"
+URL = API + "/models/{model}:generateContent"
+
+
+def _version_key(name: str) -> tuple:
+    return tuple(int(n) for n in re.findall(r"\d+", name.split("-")[1])) if "-" in name else ()
+
+
+def pick_model() -> str:
+    """Use GEMINI_MODEL if set; otherwise ask the API for the newest stable
+    'flash' model that supports generateContent. Model names change often."""
+    if os.environ.get("GEMINI_MODEL"):
+        return os.environ["GEMINI_MODEL"]
+    req = urllib.request.Request(API + "/models?pageSize=200",
+                                 headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        models = json.loads(r.read()).get("models", [])
+    names = [m["name"].removeprefix("models/") for m in models
+             if "generateContent" in m.get("supportedGenerationMethods", [])]
+    stable = [n for n in names if re.fullmatch(r"gemini-[\d.]+-flash", n)]
+    if not stable:
+        raise RuntimeError(f"no stable flash model found among: {', '.join(names[:20])}")
+    return max(stable, key=_version_key)
+
+
+MODEL = "unselected"
 
 
 def generate_json(prompt: str, schema: dict, tries: int = 3) -> dict:
+    global MODEL
+    if MODEL == "unselected":
+        MODEL = pick_model()
+        print(f"using Gemini model {MODEL}")
     body = json.dumps({
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "responseSchema": schema},
