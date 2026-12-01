@@ -1,19 +1,30 @@
 // Read-only access to Supabase through its REST API, using the public anon key.
 // Row-level security makes every table read-only to this key.
 
-const URL = process.env.SUPABASE_URL;
-const KEY = process.env.SUPABASE_ANON_KEY;
+const URL = process.env.SUPABASE_URL?.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+const KEY = process.env.SUPABASE_ANON_KEY?.trim();
 const REVALIDATE = 3600; // rebuild a page at most once an hour
 
 export const configured = Boolean(URL && KEY);
 
+// The project URL looks like https://abcdefgh.supabase.co, not a dashboard link.
+export const configProblem: string | null = !configured
+  ? "SUPABASE_URL and SUPABASE_ANON_KEY are not set."
+  : !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(URL!) && !URL!.startsWith("http://127.0.0.1")
+    ? `SUPABASE_URL should look like https://<project-ref>.supabase.co, but it is "${URL}".`
+    : null;
+
 async function get<T>(path: string): Promise<T[]> {
-  if (!configured) return [];
+  if (configProblem) throw new Error(configProblem);
   const res = await fetch(`${URL}/rest/v1/${path}`, {
     headers: { apikey: KEY!, Authorization: `Bearer ${KEY}` },
     next: { revalidate: REVALIDATE },
   });
-  if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
+  const type = res.headers.get("content-type") ?? "";
+  if (!res.ok || !type.includes("json")) {
+    const body = (await res.text()).slice(0, 200);
+    throw new Error(`Supabase returned ${res.status} ${type || "no content type"} for ${path.split("?")[0]}: ${body}`);
+  }
   return res.json();
 }
 
