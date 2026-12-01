@@ -75,8 +75,12 @@ def _name_in(name: str, quote: str) -> bool:
     return n in quote or (len(n) > 2 and n.endswith("s") and n[:-1] in quote)
 
 
-def check_claim(claim: Claim, source_text: str | None = None) -> Claim:
-    """Raise ClaimRejected unless the claim obeys the trust rules."""
+def check_claim(claim: Claim, source_text: str | None = None, subject: str | None = None) -> Claim:
+    """Raise ClaimRejected unless the claim obeys the trust rules.
+
+    `subject` is the company's own name. It may appear in a value without
+    being in the quote ('Razorpay provides ...'), since the claim is about it.
+    """
     if claim.label not in LABELS:
         raise ClaimRejected(f"unknown label {claim.label!r}")
 
@@ -103,7 +107,8 @@ def check_claim(claim: Claim, source_text: str | None = None) -> Claim:
 
     numbers, names = tokens_to_check(claim.value)
     missing = [n for n in numbers if not re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", quote)]
-    missing += [n for n in names if not _name_in(n, quote)]
+    subj = _norm(subject) if subject else None
+    missing += [n for n in names if not _name_in(n, quote) and _norm(n) != subj]
     if missing:
         raise ClaimRejected(f"not found in the quote: {', '.join(missing)}")
     return claim

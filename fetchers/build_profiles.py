@@ -68,7 +68,7 @@ def main(only: list[str]) -> int:
                 print(f"FAIL {c['name']}: {e}")
                 continue
             kept, rejected = [], []
-            for claim, reason in to_claims(c["slug"], pages, result, gemini.MODEL):
+            for claim, reason in to_claims(c["slug"], pages, result, gemini.MODEL, c["name"]):
                 (kept.append(claim) if claim else rejected.append(reason))
             save(db, row[0], kept, dict(pages))
             facts = sum(1 for k in kept if k.label != "unavailable")

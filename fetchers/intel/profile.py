@@ -44,7 +44,7 @@ Fields:
 {docs}"""
 
 
-def to_claims(company_slug: str, pages: list[tuple[str, str]], result: dict, model: str):
+def to_claims(company_slug: str, pages: list[tuple[str, str]], result: dict, model: str, company_name: str | None = None):
     """Yield (claim, rejection_reason or None) for each extracted item, plus
     an 'unavailable' claim for each field with nothing accepted."""
     for field in FIELDS:
@@ -59,7 +59,7 @@ def to_claims(company_slug: str, pages: list[tuple[str, str]], result: dict, mod
                           label="verified", extraction_method=f"llm:{model}", source_url=url,
                           source_name="Company website", quote=(item.get("quote") or "").strip())
             try:
-                check_claim(claim, text)
+                check_claim(claim, text, subject=company_name)
                 accepted += 1
                 yield claim, None
             except ClaimRejected as e:

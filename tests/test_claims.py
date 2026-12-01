@@ -89,3 +89,13 @@ def test_freshness():
 def test_plural_and_trailing_punctuation_of_names():
     c = reported("Stocks, ETFs and IPOs.", "invest in stocks, ETF and IPO offerings")
     assert check_claim(c)
+
+
+def test_subject_name_allowed_without_quote():
+    c = reported("Nexora sells billing software", "builds billing software for small businesses")
+    with pytest.raises(ClaimRejected):
+        check_claim(c)
+    assert check_claim(c, subject="Nexora")
+    other = reported("Nexora and Zoho sell billing software", "billing software")
+    with pytest.raises(ClaimRejected, match="Zoho"):
+        check_claim(other, subject="Nexora")
