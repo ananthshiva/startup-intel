@@ -1,5 +1,6 @@
 import { listCompanies } from "@/lib/db";
 import { Legend } from "./Label";
+import { CompanyList } from "./CompanyList";
 
 export const revalidate = 600;
 
@@ -13,22 +14,33 @@ export default async function Home() {
     problem = e instanceof Error ? e.message : String(e);
     console.error("Could not load companies:", problem);
   }
+  const items = companies.map((c) => ({ slug: c.slug, name: c.name, website: c.website, roles: c.jobs?.[0]?.count ?? 0 }));
+  const roles = items.reduce((n, c) => n + c.roles, 0);
   return (
     <>
       <h1>Startups that are hiring</h1>
       <p className="lead">
         Independent, sourced briefs on startups, with every open role linking to its original application page.
       </p>
+      {!problem && (
+        <div className="stats">
+          <div className="stat">
+            <strong>{items.length}</strong>
+            <span>companies</span>
+          </div>
+          <div className="stat">
+            <strong>{roles.toLocaleString("en-IN")}</strong>
+            <span>open roles</span>
+          </div>
+          <div className="stat">
+            <strong>Daily</strong>
+            <span>job boards re-checked</span>
+          </div>
+        </div>
+      )}
       <Legend />
       {problem && <p className="warn">Couldn&apos;t load companies from the database. {problem}</p>}
-      <ul className="companies">
-        {companies.map((c) => (
-          <li key={c.slug}>
-            <a href={`/c/${c.slug}`}>{c.name}</a>
-            <span className="muted"> · {c.jobs?.[0]?.count ?? 0} open roles</span>
-          </li>
-        ))}
-      </ul>
+      <CompanyList companies={items} />
     </>
   );
 }
