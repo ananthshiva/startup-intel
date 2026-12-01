@@ -116,3 +116,11 @@ def venture_text(founder: str, v: dict) -> str:
     else:
         bits.append("no outcome recorded")
     return bits[0] + (" (" + "; ".join(bits[1:]) + ")" if len(bits) > 1 else "")
+
+
+def countries(qid: str) -> set[str]:
+    """QIDs of the item's country and of its headquarters' country."""
+    rows = sparql(f"""SELECT DISTINCT ?c WHERE {{
+      {{ wd:{qid} wdt:P17 ?c }} UNION {{ wd:{qid} wdt:P159 ?h . ?h wdt:P17 ?c }}
+    }}""")
+    return {r["c"].rsplit("/", 1)[1] for r in rows}

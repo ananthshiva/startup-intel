@@ -121,7 +121,7 @@ export async function getJob(slug: string, id: string) {
 export type RequestStatus = {
   company_name: string;
   role_title: string | null;
-  status: "pending" | "added" | "exists" | "no_website" | "failed";
+  status: "pending" | "added" | "exists" | "no_website" | "not_a_fit" | "failed";
   company_slug: string | null;
   role_job_id: number | null;
   note: string | null;

@@ -4,9 +4,12 @@ For each pending request:
   1. find the company's own website (given on the form, else Wikidata's
      official-website property for an item with the same name),
   2. if a company with that website or name is already covered, point to it,
-  3. otherwise probe the website for its careers page and public job board,
+  3. check it is a startup that fits (turned away only on clear public
+     evidence: listed, dissolved, founded over 20 years ago, 10,000+ staff,
+     or based outside India with no roles in India),
+  4. otherwise probe the website for its careers page and public job board,
      add a row to data/companies.csv, sync its jobs and build its brief,
-  4. look for the requested role among its jobs.
+  5. look for the requested role among its jobs.
 It never fetches the posting URL the request came from (often LinkedIn or
 Naukri); only the company's own site, job board APIs and Wikidata.
 
@@ -17,6 +20,7 @@ The workflow then commits data/companies.csv.
 from __future__ import annotations
 
 import csv
+import datetime
 import json
 import os
 import sys
@@ -31,7 +35,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(ROOT / "expansion"))
 import build_profiles  # noqa: E402
 import fetch_jobs  # noqa: E402
-from intel.requests import FETCHABLE, base_domain, best_role, norm_name, slugify, usable_website  # noqa: E402
+from intel import wikidata  # noqa: E402
+from intel.requests import FETCHABLE, base_domain, best_role, fit_check, norm_name, slugify, usable_website  # noqa: E402
 
 CSV = ROOT / "data/companies.csv"
 UA = "startup-intel/0.1 (open-source research project)"
@@ -106,6 +111,19 @@ def process(db, req) -> None:
     probe = probe_expansion.probe({"name": name, "website": site})
     if probe.get("reachable") != "yes":
         return finish(db, rid, "no_website", note=f"{site} didn't respond to us, so we couldn't confirm it's {name}'s site.")
+
+    # Is it a startup that fits? Wikidata is matched by official website, not name.
+    facts, where = None, set()
+    try:
+        items = wikidata.find_item(site)
+        if len(items) == 1:
+            facts, where = wikidata.company_facts(items[0]), wikidata.countries(items[0])
+    except Exception as e:  # noqa: BLE001
+        print(f"wikidata facts failed for {site}: {e}")
+    india_jobs = int(probe.get("bengaluru_jobs") or 0)
+    fits, why = fit_check(facts, where, india_jobs, site, datetime.date.today().year)
+    if not fits:
+        return finish(db, rid, "not_a_fit", note=why)
 
     slug = slugify(name, {c["slug"] for c in rows})
     ats = probe.get("ats") if probe.get("ats") in FETCHABLE and probe.get("api_confirmed") == "yes" else ""

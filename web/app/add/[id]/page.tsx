@@ -8,7 +8,18 @@ export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ id: string }> };
 
 export default async function RequestPage({ params }: Props) {
-  const r = await getRequest((await params).id);
+  let r;
+  try {
+    r = await getRequest((await params).id);
+  } catch (e) {
+    console.error(e);
+    return (
+      <article>
+        <h1>We can&apos;t show this request right now</h1>
+        <p className="muted">The request list isn&apos;t reachable. Please try again in a few minutes.</p>
+      </article>
+    );
+  }
   if (!r) notFound();
   const brief = r.company_slug ? `/c/${r.company_slug}` : null;
   const role = brief && r.role_job_id ? `${brief}/jobs/${r.role_job_id}` : null;
@@ -49,6 +60,16 @@ export default async function RequestPage({ params }: Props) {
             <h2>We couldn&apos;t find the company&apos;s website</h2>
             <p>{r.note ?? "Without its own website we can't build a sourced brief."} You can add it again with the website filled in.</p>
             <a className="button" href={`/add?company=${encodeURIComponent(r.company_name)}&title=${encodeURIComponent(r.role_title ?? "")}`}>Try again with the website</a>
+          </>
+        )}
+        {r.status === "not_a_fit" && (
+          <>
+            <h2>This doesn&apos;t look like a startup we cover</h2>
+            <p>{r.note}</p>
+            <p className="muted small">
+              startup-intel covers young, independent companies based in India or hiring here. If this record is wrong,
+              tell us on GitHub.
+            </p>
           </>
         )}
         {r.status === "failed" && (
