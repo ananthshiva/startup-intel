@@ -1,0 +1,19 @@
+name: Fetch news
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 0 * * *"   # daily, 6:15 AM IST
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r fetchers/requirements.txt
+      - name: Pull headlines from Google News RSS
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: python fetchers/fetch_news.py
