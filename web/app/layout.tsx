@@ -28,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className="tag">Know the startup before you apply</span>
             <nav className="nav">
               <a href="/">Companies</a>
+              <a href="/resume">Your resume</a>
               <a href="https://github.com/ananthshiva/startup-intel">GitHub</a>
             </nav>
           </div>
