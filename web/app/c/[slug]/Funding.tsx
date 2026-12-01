@@ -52,14 +52,36 @@ const roundDate = (c: Claim) => c.sources?.published_at ?? c.created_at;
 export default function FundingAndFounders({ claims }: { claims: Claim[] }) {
   const f = (field: string) => claims.filter((c) => c.field === field && c.label !== "unavailable" && c.value);
 
-  // Funding rounds: the same round is reported by many outlets, so group by text.
+  // Funding rounds: one round is reported by many outlets with different
+  // wording ("$900m", "$900 Mn", "₹8,550 crore"). Group headlines from the
+  // same month that name the same investors (or none) into one round, and
+  // show the most detailed headline as its representative.
   const rounds = f("funding_round");
-  const grouped = new Map<string, Claim[]>();
-  for (const c of rounds) grouped.set(c.value!, [...(grouped.get(c.value!) ?? []), c]);
-  const groups = [...grouped.values()]
-    .map((cs) => cs.sort((a, b) => roundDate(a).localeCompare(roundDate(b))))
+  const month = (c: Claim) => roundDate(c).slice(0, 7);
+  const investorsOf = (c: Claim) => norm(c.value!.split(" · ")[1] ?? "");
+  const detail = (c: Claim) =>
+    (/^(Pre-seed|Seed|Pre-Series A|Series [A-H]|Pre-IPO|Debt|Bridge)/.test(c.value!) ? 2 : 0) +
+    (/\d/.test(c.value!.split(" · ")[0]) ? 1 : 0);
+  const buckets = new Map<string, Claim[]>();
+  for (const c of rounds.filter((c) => !/^(In talks|IPO):/.test(c.value!))) {
+    const key = `${month(c)}|${investorsOf(c)}`;
+    buckets.set(key, [...(buckets.get(key) ?? []), c]);
+  }
+  // Headlines naming no investor join a same-month round that names one.
+  for (const [key, cs] of [...buckets]) {
+    const [m, inv] = key.split("|");
+    if (inv) continue;
+    const target = [...buckets.keys()].find((k) => k.startsWith(m + "|") && k !== key);
+    if (target) {
+      buckets.set(target, [...buckets.get(target)!, ...cs]);
+      buckets.delete(key);
+    }
+  }
+  const raised = [...buckets.values()]
+    .map((cs) => [...cs].sort((a, b) => detail(b) - detail(a) || roundDate(a).localeCompare(roundDate(b))))
     .sort((a, b) => roundDate(b[0]).localeCompare(roundDate(a[0])));
-  const raised = groups.filter((g) => !/^(In talks|IPO):/.test(g[0].value!));
+  const firstReported = (g: Claim[]) => g.map(roundDate).sort()[0];
+
   // Plans and talks are reported again and again; show one line per kind.
   const planClaims = (prefix: string) =>
     rounds.filter((c) => c.value!.startsWith(prefix)).sort((a, b) => roundDate(b).localeCompare(roundDate(a)));
@@ -155,7 +177,7 @@ export default function FundingAndFounders({ claims }: { claims: Claim[] }) {
               <Label label="reported" /> {g[0].value}
               <span className="muted small">
                 {" "}
-                · first reported {fmt(roundDate(g[0]))}
+                · first reported {fmt(firstReported(g))}
                 {g.length > 1 ? ` · ${g.length} headlines` : ""}
               </span>
               <Src c={g[0]} />
