@@ -1,0 +1,54 @@
+name: Expand startup list
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["expansion/candidates.csv", "expansion/probe_expansion.py"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python expansion/probe_expansion.py expansion/candidates.csv part-${{ matrix.shard }}.csv ${{ matrix.shard }} 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: part-${{ matrix.shard }}.csv
+  merge:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - name: Merge shards and commit results
+        run: |
+          python - <<'PY'
+          import csv, glob
+          rows = []
+          for p in sorted(glob.glob("parts/part-*.csv")):
+              rows += list(csv.DictReader(open(p, encoding="utf-8")))
+          order = {r["name"]: i for i, r in enumerate(csv.DictReader(open("expansion/candidates.csv", encoding="utf-8")))}
+          rows.sort(key=lambda r: order.get(r["name"], 1e9))
+          with open("expansion/results.csv", "w", newline="", encoding="utf-8") as f:
+              w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+          print(len(rows), "rows")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add expansion/results.csv
+          git commit -m "Probe results for the expansion list" || echo "no changes"
+          git push

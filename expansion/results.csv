@@ -1,0 +1,614 @@
+name,website,city,sector,reachable,final_url,careers_url,ats,slug,board_url,api_confirmed,open_jobs,bengaluru_jobs,schema_jobposting,all_ats_seen,confidence,notes
+Razorpay,razorpay.com,Bengaluru,,yes,https://razorpay.com/us/,https://razorpay.com/careers/,greenhouse,razorpaysoftwareprivatelimited,https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited,yes,21,16,,greenhouse:razorpaysoftwareprivatelimited,high,
+CRED,cred.club,Bengaluru,,yes,https://cred.club,https://careers.cred.club/openings,lever,cred,https://jobs.lever.co/cred,yes,12,9,,lever:cred,high,
+Zepto,zeptonow.com,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 202)
+Swiggy,swiggy.com,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Meesho,meesho.com,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Groww,groww.in,Bengaluru,,yes,https://groww.in,https://groww.in/careers,greenhouse,groww,https://job-boards.greenhouse.io/groww,yes,9,8,,greenhouse:groww,high,
+PhonePe,phonepe.com,Bengaluru,,yes,https://www.phonepe.com/,https://www.phonepe.com/careers/,,,,,,,,,high,
+Udaan,udaan.com,Bengaluru,,yes,https://udaan.com,https://udaan.com/careers/,,,,,,,,,high,
+Rapido,rapido.bike,Bengaluru,,yes,https://rapido.bike,https://rapido.bike/Careers,darwinbox,rapido,https://rapido.darwinbox.in/ms/candidate/careers,,,,,darwinbox:rapido,high,
+Licious,licious.in,Bengaluru,,yes,https://www.licious.in:443/,https://www.licious.in:443/careers,,,,,,,,,high,
+Dunzo,dunzo.com,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Jupiter,jupiter.money,Bengaluru,,yes,https://jupiter.money,https://jupiter.money/careers/,keka,jupiter,https://jupiter.keka.com/careers,,,,,keka:jupiter,high,
+Fi,fi.money,Bengaluru,,yes,https://fi.money,https://fi.money/careers,lever,epifi,https://jobs.lever.co/epifi,yes,0,0,,lever:epifi,high,
+Slice,sliceit.com,Bengaluru,,yes,https://slice.bank.in/,https://slice.bank.in/careers,greenhouse,slice,https://job-boards.greenhouse.io/slice,yes,20,0,,,medium,slug guess; board name 'Slice'
+Khatabook,khatabook.com,Bengaluru,,yes,https://khatabook.com,https://khatabook.com/hiring/,,,,,,,,,high,
+Jar,myjar.app,Bengaluru,,yes,https://www.myjar.app/,https://www.myjar.app/careers,,,,,,,,,high,
+Smallcase,smallcase.com,Bengaluru,,yes,https://www.smallcase.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Zerodha,zerodha.com,Bengaluru,,yes,https://zerodha.com,https://careers.zerodha.com/,,,,,,,,,high,
+Chargebee,chargebee.com,Bengaluru,,yes,https://www.chargebee.com:443/,https://www.chargebee.com:443/company/careers/,,,,,,,,,high,
+Freshworks,freshworks.com,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Postman,postman.com,Bengaluru,,yes,https://www.postman.com/,https://www.postman.com/company/careers/,,,,,,,,,high,
+BrowserStack,browserstack.com,Bengaluru,,yes,https://www.browserstack.com:443/,https://www.browserstack.com:443/careers,workday,browserstack,,,,,,workday:browserstack,high,
+Hasura,hasura.io,Bengaluru,,yes,https://hasura.io,https://promptql.io/careers,,,,,,,,,high,
+Setu,setu.co,Bengaluru,,yes,https://setu.co,https://setu.co/careers,turbohire,pinelabsgroup,,,,,,turbohire:pinelabsgroup,high,
+M2P Fintech,m2pfintech.com,Bengaluru,,yes,https://m2pfintech.com,https://careers.m2pfintech.com/,,,,,,,,,high,
+Juspay,juspay.in,Bengaluru,,yes,https://juspay.io/us,https://juspay.io/careers,,,,,,,,,high,
+Open,open.money,Bengaluru,,yes,https://open.money,https://open.money/company/careers,keka,openfinancial,https://openfinancial.keka.com/careers,,,,,keka:openfinancial,high,
+Niyo,goniyo.com,Bengaluru,,yes,https://goniyo.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Fampay,famapp.in,Bengaluru,,yes,https://www.famapp.in/,https://www.famapp.in/careers/,lever,fampay,https://jobs.lever.co/fampay,yes,12,12,,,medium,slug guess; board has India/remote locations
+Ola Electric,olaelectric.com,Bengaluru,,yes,https://www.olaelectric.com:443/,https://www.olaelectric.com:443/careers,turbohire,olacareers,,,,,,turbohire:olacareers,high,
+Ather Energy,atherenergy.com,Bengaluru,,yes,https://www.atherenergy.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Yulu,yulu.bike,Bengaluru,,yes,https://www.yulu.bike,,,,,,,,,,medium,site reachable; no careers page or job board found
+Bounce,bounceshare.com,Bengaluru,,yes,https://bounceinfinity.com/,https://jobs.ashbyhq.com/bounce,ashby,bounce,https://jobs.ashbyhq.com/bounce,yes,11,0,,,medium,slug guess; board has India/remote locations
+Vymo,getvymo.com,Bengaluru,,yes,https://vymo.com/us/,https://vymo.com/careers/,,,,,,,,,high,
+Darwinbox,darwinbox.com,Bengaluru,,yes,https://darwinbox.com/en-us,https://darwinbox.com/en-us/careers,darwinbox,dbx,https://dbx.darwinbox.in/ms/candidate/careers,,,,,darwinbox:dbx,high,
+Leena AI,leena.ai,Bengaluru,,yes,https://leena.ai,https://leena.ai/careers,,,,,,,,,high,
+Yellow.ai,yellow.ai,Bengaluru,,yes,https://yellow.ai,https://yellow.ai/career/,,,,,,,,,high,
+Observe.AI,observe.ai,Bengaluru,,yes,https://www.observe.ai/,https://www.observe.ai/careers,greenhouse,observeai,https://job-boards.greenhouse.io/observeai,yes,10,5,,,medium,slug guess; board name 'Observe.AI'
+Sprinklr,sprinklr.com,Bengaluru,,yes,https://www.sprinklr.com/,https://www.sprinklr.com/careers/,workday,sprinklr,,,,,,workday:sprinklr,high,
+Whatfix,whatfix.com,Bengaluru,,yes,https://whatfix.com,https://whatfix.com/careers/,,,,,,,,,high,
+Mindtickle,mindtickle.com,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 202)
+Rocketlane,rocketlane.com,Bengaluru,,yes,https://www.rocketlane.com/,https://careers.kula.ai/rocketlane,,,,,,,,,high,
+Atlan,atlan.com,Bengaluru,,yes,https://atlan.com,https://atlan.com/careers/,ashby,atlan,https://jobs.ashbyhq.com/atlan,yes,8,0,,,medium,slug guess; board has India/remote locations
+Sarvam AI,sarvam.ai,Bengaluru,,yes,https://www.sarvam.ai/,https://www.sarvam.ai/careers,ashby,sarvam,https://jobs.ashbyhq.com/sarvam,yes,38,26,,ashby:sarvam,high,
+Krutrim,olakrutrim.com,Bengaluru,,yes,https://www.olakrutrim.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Uniphore,uniphore.com,Bengaluru,,yes,https://www.uniphore.com/,https://www.uniphore.com/careers/,workday,uniphore,,,,,,workday:uniphore,high,
+Exotel,exotel.com,Bengaluru,,yes,https://exotel.com,https://exotel.com/about-us/careers/,,,,,,,,,high,
+Plivo,plivo.com,Bengaluru,,yes,https://www.plivo.com/,https://www.plivo.com/jobs/,,,,,,,,,high,
+MoEngage,moengage.com,Bengaluru,,yes,https://www.moengage.com/,https://www.moengage.com/careers/,,,,,,,,,high,
+WebEngage,webengage.com,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+CleverTap,clevertap.com,Bengaluru,,yes,https://clevertap.com,https://clevertap.com/careers/,darwinbox,clevertap,https://clevertap.darwinbox.in/ms/candidate/careers,,,,,darwinbox:clevertap,high,
+Gupshup,gupshup.io,Bengaluru,,yes,https://www.gupshup.ai:443/,https://www.gupshup.ai:443/careers,,,,,,,,,high,
+Haptik,haptik.ai,Bengaluru,,yes,https://www.haptik.ai/,https://www.haptik.ai/careers,freshteam,haptik,https://haptik.freshteam.com/jobs,,,,,freshteam:haptik,high,
+Unacademy,unacademy.com,Bengaluru,,yes,https://unacademy.com,https://unacademy.com/careers,darwinbox,unacademy,https://unacademy.darwinbox.in/ms/candidate/careers,,,,,darwinbox:unacademy,high,
+Vedantu,vedantu.com,Bengaluru,,yes,https://www.vedantu.com/,https://courses.vedantu.com/career-page/,,,,,,,,,high,
+Scaler,scaler.com,Bengaluru,,yes,https://www.scaler.com/,https://www.scaler.com/careers/,ashby,scaler,https://jobs.ashbyhq.com/scaler,yes,1,0,,,medium,slug guess; board has India/remote locations
+upGrad,upgrad.com,Bengaluru,,yes,https://www.upgrad.com/us/,https://www.upgrad.com/careers/,darwinbox,upgrad,https://upgrad.darwinbox.in/ms/candidate/careers,,,,,darwinbox:upgrad,high,
+Classplus,classplusapp.com,Bengaluru,,yes,https://classplusapp.com,https://classplusapp.com/careers,,,,,,,,,high,
+Simplilearn,simplilearn.com,Bengaluru,,yes,https://www.simplilearn.com/,https://www.simplilearn.com/career-roadmap/ai-engineer,,,,,,,,,high,
+Practo,practo.com,Bengaluru,,yes,https://www.practo.com/,https://practo.app.param.ai/jobs/,,,,,,,,,high,
+Cure.fit,cult.fit,Bengaluru,,yes,https://www.cult.fit/,https://careers.cult.fit/cult/,,,,,,,,,high,
+HealthifyMe,healthifyme.com,Bengaluru,,yes,https://www.healthifyme.com:443/us/,https://www.healthifyme.com:443/careers/,darwinbox,healthify,https://healthify.darwinbox.in/ms/candidate/careers,,,,yes,darwinbox:healthify,high,
+Pristyn Care,pristyncare.com,Bengaluru,,yes,https://www.pristyncare.com:443/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Innovaccer,innovaccer.com,Bengaluru,,yes,https://innovaccer.com,https://innovaccer.com/careers,,,,,,,,,high,
+Ninjacart,ninjacart.com,Bengaluru,,yes,https://ninjacart.com,https://ninjacart.com/careers/,darwinbox,ninjacart,https://ninjacart.darwinbox.in/ms/candidate/careers,,,,,darwinbox:ninjacart;freshteam:ninjacart,high,
+Jumbotail,jumbotail.com,Bengaluru,,yes,https://jumbotail.com,https://jumbotail.com/careers/,,,,,,,,,high,
+DealShare,dealshare.in,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+BigBasket,bigbasket.com,Bengaluru,,yes,https://www.bigbasket.com:443/,https://careers.bigbasket.com/,darwinbox,bigbasket,https://bigbasket.darwinbox.in/ms/candidate/careers,,,,,darwinbox:bigbasket,high,
+Country Delight,countrydelight.in,Bengaluru,,yes,https://countrydelight.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Nobroker,nobroker.in,Bengaluru,,yes,https://www.nobroker.in/,https://www.nobroker.in/careers,,,,,,,,,high,
+Livspace,livspace.com,Bengaluru,,yes,https://www.livspace.com/,https://www.livspace.com/in/careers,,,,,,,,,high,
+HomeLane,homelane.com,Bengaluru,,yes,https://www.homelane.com/,https://www.homelane.com/careers,darwinbox,homelane,https://homelane.darwinbox.in/ms/candidate/careers,,,,,darwinbox:homelane,high,
+Zolo,zolostays.com,Bengaluru,,yes,https://zolostays.com,https://zolostays.com/careers,greenhouse,zolo,https://job-boards.greenhouse.io/zolo,yes,0,0,,,medium,slug guess; board name 'Zolo'
+Stanza Living,stanzaliving.com,Bengaluru,,yes,https://www.stanzaliving.com:443/,https://www.stanzaliving.com:443/careers,,,,,,,,,high,
+Urban Company,urbancompany.com,Bengaluru,,yes,https://www.urbancompany.com/,https://careers.urbancompany.com/,,,,,,,,,high,
+Pocket FM,pocketfm.com,Bengaluru,,yes,https://pocketfm.com,https://pocketfm.com/,lever,pocketfm,https://jobs.lever.co/pocketfm,yes,14,2,,,medium,slug guess; board has India/remote locations
+Kuku FM,kukufm.com,Bengaluru,,yes,https://kukufm.com,https://kuku.app/careers/,,,,,,,,,high,
+ShareChat,sharechat.com,Bengaluru,,yes,https://sharechat.com,https://sharechat.com/careers,,,,,,,,,high,
+Dailyhunt,dailyhunt.in,Bengaluru,,yes,https://dailyhunt.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+InMobi,inmobi.com,Bengaluru,,yes,https://www.inmobi.com/,https://www.inmobi.com/company/careers,greenhouse,glance,https://job-boards.greenhouse.io/glance,yes,22,12,,greenhouse:glance,high,
+Glance,glance.com,Bengaluru,,yes,https://glance.com/us,https://glance.com/us/careers,greenhouse,glance,https://job-boards.greenhouse.io/glance,yes,22,12,,greenhouse:glance,high,
+Games24x7,games24x7.com,Bengaluru,,yes,https://www.games24x7.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Mobile Premier League,mpl.live,Bengaluru,,yes,https://www.mpl.live:443/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Dream11,dreamsports.group,Bengaluru,,yes,https://www.dreamsports.group/,https://www.dreamsports.group/lifeatdreamsports,lever,dreamsports,https://jobs.lever.co/dreamsports,,,,,lever:dreamsports,high,
+Acko,acko.com,Bengaluru,,yes,https://www.acko.com/,https://www.acko.com/careers/,,,,,,,,,high,
+Digit Insurance,godigit.com,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Plum,plumhq.com,Bengaluru,,yes,https://www.plumhq.com/,https://www.plumhq.com/careers,,,,,,,,,high,
+Onsurity,onsurity.com,Bengaluru,,yes,https://www.onsurity.com/,https://www.onsurity.com/careers,,,,,,,,,high,
+Ripple Insurance,ripple.insure,Bengaluru,,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Lendingkart,lendingkart.com,Bengaluru,,yes,https://www.lendingkart.com/,https://www.lendingkart.com/careers,,,,,,,,,high,
+KreditBee,kreditbee.in,Bengaluru,,yes,https://www.kreditbee.in/,https://www.kreditbee.in/careers,darwinbox,kreditbee,https://kreditbee.darwinbox.in/ms/candidate/careers,,,,,darwinbox:kreditbee,high,
+Fibe,fibe.in,Bengaluru,,yes,https://www.fibe.in/,https://www.fibe.in/careers/,,,,,,,,,high,
+InCred,incred.com,Bengaluru,,yes,https://incred.com,https://incred.com/Career-Page/,,,,,,,,,high,
+Uni Cards,uni.cards,Bengaluru,,yes,https://www.uni.cards/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Signzy,signzy.com,Bengaluru,,yes,https://www.signzy.com/,https://www.signzy.com/careers,keka,signzy,https://signzy.keka.com/careers,,,,,keka:signzy,high,
+Perfios,perfios.com,Bengaluru,,yes,https://perfios.ai/,https://perfios.ai/careers/,darwinbox,perfios,https://perfios.darwinbox.in/ms/candidate/careers,,,,,darwinbox:perfios,high,
+Zeta,zeta.tech,Bengaluru,,yes,https://www.zeta.tech/us/,https://www.zeta.tech/us/careers/,,,,,,,,,high,
+Cashfree Payments,cashfree.com,Bengaluru,,yes,https://www.cashfree.com:443/,https://www.cashfree.com/careers/,,,,,,,,,high,
+Pine Labs,pinelabs.com,Bengaluru,,yes,https://www.pinelabs.com/,https://www.pinelabs.com/careers,,,,,,,,,high,
+Shiprocket,shiprocket.in,Bengaluru,,yes,https://www.shiprocket.in:443/,https://careers.shiprocket.in/,,,,,,,,,high,
+Lenskart,lenskart.com,Delhi NCR,ecommerce,yes,https://www.lenskart.com/en-us,,,,,,,,,,medium,site reachable; no careers page or job board found
+Blinkit,blinkit.com,Delhi NCR,quick commerce,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Cars24,cars24.com,Delhi NCR,auto,yes,https://www.cars24.com/,https://careers.cars24.com/,,,,,,,,,high,
+Spinny,spinny.com,Delhi NCR,auto,yes,https://www.spinny.com/,https://www.spinny.com/careers/,darwinbox,spinzone,https://spinzone.darwinbox.in/ms/candidate/careers,,,,,darwinbox:spinzone,high,
+CarDekho,cardekho.com,Jaipur,auto,yes,https://www.cardekho.com:443/,https://careers.cardekho.com,darwinbox,cardekho,https://cardekho.darwinbox.in/ms/candidate/careers,,,,,darwinbox:cardekho,high,
+Droom,droom.in,Delhi NCR,auto,yes,https://droom.in,https://droom.in/career,,,,,,,,,high,
+BharatPe,bharatpe.com,Delhi NCR,fintech,yes,https://bharatpe.com,https://bharatpe.com/career,,,,,,,,,high,
+MobiKwik,mobikwik.com,Delhi NCR,fintech,yes,https://www.mobikwik.com,https://www.mobikwik.com/careers,,,,,,,,,high,
+PayU India,payu.in,Delhi NCR,fintech,yes,https://payu.in,https://careers.payu.in/PayU/go/_/514880/?locale=en_GB&previewCategory=true&referrerSave=false,,,,,,,,,high,
+Easebuzz,easebuzz.in,Pune,fintech,yes,https://easebuzz.in,https://easebuzz.in/careers/,,,,,,,,,high,
+Navi,navi.com,Bengaluru,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Kissht,kissht.com,Mumbai,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+MoneyView,moneyview.in,Bengaluru,fintech,yes,https://moneyview.in,https://moneyview.in/careers,darwinbox,moneyview,https://moneyview.darwinbox.in/ms/candidate/careers,,,,,darwinbox:moneyview,high,
+Stashfin,stashfin.com,Delhi NCR,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Indifi,indifi.com,Delhi NCR,fintech,yes,https://www.indifi.com:443/,https://www.indifi.com:443/careers,,,,,,,,,high,
+FlexiLoans,flexiloans.com,Mumbai,fintech,yes,https://flexiloans.com,https://flexiloans.com/loan/careers,,,,,,,,,high,
+Rupeek,rupeek.com,Bengaluru,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+OkCredit,okcredit.in,Bengaluru,fintech,yes,https://okcredit.in,https://okcredit.in/,,,,,,,,,high,
+Vyapar,vyaparapp.in,Bengaluru,fintech,yes,https://vyaparapp.in,https://vyaparapp.in/careers,keka,vyaparapp,https://vyaparapp.keka.com/careers,,,,,keka:vyaparapp,high,
+Zaggle,zaggle.in,Hyderabad,fintech,yes,https://www.zaggle.in:443/,https://www.zaggle.in:443/careers,,,,,,,,,high,
+Instamojo,instamojo.com,Bengaluru,fintech,yes,https://www.instamojo.com:443/,https://recruiterflow.com/instamojo/jobs,,,,,,,,,high,
+Paytm Money,paytmmoney.com,Bengaluru,fintech,yes,https://www.paytmmoney.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+INDmoney,indmoney.com,Delhi NCR,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Upstox,upstox.com,Mumbai,fintech,yes,https://upstox.com,https://upstox.com/careers/,,,,,,,,,high,
+Dhan,dhan.co,Mumbai,fintech,yes,https://dhan.co,https://dhan.co/career/,keka,raise,https://raise.keka.com/careers,,,,,keka:raise,high,
+Kuvera,kuvera.in,Bengaluru,fintech,yes,https://kuvera.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Scripbox,scripbox.com,Bengaluru,fintech,yes,https://scripbox.com,https://scripbox.com/pages/careers,darwinbox,scripbox,https://scripbox.darwinbox.in/ms/candidate/careers,,,,,darwinbox:scripbox,high,
+ET Money,etmoney.com,Delhi NCR,fintech,yes,https://www.etmoney.com/,https://etmoney.zohorecruit.in/jobs/Careers,zohorecruit,etmoney,https://etmoney.zohorecruit.in/jobs/Careers,,,,,zohorecruit:etmoney,high,
+Sensibull,sensibull.com,Bengaluru,fintech,yes,https://sensibull.com,,notion,sensibull,,,,,,notion:sensibull,high,
+Streak,streak.tech,Bengaluru,fintech,yes,https://www.streak.tech/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Tickertape,tickertape.in,Bengaluru,fintech,yes,https://www.tickertape.in:443/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Wint Wealth,wintwealth.com,Bengaluru,fintech,yes,https://www.wintwealth.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Stable Money,stablemoney.in,Bengaluru,fintech,yes,https://stablemoney.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Jiraaf,jiraaf.com,Mumbai,fintech,yes,https://www.jiraaf.com:443/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Grip Invest,gripinvest.in,Delhi NCR,fintech,yes,https://www.gripinvest.in:443/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Koinx,koinx.com,Delhi NCR,fintech,yes,https://www.koinx.com/us,https://www.koinx.com/careers,,,,,,,,,high,
+CoinDCX,coindcx.com,Mumbai,crypto,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+CoinSwitch,coinswitch.co,Bengaluru,crypto,yes,https://coinswitch.co,https://recruiterflow.com/coinswitch/jobs,,,,,,,,,high,
+WazirX,wazirx.com,Mumbai,crypto,yes,https://wazirx.com,https://careers.wazirx.com/,,,,,,,,,high,
+Mudrex,mudrex.com,Bengaluru,crypto,yes,https://mudrex.com,https://mudrex.careers-page.com/,,,,,,,,,high,
+Polygon,polygon.technology,Bengaluru,crypto,yes,https://polygon.technology,https://polygon.technology/careers,,,,,,,,,high,
+Lentra,lentra.ai,Pune,fintech,yes,https://lentra.ai,https://lentra.ai/careers,,,,,,,,,high,
+Decentro,decentro.tech,Bengaluru,fintech,yes,https://decentro.tech,https://decentro.tech/careers,,,,,,,,,high,
+Fintso,fintso.com,Mumbai,fintech,yes,https://fintso.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+IDfy,idfy.com,Mumbai,fintech,yes,https://www.idfy.com:443/,https://www.idfy.com:443/careers/,turbohire,idfy,,,,,,turbohire:idfy,high,
+HyperVerge,hyperverge.co,Bengaluru,ai,yes,https://hyperverge.co,https://hyperverge.co/careers/,,,,,,,,,high,
+Bureau,bureau.id,Bengaluru,fintech,yes,https://bureau.id,https://jobs.ashbyhq.com/bureau,ashby,bureau,https://jobs.ashbyhq.com/bureau,yes,19,12,,,medium,slug guess; board has India/remote locations
+Karbon Card,karboncard.com,Bengaluru,fintech,yes,https://www.karboncard.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+EnKash,enkash.com,Mumbai,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Volopay,volopay.com,Bengaluru,fintech,yes,https://www.volopay.com/,https://jobs.dover.com/dover/careers/ebed3959-fa8a-4719-b143-0730e1223ec8?src=app,,,,,,,,,high,
+Happay,happay.com,Bengaluru,fintech,yes,https://happay.com,https://happay.com/careers/,,,,,,,,,high,
+Credgenics,credgenics.com,Delhi NCR,fintech,yes,https://credgenics.com,https://recruitcareers.zappyhire.com/en/credgenics,,,,,,,,,high,
+Spocto,spocto.com,Mumbai,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Recko,recko.io,Bengaluru,fintech,yes,https://www.recko.io/,https://stripe.com/careers/search?l=bangalore,,,,,,,,,high,
+Clear,clear.in,Bengaluru,fintech,yes,https://www.clear.in/,https://www.clear.in/s/careers,darwinbox,clear,https://clear.darwinbox.in/ms/candidate/careers,,,,,darwinbox:clear,high,
+Kissflow,kissflow.com,Chennai,saas,yes,https://kissflow.com,https://careers.kissflow.com/,,,,,,,,,high,
+Facilio,facilio.com,Chennai,saas,yes,https://facilio.com,https://facilio.com/careers/,,,,,,,,,high,
+SpotDraft,spotdraft.com,Bengaluru,saas,yes,https://www.spotdraft.com/,https://www.spotdraft.com/careers,ashby,spotdraft,https://jobs.ashbyhq.com/spotdraft,yes,11,7,,ashby:spotdraft,high,
+LeadSquared,leadsquared.com,Bengaluru,saas,yes,https://www.leadsquared.com/,https://www.leadsquared.com/careers/,darwinbox,leadsquaredhrms,https://leadsquaredhrms.darwinbox.in/ms/candidate/careers,,,,,darwinbox:leadsquaredhrms,high,
+Capillary Technologies,capillarytech.com,Bengaluru,saas,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Unbxd,unbxd.com,Bengaluru,saas,yes,https://netcoreunbxd.com:443/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Netcore Cloud,netcorecloud.com,Mumbai,saas,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Interakt,interakt.shop,Mumbai,saas,yes,https://www.interakt.shop/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Wati,wati.io,Bengaluru,saas,yes,https://www.wati.io/,https://www.wati.io/career/,workable,j,https://apply.workable.com/j,,,,,workable:j,high,
+AiSensy,aisensy.com,Delhi NCR,saas,yes,https://aisensy.com,https://careers.aisensy.com/,,,,,,,,,high,
+Limechat,limechat.ai,Bengaluru,ai,yes,https://www.limechat.ai/,https://limechat.notion.site/Careers-at-LimeChat-14014db36db3494f94ea8da604ee3ecb,notion,limechat,,,,,,notion:limechat,high,
+Verloop,verloop.io,Bengaluru,ai,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Gnani.ai,gnani.ai,Bengaluru,ai,yes,https://www.gnani.ai/,https://www.gnani.ai/careers,,,,,,,,,high,
+Rephrase.ai,rephrase.ai,Bengaluru,ai,yes,https://www.rephraseai.com/,https://www.rephraseai.com/careers,,,,,,,,,high,
+Wysa,wysa.com,Bengaluru,healthtech,yes,https://www.wysa.com/,https://www.wysa.com/careers,,,,,,,,,high,
+Mad Street Den,madstreetden.com,Chennai,ai,yes,https://madstreetden.com,https://madstreetden.com/careers/,darwinbox,msd,https://msd.darwinbox.in/ms/candidate/careers,,,,,darwinbox:msd,high,
+Vue.ai,vue.ai,Chennai,ai,yes,https://vue.ai,https://careers.m2pfintech.com/,,,,,,,,,high,
+SigTuple,sigtuple.com,Bengaluru,healthtech,yes,https://sigtuple.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Qure.ai,qure.ai,Mumbai,healthtech,yes,https://www.qure.ai/,https://www.qure.ai/us/events/qurecareer,,,,,,,,,high,
+Niramai,niramai.com,Bengaluru,healthtech,yes,https://niramai.com,https://niramai.com/careers/,,,,,,,,,high,
+Tricog,tricog.com,Bengaluru,healthtech,yes,https://tricog.com,https://tricog.com/careers/,zohorecruit,tricog,https://tricog.zohorecruit.in/jobs/Careers,,,,,zohorecruit:tricog,high,
+Tiger Analytics,tigeranalytics.com,Chennai,ai,yes,https://www.tigeranalytics.com/,https://www.tigeranalytics.com/about-us/why-join-us/,workable,j,https://apply.workable.com/j,,,,,workable:j,high,
+Sigmoid,sigmoid.com,Bengaluru,data,yes,https://www.sigmoid.com/,https://www.sigmoid.com/careers/,greenhouse,sigmoid,https://job-boards.greenhouse.io/sigmoid,yes,44,38,,,medium,slug guess; board name 'Sigmoid'
+Tredence,tredence.com,Bengaluru,data,yes,https://www.tredence.com/,https://www.tredence.com/careers/greatest-of-ai,,,,,,,,,high,
+MathCo,mathco.com,Bengaluru,data,yes,https://mathco.com,https://mathco.com/careers/,,,,,,,,,high,
+Gramener,gramener.com,Hyderabad,data,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Saama,saama.com,Pune,data,yes,https://www.saama.com/,https://www.saama.com/about/company/careers/,,,,,,,,,high,
+Arya.ai,arya.ai,Mumbai,ai,yes,https://arya.ai,https://arya.ai/careers,,,,,,,,,high,
+Mihup,mihup.com,Kolkata,ai,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Reverie Language,reverieinc.com,Bengaluru,ai,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Corover,corover.ai,Bengaluru,ai,yes,https://corover.ai,https://corover.ai/company/careers,,,,,,,,,high,
+Ema,ema.co,Bengaluru,ai,yes,https://www.ema.ai/,https://www.ema.ai/careers,ashby,ema,https://jobs.ashbyhq.com/ema,yes,39,14,,,medium,slug guess; board has India/remote locations
+Composio,composio.dev,Bengaluru,ai,yes,https://composio.dev,https://jobs.ashbyhq.com/composio,ashby,composio,https://jobs.ashbyhq.com/composio,yes,29,4,,ashby:composio,high,
+Giga ML,gigaml.com,Bengaluru,ai,yes,https://giga.ai/,https://giga.ai/careers,ashby,gigaml,https://jobs.ashbyhq.com/gigaml,yes,32,1,,ashby:gigaml,high,
+Neysa,neysa.ai,Mumbai,ai,yes,https://neysa.ai,https://neysa.ai/careers/,,,,,,,,,high,
+E2E Networks,e2enetworks.com,Delhi NCR,cloud,yes,https://www.e2enetworks.com/,https://www.e2enetworks.com/careers,,,,,,,,,high,
+Yotta,yotta.com,Mumbai,cloud,yes,https://yotta.com,https://yotta.com/careers/,darwinbox,yotta,https://yotta.darwinbox.in/ms/candidate/careers,,,,,darwinbox:yotta,high,
+CloudSEK,cloudsek.com,Bengaluru,security,yes,https://www.cloudsek.com/,https://www.cloudsek.com/company/openings,greenhouse,cloudsek,https://job-boards.greenhouse.io/cloudsek,yes,18,14,,,medium,slug guess; board name 'CloudSEK'
+Sequretek,sequretek.com,Mumbai,security,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Appknox,appknox.com,Bengaluru,security,yes,https://www.appknox.com/,https://www.appknox.com/careers,,,,,,,,,high,
+Securden,securden.com,Chennai,security,yes,https://www.securden.com/,https://www.securden.com/careers/index.html,,,,,,,,,high,
+Instasafe,instasafe.com,Bengaluru,security,yes,https://instasafe.com,https://instasafe.com/careers/,zohorecruit,instasafe,https://instasafe.zohorecruit.in/jobs/Careers,,,,,zohorecruit:instasafe,high,
+Cyble,cyble.com,Bengaluru,security,yes,https://cyble.com,https://cyble.com/careers/,,,,,,,,,high,
+Scrut Automation,scrut.io,Bengaluru,security,yes,https://www.scrut.io/,https://www.scrut.io/company/careers,keka,scrut,https://scrut.keka.com/careers,,,,,keka:scrut,high,
+Sprinto,sprinto.com,Bengaluru,security,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Akto,akto.io,Bengaluru,security,yes,https://www.akto.io/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Levo.ai,levo.ai,Bengaluru,security,yes,https://www.levo.ai/,https://www.linkedin.com/company/levo-inc,,,,,,,,,high,
+Innefu Labs,innefu.com,Delhi NCR,security,yes,https://innefu.com,https://innefu.com/careers/,zohorecruit,innefu,https://innefu.zohorecruit.in/jobs/Careers,,,,,zohorecruit:innefu,high,
+Toplyne,toplyne.io,Bengaluru,saas,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 404)
+Zluri,zluri.com,Bengaluru,saas,yes,https://www.zluri.com/,https://www.zluri.com/careers,keka,zluri,https://zluri.keka.com/careers,,,,,keka:zluri,high,
+Hevo Data,hevodata.com,Bengaluru,data,yes,https://hevodata.com,https://hevodata.com/careers/,lever,hevodata,https://jobs.lever.co/hevodata,yes,42,35,,lever:hevodata,high,
+Fyle,fylehq.com,Bengaluru,saas,yes,https://www.fylehq.com:443/,https://www.fylehq.com:443/company/team/join,,,,,,,,,high,
+Zenoti,zenoti.com,Hyderabad,saas,yes,https://www.zenoti.com/,https://www.zenoti.com/company/careers,greenhouse,zenoti,https://job-boards.greenhouse.io/zenoti,yes,49,0,yes,greenhouse:zenoti,high,
+Keka,keka.com,Hyderabad,saas,yes,https://www.keka.com/,https://www.keka.com/hiring-software,keka,hr,https://hr.keka.com/careers,,,,,keka:hr,high,
+greytHR,greythr.com,Bengaluru,saas,yes,https://www.greythr.com:443/,https://greytip.greythr.com/hire/jobs/,,,,,,,,,high,
+Zimyo,zimyo.com,Delhi NCR,saas,yes,https://www.zimyo.com/,https://www.zimyo.com/about/career/,,,,,,,,,high,
+HROne,hrone.cloud,Delhi NCR,saas,yes,https://hrone.cloud,https://hrone.cloud/tools/hr-policy/recruitment-and-hiring-policies/,,,,,,,,,high,
+sumHR,sumhr.com,Mumbai,saas,yes,https://sumhr.com,https://sumhr.com/,,,,,,,,,high,
+Springworks,springworks.in,Bengaluru,saas,yes,https://www.springworks.in/,https://jobs.goodfit.so/jobs/springworks,,,,,,,,,high,
+Vantage Circle,vantagecircle.com,Guwahati,saas,yes,https://www.vantagecircle.com/,https://www.vantagecircle.com/careers/,,,,,,,,,high,
+Xoxoday,xoxoday.com,Bengaluru,saas,yes,https://www.xoxoday.com:443/,https://www.xoxoday.com:443/careers,,,,,,,,,high,
+Sprouts.ai,sprouts.ai,Bengaluru,ai,yes,https://sprouts.ai,https://sprouts.ai/careers,,,,,,,,,high,
+Mesh,mesh.ai,Bengaluru,saas,yes,https://www.mesh.ai/,https://mesh.freshteam.com/jobs,freshteam,mesh,https://mesh.freshteam.com/jobs,,,,,freshteam:mesh,high,
+CloudCherry,cloudcherry.com,Chennai,saas,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+VWO,vwo.com,Delhi NCR,saas,yes,https://wingify.com/,https://wingify.com/company/careers/,keka,wingify,https://wingify.keka.com/careers,,,,,keka:wingify,high,
+LambdaTest,lambdatest.com,Delhi NCR,devtools,yes,https://www.testmuai.com/,https://www.testmuai.com/career/,,,,,,,,,high,
+Testsigma,testsigma.com,Bengaluru,devtools,yes,https://testsigma.com,https://testsigma.com/careers,,,,,,,,,high,
+DevRev,devrev.ai,Bengaluru,saas,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 429)
+Appsmith,appsmith.com,Bengaluru,devtools,yes,https://www.appsmith.com/,https://www.appsmith.com/case-studies/heyjobs,,,,,,,,,high,
+ToolJet,tooljet.com,Kochi,devtools,yes,https://tooljet.com,https://wellfound.com/company/tooljet/jobs,,,,,,,,,high,
+Hoppscotch,hoppscotch.com,Bengaluru,devtools,yes,https://hoppscotch.com,https://hoppscotch.com/careers,,,,,,,,,high,
+Gluestack,gluestack.io,Pune,devtools,yes,https://gluestack.io,https://gluestack.io/patterns/category/careers,,,,,,,,,high,
+GeekyAnts,geekyants.com,Bengaluru,devtools,yes,https://geekyants.com,https://geekyants.com/industry-expertise/hiring,,,,,,,,,high,
+Middleware,middleware.io,Bengaluru,devtools,yes,https://middleware.io,https://middleware.io/careers/,,,,,,,,,high,
+SigNoz,signoz.io,Bengaluru,devtools,yes,https://signoz.io,https://jobs.ashbyhq.com/SigNoz,ashby,SigNoz,https://jobs.ashbyhq.com/SigNoz,yes,15,0,,ashby:SigNoz,high,
+Last9,last9.io,Bengaluru,devtools,yes,https://last9.io,https://last9.io/about-us/,,,,,,,,,high,
+Druva,druva.com,Pune,saas,yes,https://www.druva.com/,https://www.druva.com/why-druva/explore/careers,greenhouse,druva,https://job-boards.greenhouse.io/druva,yes,18,0,,,medium,slug guess; board name 'Druva'
+Icertis,icertis.com,Pune,saas,yes,https://www.icertis.com/,https://www.icertis.com/company/careers/,,,,,,,,,high,
+Amagi,amagi.com,Bengaluru,saas,yes,https://www.amagi.com/,https://www.amagi.com/careers,,,,,,,,,high,
+Ozonetel,ozonetel.com,Hyderabad,saas,yes,https://ozonetel.com,https://ozonetel.com/careers/,,,,,,,,,high,
+Knowlarity,knowlarity.com,Delhi NCR,saas,yes,https://www.knowlarity.com:443/,https://www.knowlarity.com:443/careers,,,,,,,,,high,
+MyOperator,myoperator.com,Delhi NCR,saas,yes,https://myoperator.com,https://myoperator.com/careers,,,,,,,,,high,
+Marg ERP,margcompusoft.com,Delhi NCR,saas,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Busy Infotech,busy.in,Delhi NCR,saas,yes,https://busy.in,https://busy.in/careers/,,,,,,,,,high,
+Shipway,shipway.com,Delhi NCR,logistics,yes,https://www.shipway.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+ClickPost,clickpost.ai,Delhi NCR,logistics,yes,https://www.clickpost.ai/,https://www.clickpost.ai/careers,keka,clickpost,https://clickpost.keka.com/careers,,,,,keka:clickpost,high,
+Locus,locus.sh,Bengaluru,logistics,yes,https://locus.sh,https://locus.sh/careers/,darwinbox,locus,https://locus.darwinbox.in/ms/candidate/careers,,,,,darwinbox:locus,high,
+FarEye,getfareye.com,Delhi NCR,logistics,yes,https://fareye.com/,https://fareye.com/about/careers,,,,,,,,,high,
+LogiNext,loginextsolutions.com,Mumbai,logistics,yes,https://www.loginextsolutions.com/,https://www.loginextsolutions.com/careers,,,,,,,,,high,
+Shadowfax,shadowfax.in,Bengaluru,logistics,yes,https://shadowfax.in,https://shadowfax.in/careers,,,,,,,,,high,
+Porter,porter.in,Bengaluru,logistics,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Xpressbees,xpressbees.com,Pune,logistics,yes,https://www.xpressbees.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Blackbuck,blackbuck.com,Bengaluru,logistics,yes,https://blackbuck.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Rivigo,rivigo.com,Delhi NCR,logistics,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+LetsTransport,letstransport.in,Bengaluru,logistics,yes,https://letstransport.in,https://letstransport.in/we-are-hiring/,,,,,,,,,high,
+Pickrr,pickrr.com,Delhi NCR,logistics,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Holisol,holisollogistics.com,Delhi NCR,logistics,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Zippee,zippee.delivery,Delhi NCR,logistics,yes,https://www.zippee.delivery/,https://zippee.keka.com/careers,keka,zippee,https://zippee.keka.com/careers,,,,,keka:zippee,high,
+ElasticRun,elastic.run,Pune,commerce,yes,https://elastic.run,https://job-boards.greenhouse.io/elastic,greenhouse,elastic,https://job-boards.greenhouse.io/elastic,yes,366,8,,,medium,slug guess; board name 'Elastic'
+Zetwerk,zetwerk.com,Bengaluru,manufacturing,yes,https://www.zetwerk.com/en-us/,https://www.zetwerk.com/en-us/about-zetwerk/careers/,,,,,,,,,high,
+OfBusiness,ofbusiness.com,Delhi NCR,b2b,yes,https://www.ofbusiness.com/,https://www.ofbcareers.com/,,,,,,,,,high,
+Moglix,moglix.com,Delhi NCR,b2b,yes,https://www.moglix.com/,https://www.moglix.com/career,,,,,,,,,high,
+Infra.Market,infra.market,Mumbai,b2b,yes,https://infra.market,https://infra.market/careers/,,,,,,,,,high,
+Bizongo,bizongo.com,Mumbai,b2b,yes,https://bizongo.com,https://bizongo.com/careers,,,,,,,,,high,
+Vegrow,vegrow.in,Bengaluru,agritech,yes,https://www.vegrow.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+DeHaat,agrevolution.in,Patna,agritech,yes,https://agrevolution.in,https://agrevolution.in/careers,workable,agrevolution,https://apply.workable.com/agrevolution,,,,,workable:agrevolution,high,
+AgroStar,agrostar.in,Pune,agritech,yes,https://corporate.agrostar.in/,https://corporate.agrostar.in/join-us,darwinbox,agrostar,https://agrostar.darwinbox.in/ms/candidate/careers,,,,,darwinbox:agrostar,high,
+Arya.ag,arya.ag,Delhi NCR,agritech,yes,https://arya.ag,https://arya.ag/careers,,,,,,,,,high,
+BharatAgri,bharatagri.com,Pune,agritech,yes,https://www.bharatagri.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+CropIn,cropin.com,Bengaluru,agritech,yes,https://www.cropin.com/,https://www.cropin.com/career/,keka,cropinhrms,https://cropinhrms.keka.com/careers,,,,,keka:cropinhrms,high,
+Fasal,fasal.co,Bengaluru,agritech,yes,https://www.fasal.co/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Gramophone,gramophone.in,Indore,agritech,yes,https://gramophone.in/?lang=en,,,,,,,,,,medium,site reachable; no careers page or job board found
+Waycool,waycool.in,Chennai,agritech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Otipy,otipy.com,Delhi NCR,agritech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Kisan Network,kisannetwork.com,Delhi NCR,agritech,yes,https://kisannetwork.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Absolute,absolute.ag,Bengaluru,agritech,yes,https://www.absolute.bio/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Stellapps,stellapps.com,Bengaluru,agritech,yes,https://www.stellapps.com/,https://www.stellapps.com/career/,,,,,,,,,high,
+Milkbasket,milkbasket.com,Delhi NCR,commerce,yes,https://milkbasket.com,https://milkbasket.com/careers,,,,,,,,,high,
+FreshToHome,freshtohome.com,Bengaluru,commerce,yes,https://www.freshtohome.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+FirstClub,firstclub.in,Bengaluru,quick commerce,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Slikk,slikk.club,Bengaluru,quick commerce,yes,https://www.slikk.club/,https://www.slikk.club/careers,,,,,,,,,high,
+KNOT,knot.club,Bengaluru,quick commerce,yes,https://knot.club,https://jobs.ashbyhq.com/knot,ashby,knot,https://jobs.ashbyhq.com/knot,yes,11,0,,,medium,slug guess; board has India/remote locations
+Snabbit,snabbit.co,Mumbai,consumer,yes,https://www.snabbit.com/,https://in.linkedin.com/company/justsnabbit,,,,,,,,,high,
+Pronto,pronto.in,Delhi NCR,consumer,yes,https://pronto.in,https://pronto.in/careers,greenhouse,pronto,https://job-boards.greenhouse.io/pronto,yes,40,0,,,medium,slug guess; board name 'Pronto'
+Rebel Foods,rebelfoods.com,Mumbai,foodtech,yes,https://www.rebelfoods.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+EatClub,eatclub.in,Mumbai,foodtech,yes,https://eatclub.in,https://eatclub.in/careers,,,,,,,,,high,
+Curefoods,curefoods.in,Bengaluru,foodtech,yes,https://www.curefoods.in/,https://www.curefoods.in/pages/careers,,,,,,,,,high,
+Wow! Momo,wowmomo.com,Kolkata,foodtech,yes,https://www.wowmomo.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Chaayos,chaayos.com,Delhi NCR,foodtech,yes,https://chaayos.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Chai Point,chaipoint.com,Bengaluru,foodtech,yes,https://www.chaipoint.com/,https://www.chaipoint.com/careers,,,,,,,,,high,
+Third Wave Coffee,thirdwavecoffee.in,Bengaluru,foodtech,yes,https://thirdwavecoffee.in,https://thirdwavecoffee.in/pages/career,,,,,,,,,high,
+Blue Tokai,bluetokaicoffee.com,Delhi NCR,d2c,yes,https://bluetokaicoffee.com,https://bluetokaicoffee.com/pages/careers,darwinbox,bluetokaicoffee,https://bluetokaicoffee.darwinbox.in/ms/candidate/careers,,,,,darwinbox:bluetokaicoffee,high,
+Sleepy Owl,sleepyowl.co,Delhi NCR,d2c,yes,https://sleepyowl.co,,,,,,,,,,medium,site reachable; no careers page or job board found
+The Whole Truth,thewholetruthfoods.com,Mumbai,d2c,yes,https://thewholetruthfoods.com,https://thewholetruthfoods.com/pages/careers,notion,twtprotein,,,,,,notion:twtprotein,high,
+Yoga Bar,yogabars.in,Bengaluru,d2c,yes,https://www.yogabars.in/,https://www.yogabars.in/pages/career,,,,,,,,,high,
+Epigamia,epigamia.com,Mumbai,d2c,yes,https://epigamiastore.com/,https://epigamiastore.com/pages/career-page,,,,,,,,,high,
+iD Fresh Food,idfreshfood.com,Bengaluru,d2c,yes,https://www.idfreshfood.com/,https://www.idfreshfood.com/jobs/,,,,,,,,,high,
+Boat,boat-lifestyle.com,Delhi NCR,d2c,yes,https://www.boat-lifestyle.com/,https://www.boat-lifestyle.com/pages/boat-careers,,,,,,,,,high,
+Noise,gonoise.com,Delhi NCR,d2c,yes,https://www.gonoise.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Fire-Boltt,fireboltt.com,Delhi NCR,d2c,yes,https://www.fireboltt.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Mamaearth,mamaearth.in,Delhi NCR,d2c,yes,https://mamaearth.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Sugar Cosmetics,sugarcosmetics.com,Mumbai,d2c,yes,https://www.sugarcosmetics.com/,https://www.sugarcosmetics.com/,,,,,,,,,high,
+Plum Goodness,plumgoodness.com,Mumbai,d2c,yes,https://plumgoodness.com,https://plumgoodness.com/pages/jobs,,,,,,,,,high,
+Minimalist,beminimalist.co,Jaipur,d2c,yes,https://beminimalist.co,,,,,,,,,,medium,site reachable; no careers page or job board found
+Mcaffeine,mcaffeine.com,Mumbai,d2c,yes,https://www.mcaffeine.com/,https://www.mcaffeine.com/collections/all#gbaid182609,,,,,,,,,high,
+Bombay Shaving Company,bombayshavingcompany.com,Delhi NCR,d2c,yes,https://www.bombayshavingcompany.com/,https://www.bombayshavingcompany.com/pages/careers,,,,,,,,,high,
+Wakefit,wakefit.co,Bengaluru,d2c,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Sleepyhead,sleepyhead.com,Bengaluru,d2c,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+The Sleep Company,thesleepcompany.in,Mumbai,d2c,yes,https://thesleepcompany.in,https://thesleepcompany.in/pages/career-opportunities,,,,,,,,,high,
+Pepperfry,pepperfry.com,Mumbai,ecommerce,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Urban Ladder,urbanladder.com,Bengaluru,ecommerce,yes,https://www.urbanladder.com/,https://www.urbanladder.com/c/careers,,,,,,,,,high,
+Bewakoof,bewakoof.com,Mumbai,d2c,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+The Souled Store,thesouledstore.com,Mumbai,d2c,yes,https://www.thesouledstore.com:443/,https://www.thesouledstore.com:443/careers,,,,,,,,,high,
+Snitch,snitch.co.in,Bengaluru,d2c,yes,https://www.snitch.co.in/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Rare Rabbit,thehouseofrare.com,Bengaluru,d2c,yes,https://thehouseofrare.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Bluestone,bluestone.com,Bengaluru,d2c,yes,https://www.bluestone.com/,https://job-boards.greenhouse.io/bluestone,greenhouse,bluestone,https://job-boards.greenhouse.io/bluestone,yes,34,0,,,medium,slug guess; board name 'Bluestone Physician Services'
+CaratLane,caratlane.com,Chennai,d2c,yes,https://www.caratlane.us/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Giva,giva.co,Bengaluru,d2c,yes,https://www.giva.co/,https://www.giva.co/pages/careers,,,,,,,,,high,
+Libas,libas.in,Delhi NCR,d2c,yes,https://www.libas.in/,https://www.libas.in/,,,,,,,,,high,
+Purplle,purplle.com,Mumbai,ecommerce,yes,https://www.purplle.com/,https://purplle.turbohire.co/careerpage/3ed17e54-f66f-4ade-90b9-ef064dc6fbd6,turbohire,purplle,,,,,,turbohire:purplle,high,
+FirstCry,firstcry.com,Pune,ecommerce,yes,https://www.firstcry.com/,https://www.firstcry.com/careers,,,,,,,,,high,
+Hopscotch,hopscotch.in,Mumbai,ecommerce,yes,https://www.hopscotch.in/,https://www.hopscotch.in/careers,greenhouse,hopscotch,https://job-boards.greenhouse.io/hopscotch,yes,0,0,,,medium,slug guess; board name 'Hopscotch'
+Mensa Brands,mensabrands.com,Bengaluru,d2c,yes,https://brndme.in/,https://brndme.in/join-us.html,keka,mensa,https://mensa.keka.com/careers,,,,,keka:mensa,high,
+GlobalBees,globalbees.com,Delhi NCR,d2c,yes,https://globalbees.com,https://globalbees.com/career.html,,,,,,,,,high,
+Good Glamm Group,goodglamm.com,Mumbai,d2c,yes,https://goodglamm.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Lahori Zeera,lahorizeera.com,Chandigarh,d2c,yes,https://lahorizeera.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Country Bean,countrybean.in,Mumbai,d2c,yes,https://countrybean.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Bira 91,bira91.com,Delhi NCR,d2c,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Rage Coffee,ragecoffee.com,Delhi NCR,d2c,yes,https://ragecoffee.com,https://ragecoffee.com/pages/careers,,,,,,,,,high,
+Ultrahuman,ultrahuman.com,Bengaluru,healthtech,yes,https://www.ultrahuman.com/us/,https://ultrahuman.zohorecruit.in/jobs/Careers,zohorecruit,ultrahuman,https://ultrahuman.zohorecruit.in/jobs/Careers,,,,,zohorecruit:ultrahuman;notion:ultrahumanapp,high,
+Fitterfly,fitterfly.com,Mumbai,healthtech,yes,https://www.fitterfly.com:443/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Sugar.fit,sugarfit.com,Bengaluru,healthtech,yes,https://www.sugarfit.com/,https://www.sugarfit.com/careers/,,,,,,,,,high,
+Even Healthcare,even.in,Bengaluru,healthtech,yes,https://even.in,https://careers.even.in/,,,,,,,,,high,
+Loop Health,loophealth.com,Bengaluru,healthtech,yes,https://www.loophealth.com/,https://www.loophealth.com/careers,keka,loop,https://loop.keka.com/careers,,,,,keka:loop,high,
+Medikabazaar,medikabazaar.com,Mumbai,healthtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+PharmEasy,pharmeasy.in,Mumbai,healthtech,yes,https://pharmeasy.in,https://pharmeasy.in/careers/,darwinbox,myhr,https://myhr.darwinbox.in/ms/candidate/careers,,,,,darwinbox:myhr,high,
+Tata 1mg,1mg.com,Delhi NCR,healthtech,yes,https://www.1mg.com/,https://www.1mg.com/jobs,darwinbox,1mg,https://1mg.darwinbox.in/ms/candidate/careers,,,,,darwinbox:1mg,high,
+Truemeds,truemeds.in,Mumbai,healthtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+MediBuddy,medibuddy.in,Bengaluru,healthtech,yes,https://www.medibuddy.in,https://www.medibuddy.in/careers/,,,,,,,,,high,
+Healthians,healthians.com,Delhi NCR,healthtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Redcliffe Labs,redcliffelabs.com,Delhi NCR,healthtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Orange Health,orangehealth.in,Bengaluru,healthtech,yes,https://www.orangehealth.in/,https://www.orangehealth.in/jobs,darwinbox,orangehealth,https://orangehealth.darwinbox.in/ms/candidate/careers,,,,,darwinbox:orangehealth,high,
+Eka Care,eka.care,Bengaluru,healthtech,yes,https://www.eka.care:443/,https://ekacare.keka.com/careers/?utm_source=%2Fteam&amp;utm_medium=eka-web&amp;utm_campaign=web-navigation,keka,ekacare,https://ekacare.keka.com/careers,,,,,keka:ekacare,high,
+HealthPlix,healthplix.com,Bengaluru,healthtech,yes,https://www.healthplix.com/,https://www.healthplix.com/about/careers,,,,,,,,,high,
+Mfine,mfine.co,Bengaluru,healthtech,yes,https://www.mfine.co/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Cloudnine,cloudninecare.com,Bengaluru,healthtech,yes,https://www.cloudninecare.com/,https://www.cloudninecare.com/career,,,,,,,,,high,
+Allo Health,allohealth.care,Bengaluru,healthtech,yes,https://www.allohealth.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Amaha,amahahealth.com,Mumbai,healthtech,yes,https://www.amahahealth.com/,https://www.amahahealth.com/careers/?source=ftr,,,,,,,,,high,
+MindPeers,mindpeers.co,Delhi NCR,healthtech,yes,https://www.mindpeers.co/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Dozee,dozee.health,Bengaluru,healthtech,yes,https://www.dozeehealth.ai/,https://www.dozeehealth.ai/careers,lever,dozee,https://jobs.lever.co/dozee,yes,34,16,,lever:dozee,high,
+Ultraviolette,ultraviolette.com,Bengaluru,ev,yes,https://www.ultraviolette.com/,https://www.ultraviolette.com/careers,,,,,,,,,high,
+Simple Energy,simpleenergy.in,Bengaluru,ev,yes,https://simpleenergy.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+River,rideriver.com,Bengaluru,ev,yes,https://www.rideriver.com/,https://www.rideriver.com/careers,ashby,river,https://jobs.ashbyhq.com/river,yes,7,0,,,medium,slug guess; board has India/remote locations
+Euler Motors,eulermotors.com,Delhi NCR,ev,yes,https://www.eulermotors.com/en/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Log9 Materials,log9materials.com,Bengaluru,ev,yes,https://log9materials.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Battery Smart,batterysmart.in,Delhi NCR,ev,yes,https://batterysmart.in,https://batterysmart.in/careers,,,,,,,,,high,
+Sun Mobility,sunmobility.com,Bengaluru,ev,yes,https://sunmobility.com,https://sunmobility.com/career/,,,,,,,,,high,
+Exponent Energy,exponent.energy,Bengaluru,ev,yes,https://www.exponent.energy/,https://www.exponent.energy/careers,keka,exponentenergy,https://exponentenergy.keka.com/careers,,,,,keka:exponentenergy,high,
+Statiq,statiq.in,Delhi NCR,ev,yes,https://www.statiq.in/,,,,,,,,,,medium,site reachable; no careers page or job board found
+ChargeZone,chargezone.co.in,Vadodara,ev,yes,https://www.chargezone.co.in/,https://www.chargezone.co.in/career,,,,,,,,,high,
+BluSmart,blu-smart.com,Delhi NCR,mobility,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 404)
+Zoomcar,zoomcar.com,Bengaluru,mobility,yes,https://www.zoomcar.com/,https://www.zoomcar.com/careers,,,,,,,,,high,
+Revv,revv.co.in,Delhi NCR,mobility,yes,https://www.revv.co.in/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Chalo,chalo.com,Mumbai,mobility,yes,https://chalo.com,https://chalo.com/jobs,,,,,,,,,high,
+Park+,parkplus.io,Delhi NCR,mobility,yes,https://parkplus.io,https://parkplus.io/careers,,,,,,,,,high,
+Vahan,vahan.co,Bengaluru,jobs,yes,https://www.vahan.ai:443/,https://www.vahan.ai:443/jobs/,,,,,,,,,high,
+Apna,apna.co,Bengaluru,jobs,yes,https://apna.co,https://apna.co/jobs,workable,apna,https://apply.workable.com/apna,,,,,workable:apna,high,
+WorkIndia,workindia.in,Mumbai,jobs,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Instahyre,instahyre.com,Bengaluru,jobs,yes,https://www.instahyre.com/,https://www.instahyre.com/search-jobs/,instahyre,new-static,,,,,,instahyre:new-static,high,
+Cutshort,cutshort.io,Bengaluru,jobs,yes,https://cutshort.io,https://cutshort.io/hiring,freshteam,velocity,https://velocity.freshteam.com/jobs,,,,,freshteam:velocity,high,
+Hirect,hirect.in,Bengaluru,jobs,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Unstop,unstop.com,Delhi NCR,jobs,yes,https://unstop.com,https://unstop.com/careers,,,,,,,,,high,
+Internshala,internshala.com,Delhi NCR,edtech,yes,https://internshala.com,https://internshala.com/jobs,,,,,,,,,high,
+Superset,joinsuperset.com,Bengaluru,jobs,yes,https://joinsuperset.com,https://joinsuperset.com/university-career-fair,greenhouse,superset,https://job-boards.greenhouse.io/superset,yes,4,0,,,medium,slug guess; board name 'super{set} Hive Community '
+HackerEarth,hackerearth.com,Bengaluru,hrtech,yes,https://www.hackerearth.com:443/,https://www.hackerearth.com:443/recruit/demo?utm_source=Website&amp;utm_medium=Homepage&amp;utm_campaign=hiring,,,,,,,,,high,
+Mettl,mettl.com,Delhi NCR,hrtech,yes,https://mettl.com,https://mettl.com/campus-hiring/,,,,,,,,,high,
+iMocha,imocha.io,Pune,hrtech,yes,https://www.imocha.io/,https://www.imocha.io/use-case/skills-based-hiring,,,,,,,,,high,
+Talview,talview.com,Bengaluru,hrtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 404)
+Betterplace,betterplace.co.in,Bengaluru,hrtech,yes,https://www.betterplace.co.in/,https://www.betterplace.co.in/careers,,,,,,,,,high,
+Refyne,refyne.co.in,Bengaluru,fintech,yes,https://www.refyne.co.in/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Smartstaff,smartstaff.ai,Bengaluru,hrtech,yes,https://smartstaff.ai,,,,,,,,,,medium,site reachable; no careers page or job board found
+BYJU'S,byjus.com,Bengaluru,edtech,yes,https://byjus.com,https://byjus.com/careers-at-byjus/,,,,,,,,,high,
+PhysicsWallah,pw.live,Delhi NCR,edtech,yes,https://www.pw.live/,https://www.pw.live/state-govt-jobs/exams,darwinbox,pwhr,https://pwhr.darwinbox.in/ms/candidate/careers,,,,,darwinbox:pwhr,high,
+Eruditus,eruditus.com,Mumbai,edtech,yes,https://eruditus.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Great Learning,mygreatlearning.com,Bengaluru,edtech,yes,https://www.mygreatlearning.com:443/,https://www.mygreatlearning.com/careers,,,,,,,,,high,
+Leap Scholar,leapscholar.com,Bengaluru,edtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+LeverageEdu,leverageedu.com,Delhi NCR,edtech,yes,https://leverageedu.com,https://leverageedu.com/work-global/,,,,,,,,,high,
+Cuemath,cuemath.com,Bengaluru,edtech,yes,https://www.cuemath.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Toppr,toppr.com,Mumbai,edtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Testbook,testbook.com,Mumbai,edtech,yes,https://testbook.com,https://testbook.com/careers,,,,,,,,,high,
+Adda247,adda247.com,Delhi NCR,edtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Doubtnut,doubtnut.com,Delhi NCR,edtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 202)
+Seekho,seekho.ai,Bengaluru,edtech,yes,https://www.seekho.ai,,,,,,,,,,medium,site reachable; no careers page or job board found
+Masai School,masaischool.com,Bengaluru,edtech,yes,https://www.masaischool.com/,https://www.masaischool.com/careers,,,,,,,,,high,
+NxtWave,ccbp.in,Hyderabad,edtech,yes,https://www.nxtwave.in/,https://forms.ccbp.in/register/niat-talk-to-career-expert?utm_campaign=ccbp-website&amp;utm_source=home-page-card&amp;utm_medium=website&amp;invite_code=TP3YSU,freshteam,nxtwave,https://nxtwave.freshteam.com/jobs,,,,,freshteam:nxtwave;notion:scythe-clutch-3cd,high,
+Newton School,newtonschool.co,Bengaluru,edtech,yes,https://www.newtonschool.co/,https://careers.newtonschool.co/newtonschool/,,,,,,,,,high,
+AlmaBetter,almabetter.com,Bengaluru,edtech,yes,https://almabetter.com,https://wellfound.com/company/almabetter/jobs,,,,,,,,,high,
+Coding Ninjas,codingninjas.com,Delhi NCR,edtech,yes,https://www.codingninjas.com/,https://www.codingninjas.com/careercamp/iitm-student-training-and-internship-certification-fswd/?utm_source=internal&amp;utm_medium=internal&amp;utm_campaign=homepage_new_courses&amp;angular_version=18,keka,codingninjas,https://codingninjas.keka.com/careers,,,,,keka:codingninjas;darwinbox:codingninjas,high,
+GeeksforGeeks,geeksforgeeks.org,Delhi NCR,edtech,yes,https://www.geeksforgeeks.org/,https://geeksforgeeks.zohorecruit.in/careers,zohorecruit,geeksforgeeks,https://geeksforgeeks.zohorecruit.in/jobs/Careers,,,,,zohorecruit:geeksforgeeks,high,
+Teachmint,teachmint.com,Bengaluru,edtech,yes,https://www.teachmint.com/en-us,https://www.teachmint.com/en-us/careers,keka,teachmint,https://teachmint.keka.com/careers,,,,yes,keka:teachmint,high,
+LEAD School,leadschool.in,Mumbai,edtech,yes,https://leadschool.in,https://leadschool.in/404/,darwinbox,myleadschool,https://myleadschool.darwinbox.in/ms/candidate/careers,,,,,darwinbox:myleadschool,high,
+Filo,askfilo.com,Delhi NCR,edtech,yes,https://askfilo.com,https://askfilo.com/careers,,,,,,,,,high,
+Suraasa,suraasa.com,Delhi NCR,edtech,yes,https://www.suraasa.com/,https://jobs.suraasa.com/explore,zohorecruit,suraasa,https://suraasa.zohorecruit.in/jobs/Careers,,,,,zohorecruit:suraasa,high,
+Stoa School,stoa.school,Bengaluru,edtech,yes,https://stoa.school,,,,,,,,,,medium,site reachable; no careers page or job board found
+Hero Vired,herovired.com,Mumbai,edtech,yes,https://herovired.com,https://herovired.com/careers,,,,,,,,,high,
+Board Infinity,boardinfinity.com,Delhi NCR,edtech,yes,https://www.boardinfinity.com/,https://www.boardinfinity.com/career-services/,,,,,,,,,high,
+Sunstone,sunstone.in,Delhi NCR,edtech,yes,https://sunstone.in,https://sunstone.in/careers,,,,,,,,,high,
+Jaro Education,jaroeducation.com,Mumbai,edtech,yes,https://www.jaroeducation.com:443/,https://www.thehansindia.com/hans/education-careers/online-mba-what-working-professionals-should-consider-1123239,,,,,,,,,high,
+Edureka,edureka.co,Bengaluru,edtech,yes,https://www.edureka.co:443/,https://www.edureka.co/careers,,,,,,,,,high,
+Intellipaat,intellipaat.com,Bengaluru,edtech,yes,https://intellipaat.com,https://www.financialexpress.com/jobs-career/education-upward-trajectory-200-rise-in-enrolment-in-upskilling-and-reskilling-courses-2315472/,,,,,,,,,high,
+Practically,practically.com,Hyderabad,edtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Embibe,embibe.com,Bengaluru,edtech,yes,https://www.embibe.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Lido Learning,lidolearning.com,Mumbai,edtech,yes,https://www.lidolearning.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+PlanetSpark,planetspark.in,Delhi NCR,edtech,yes,https://www.planetspark.in/,https://www.planetspark.in/careers,,,,,,,,,high,
+Codeyoung,codeyoung.com,Bengaluru,edtech,yes,https://www.codeyoung.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Brightchamps,brightchamps.com,Delhi NCR,edtech,yes,https://brightchamps.com,https://brightchamps.com/careers-teacher,,,,,,,,,high,
+Kutumb,kutumbapp.com,Bengaluru,social,yes,https://kutumbapp.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Moj,mojapp.in,Bengaluru,social,yes,https://mojapp.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Josh,myjosh.in,Bengaluru,social,yes,https://myjosh.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Koo,kooapp.com,Bengaluru,social,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 404)
+Pratilipi,pratilipi.com,Bengaluru,media,yes,https://www.pratilipi.com/?redirect=ecs&host=pratilipi.com,https://english.pratilipi.com/work-with-us,,,,,,,,,high,
+STAGE,stage.in,Delhi NCR,media,yes,https://www.stage.in/,https://stage.zohorecruit.in/jobs/Careers,zohorecruit,stage,https://stage.zohorecruit.in/jobs/Careers,,,,,zohorecruit:stage,high,
+Eloelo,eloelo.in,Bengaluru,social,yes,https://eloelo.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+FRND,frnd.app,Bengaluru,social,yes,https://frnd.app,https://interact.global/contact,,,,,,,,,high,
+WinZO,winzogames.com,Delhi NCR,gaming,yes,https://www.winzogames.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Zupee,zupee.com,Delhi NCR,gaming,yes,https://www.zupee.com:443/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Rooter,rooter.gg,Delhi NCR,gaming,yes,https://www.rooter.gg/,https://in.linkedin.com/company/hello-rooter,,,,,,,,,high,
+Loco,loco.gg,Mumbai,gaming,yes,https://loco.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+SuperGaming,supergaming.com,Pune,gaming,yes,https://www.supergaming.com/,https://www.supergaming.com/careers.html,,,,,,,,,high,
+Head Digital Works,headdigitalworks.com,Hyderabad,gaming,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Junglee Games,jungleegames.com,Delhi NCR,gaming,yes,https://www.jungleegames.com:443/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Gameberry Labs,gameberry.games,Bengaluru,gaming,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Moonfrog Labs,moonfroglabs.com,Bengaluru,gaming,yes,https://moonfroglabs.com,https://moonfroglabs.com/careers/,,,,,,,,,high,
+Octro,octro.com,Delhi NCR,gaming,yes,https://www.octro.com/,https://www.octro.com/career.html,,,,,,,,,high,
+Pocket Aces,pocketaces.in,Mumbai,media,yes,https://pocketaces.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+InShorts,inshorts.com,Delhi NCR,media,yes,https://inshorts.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Public,public.app,Bengaluru,media,yes,https://public.app,https://public.app/jobs,greenhouse,public,https://job-boards.greenhouse.io/public,yes,5,0,,,medium,slug guess; board name 'Public'
+Way2News,way2news.com,Hyderabad,media,yes,https://way2news.com,https://way2news.com/career1.html,,,,,,,,,high,
+Lokal,getlokalapp.com,Bengaluru,media,yes,https://www.lokalapps.com/,https://www.lokalapps.com/careers,workable,lokal-app,https://apply.workable.com/lokal-app,,,,,workable:lokal-app,high,
+JioSaavn,jiosaavn.com,Mumbai,media,yes,https://www.jiosaavn.com/,https://www.jiosaavn.com/careers,,,,,,,,,high,
+Aha,aha.video,Hyderabad,media,yes,https://www.aha.video/,,,,,,,,,,medium,site reachable; no careers page or job board found
+District,district.in,Delhi NCR,consumer,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Skillmatics,skillmatics.com,Mumbai,d2c,yes,https://www.innsofaurora.com/,https://www.innsofaurora.com/careers/,,,,,,,,,high,
+Magicpin,magicpin.in,Delhi NCR,consumer,yes,https://magicpin.in,https://magicpin.in/careers,,,,,,,,,high,
+Nearbuy,nearbuy.com,Delhi NCR,consumer,yes,https://www.nearbuy.com,https://www.nearbuy.com/careers,,,,,,,,,high,
+Square Yards,squareyards.com,Delhi NCR,proptech,yes,https://www.squareyards.com/,https://www.squareyards.com/career,,,,,,,,,high,
+NestAway,nestaway.com,Bengaluru,proptech,yes,https://www.nestaway.com/,https://www.nestaway.com/careers,,,,,,,,,high,
+Colive,colive.com,Bengaluru,proptech,yes,https://www.colive.com/,https://www.colive.com/careers/,,,,,,,,,high,
+Your-Space,your-space.in,Delhi NCR,proptech,yes,https://www.your-space.in/,https://www.your-space.in/careers/,,,,,,,,,high,
+Settl,settl.in,Bengaluru,proptech,yes,https://settlin.in/?utm_source=short.io&utm_medium=web,https://settlin.in/careers,,,,,,,,,high,
+Smartworks,smartworksoffice.com,Delhi NCR,proptech,yes,https://www.smartworksoffice.com:443/,https://www.smartworksoffice.com:443/careers/,,,,,,,,,high,
+Awfis,awfis.com,Delhi NCR,proptech,yes,https://www.awfis.com/,https://awfis.keka.com/careers,keka,awfis,https://awfis.keka.com/careers,,,,,keka:awfis,high,
+91springboard,91springboard.com,Delhi NCR,proptech,yes,https://www.91springboard.com/,https://www.91springboard.com/careers/,darwinbox,91springboard,https://91springboard.darwinbox.in/ms/candidate/careers,,,,,darwinbox:91springboard,high,
+BHIVE,bhiveworkspace.com,Bengaluru,proptech,yes,https://bhiveworkspace.com,https://bhive.careers/employee-referral/,,,,,,,,,high,
+Table Space,tablespace.com,Bengaluru,proptech,yes,https://tablespace.com,https://tablespace.com/careers,,,,,,,,,high,
+Brick&Bolt,bricknbolt.com,Bengaluru,proptech,yes,https://www.bricknbolt.com:443/,https://www.bricknbolt.com/careers,,,,,,,,,high,
+Powerplay,getpowerplay.in,Bengaluru,saas,yes,https://www.getpowerplay.in/,https://www.getpowerplay.in/not-found/,,,,,,,,,high,
+Arzooo,arzooo.com,Bengaluru,b2b,yes,https://www.arzooo.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Shopkirana,shopkirana.com,Indore,b2b,yes,https://www.shopkirana.com/,https://www.shopkirana.com/career,,,,,,,,,high,
+Fynd,fynd.com,Mumbai,commerce,yes,https://www.fynd.com/,https://www.fynd.com/careers,,,,,,,,,high,
+Shopflo,shopflo.com,Bengaluru,commerce,yes,https://shopflo.com,https://recruiterflow.com/shopflo/jobs,keka,shopflo,https://shopflo.keka.com/careers,,,,,keka:shopflo,high,
+GoKwik,gokwik.co,Delhi NCR,commerce,yes,https://www.gokwik.co/?_gc=1,https://gokwik.keka.com/careers/,keka,gokwik,https://gokwik.keka.com/careers,,,,,keka:gokwik,high,
+Simpl,getsimpl.com,Bengaluru,fintech,yes,https://getsimpl.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Snapmint,snapmint.com,Mumbai,fintech,yes,https://snapmint.com,https://careers.snapmint.com/snapmint/,,,,,,,,,high,
+ZestMoney,zestmoney.in,Bengaluru,fintech,yes,https://www.zestmoney.in/,https://www.zestmoney.in/career/,freshteam,zestmoney-1628938701122,https://zestmoney-1628938701122.freshteam.com/jobs,,,,,freshteam:zestmoney-1628938701122,high,
+Dukaan,mydukaan.io,Bengaluru,commerce,yes,https://mydukaan.io,https://mydukaan.io/jobs,,,,,,,,,high,
+Bikayi,bikayi.com,Bengaluru,commerce,yes,https://bikglobal.notion.site/bikayi-memo,https://bikglobal.notion.site/careers,,,,,,,,,high,
+Unicommerce,unicommerce.com,Delhi NCR,commerce,yes,https://unicommerce.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+EasyEcom,easyecom.io,Delhi NCR,commerce,yes,https://www.easyecom.io/,https://www.easyecom.io/careers,,,,,,,,,high,
+Increff,increff.com,Bengaluru,commerce,yes,https://www.increff.com/,https://www.increff.com/careers,zohorecruit,increff,https://increff.zohorecruit.in/jobs/Careers,,,,yes,zohorecruit:increff,high,
+Vinculum,vinculumgroup.com,Delhi NCR,commerce,yes,https://www.vinculumgroup.com/,https://www.vinculumgroup.com/career/,,,,,,,,,high,
+Omuni,omuni.com,Mumbai,commerce,yes,https://omuni.com,https://careers.shiprocket.in/,,,,,,,,,high,
+Atomberg,atomberg.com,Mumbai,consumer hardware,yes,https://atomberg.com,https://atomberg.com/pages/careers,,,,,,,,,high,
+Agnikul Cosmos,agnikul.in,Chennai,spacetech,yes,https://agnikul.in,https://agnikul.in/careers/,,,,,,,,,high,
+Skyroot Aerospace,skyroot.in,Hyderabad,spacetech,yes,https://www.skyroot.in/,https://www.skyroot.in/careers,zohorecruit,skyroot,https://skyroot.zohorecruit.in/jobs/Careers,,,,,zohorecruit:skyroot,high,
+Pixxel,pixxel.space,Bengaluru,spacetech,yes,https://www.pixxel.space/,https://www.pixxel.space/careers,darwinbox,pixxel,https://pixxel.darwinbox.in/ms/candidate/careers,,,,yes,darwinbox:pixxel,high,
+Digantara,digantara.co.in,Bengaluru,spacetech,yes,https://www.digantara.co.in/,https://www.digantara.co.in/careers,,,,,,,,,high,
+Bellatrix Aerospace,bellatrixaerospace.com,Bengaluru,spacetech,yes,https://bellatrix.aero/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Dhruva Space,dhruvaspace.com,Hyderabad,spacetech,yes,https://www.dhruvaspace.com/,https://www.dhruvaspace.com/careers,,,,,,,,,high,
+GalaxEye,galaxeye.space,Bengaluru,spacetech,yes,https://galaxeye.space,,,,,,,,,,medium,site reachable; no careers page or job board found
+ideaForge,ideaforgetech.com,Mumbai,drones,yes,https://ideaforgetech.com,https://ideaforgetech.com/career,,,,,,,,,high,
+Garuda Aerospace,garudaaerospace.com,Chennai,drones,yes,https://www.garudaaerospace.com,https://www.garudaaerospace.com/company/careers,,,,,,,,,high,
+Skye Air,skyeair.tech,Delhi NCR,drones,yes,https://skyeair.tech,,,,,,,,,,medium,site reachable; no careers page or job board found
+Tonbo Imaging,tonboimaging.com,Bengaluru,deeptech,yes,https://tonboimaging.com/main/,https://tonboimaging.com/main/india/,,,,,,,,,high,
+Netradyne,netradyne.com,Bengaluru,ai,yes,https://www.netradyne.com/,https://www.netradyne.com/company/careers,greenhouse,netradyne,https://job-boards.greenhouse.io/netradyne,yes,37,24,,,medium,slug guess; board name 'Netradyne'
+Tessolve,tessolve.com,Bengaluru,semiconductors,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Mindgrove,mindgrove.in,Chennai,semiconductors,yes,https://mindgrove.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+InCore Semiconductors,incoresemi.com,Chennai,semiconductors,yes,https://incoresemi.com,https://incoresemi.zohorecruit.com/jobs/Careers,zohorecruit,incoresemi,https://incoresemi.zohorecruit.in/jobs/Careers,,,,,zohorecruit:incoresemi,high,
+Saankhya Labs,saankhyalabs.com,Bengaluru,semiconductors,yes,https://saankhyalabs.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Cleartrip,cleartrip.com,Bengaluru,travel,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Thrillophilia,thrillophilia.com,Jaipur,travel,yes,https://www.thrillophilia.com:443/,https://www.thrillophilia.com:443/careers,,,,,,,,,high,
+Zostel,zostel.com,Delhi NCR,travel,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 405)
+Treebo,treebo.com,Bengaluru,travel,yes,https://www.treebo.com/,https://www.treebo.com/join-us/,darwinbox,treebo,https://treebo.darwinbox.in/ms/candidate/careers,,,,,darwinbox:treebo,high,
+FabHotels,fabhotels.com,Delhi NCR,travel,yes,https://www.fabhotels.com/,https://www.fabhotels.com/careers,,,,,,,,,high,
+Pickyourtrail,pickyourtrail.com,Chennai,travel,yes,https://pickyourtrail.com,https://pickyourtrail.com/careers,,,,,,,,,high,
+Scapia,scapia.cards,Bengaluru,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+BookMyForex,bookmyforex.com,Delhi NCR,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Atlys,atlys.com,Delhi NCR,travel,yes,https://www.atlys.com/en-US,https://ca.linkedin.com/company/atlys,ashby,atlys,https://jobs.ashbyhq.com/atlys,yes,29,0,,,medium,slug guess; board has India/remote locations
+Juno School,junoschool.org,Bengaluru,edtech,yes,https://www.junoschool.org/,https://www.junoschool.org/careers,,,,,,,,,high,
+Toddle,toddleapp.com,Bengaluru,edtech,yes,https://www.toddleapp.com/,https://careers.toddleapp.com/,keka,toddle,https://toddle.keka.com/careers,,,,,keka:toddle,high,
+Namma Yatri,nammayatri.in,Bengaluru,mobility,yes,https://nammayatri.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Quick Ride,quickride.in,Bengaluru,mobility,yes,https://quickride.in,https://quickride.in/careers.php,,,,,,,,,high,
+Vogo,vogo.in,Bengaluru,mobility,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Turtlemint,turtlemint.com,Mumbai,insurtech,yes,https://www.turtlemint.com/,https://www.turtlemint.com/careers/,,,,,,,,,high,
+InsuranceDekho,insurancedekho.com,Delhi NCR,insurtech,yes,https://www.insurancedekho.com:443/,https://careers.insurancedekho.com/,darwinbox,insurancedekho,https://insurancedekho.darwinbox.in/ms/candidate/careers,,,,,darwinbox:insurancedekho,high,
+RenewBuy,renewbuy.com,Delhi NCR,insurtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Coverfox,coverfox.com,Mumbai,insurtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Riskcovry,riskcovry.com,Mumbai,insurtech,yes,https://www.riskcovry.com/,https://www.riskcovry.com/careers/,zohorecruit,riskcovry,https://riskcovry.zohorecruit.in/jobs/Careers,,,,,zohorecruit:riskcovry,high,
+Kenko Health,kenkohealth.in,Mumbai,insurtech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Nova Benefits,novabenefits.com,Bengaluru,insurtech,yes,https://www.novabenefits.com/,https://www.novabenefits.com/careers,zohorecruit,novabenefits,https://novabenefits.zohorecruit.in/jobs/Careers,,,,,zohorecruit:novabenefits,high,
+Pazcare,pazcare.com,Bengaluru,insurtech,yes,https://www.pazcare.com/,https://www.pazcare.com/careers-at-pazcare,zohorecruit,pazcare,https://pazcare.zohorecruit.in/jobs/Careers,,,,,zohorecruit:pazcare,high,
+Zopper,zopper.com,Delhi NCR,insurtech,yes,https://www.zopper.com/,https://www.zopper.com/about-us/careers,,,,,,,,,high,
+Paisabazaar,paisabazaar.com,Delhi NCR,fintech,yes,https://www.paisabazaar.com/,https://www.paisabazaar.com/careers,,,,,,,,,high,
+BankBazaar,bankbazaar.com,Chennai,fintech,yes,https://www.bankbazaar.com/,https://www.bankbazaar.com/careers.html,,,,,,,,,high,
+Freo,freo.money,Bengaluru,fintech,yes,https://freo.money,https://freo.money/careers/,,,,,,,,,high,
+Avail Finance,availfinance.in,Bengaluru,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Progcap,progcap.com,Delhi NCR,fintech,yes,https://progcap.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Vayana,vayana.com,Pune,fintech,yes,https://www.vayana.com/,https://www.vayana.com/careers/,,,,,,,,,high,
+CredAble,credable.in,Mumbai,fintech,yes,https://credable.in,https://credable.in/career/,,,,,,,,,high,
+KredX,kredx.com,Bengaluru,fintech,yes,https://www.kredx.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+M1xchange,m1xchange.com,Delhi NCR,fintech,yes,https://www.m1xchange.com/,https://www.m1xchange.com/career/,,,,,,,,,high,
+Yubi,go-yubi.com,Chennai,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Northern Arc,northernarc.com,Chennai,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Aye Finance,ayefin.com,Delhi NCR,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Ummeed Housing,ummeedhfc.com,Delhi NCR,fintech,yes,https://www.ummeedhfc.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Easy Home Finance,easyhomefinance.in,Mumbai,fintech,yes,https://easyhomefinance.in,https://easyhomefinance.in/careers,,,,,,,,,high,
+Varthana,varthana.com,Bengaluru,fintech,yes,https://varthana.com,https://bfsi.eletsonline.com/from-classrooms-to-careers-transforming-education-through-financial-empowerment/,,,,,,,,,high,
+Propelld,propelld.com,Bengaluru,fintech,yes,https://propelld.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+GyanDhan,gyandhan.com,Delhi NCR,fintech,yes,https://www.gyandhan.com/,https://www.gyandhan.com/study-abroad/consultants/globaltree-careers-pvt-ltd,,,,,,,,,high,
+CityMall,citymall.live,Delhi NCR,ecommerce,yes,https://citymall.live,,,,,,,,,,medium,site reachable; no careers page or job board found
+Kirana Club,kiranaclub.com,Delhi NCR,b2b,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Kapiva,kapiva.in,Bengaluru,d2c,yes,https://kapiva.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Wellbeing Nutrition,wellbeingnutrition.com,Mumbai,d2c,yes,https://wellbeingnutrition.com,https://wellbeingnutrition.com/pages/careers,,,,,,,,,high,
+Supertails,supertails.com,Bengaluru,d2c,yes,https://supertails.com,https://petfully.keka.com/careers,keka,petfully,https://petfully.keka.com/careers,,,,,keka:petfully,high,
+Heads Up For Tails,headsupfortails.com,Delhi NCR,d2c,yes,https://headsupfortails.com,https://headsupfortails.com/pages/careers,,,,,,,,,high,
+Wiggles,wiggles.in,Bengaluru,d2c,yes,https://www.wiggles.in/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Zigly,zigly.com,Delhi NCR,d2c,yes,https://zigly.com,https://zigly.com/,,,,,,,,,high,
+Drools,drools.com,Bengaluru,d2c,yes,https://drools.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Furlenco,furlenco.com,Bengaluru,consumer,yes,https://www.furlenco.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+RentoMojo,rentomojo.com,Bengaluru,consumer,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Cashify,cashify.in,Delhi NCR,recommerce,yes,https://www.cashify.in:443/,https://www.cashify.in:443/career,,,,,,,,,high,
+Yaantra,yaantra.com,Delhi NCR,recommerce,yes,https://www.yaantra.com/,https://www.yaantra.com/PageNotFound,,,,,,,,,high,
+Servify,servify.in,Mumbai,consumer,yes,https://servify.com:443/in/,https://servify.com/in/careers/,,,,,,,,,high,
+Onsitego,onsitego.com,Mumbai,consumer,yes,https://onsitego.com,https://onsitego.com/careers,keka,onsitego,https://onsitego.keka.com/careers,,,,,keka:onsitego,high,
+Housejoy,housejoy.in,Bengaluru,consumer,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Pagarbook,pagarbook.com,Bengaluru,saas,yes,https://pagarbook.com,https://www.linkedin.com/jobs/search/?keywords=Pagarbook&amp;location=India,,,,,,,,,high,
+Sarvagram,sarvagram.com,Bengaluru,fintech,yes,https://www.sarvagram.com/,https://sarvagram.zohorecruit.in/jobs/Careers,zohorecruit,sarvagram,https://sarvagram.zohorecruit.in/jobs/Careers,,,,,zohorecruit:sarvagram,high,
+Jai Kisan,jai-kisan.com,Mumbai,fintech,yes,https://www.jai-kisan.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Samunnati,samunnati.com,Chennai,agritech,yes,https://samunnati.com,https://samunnati.darwinbox.in/ms/candidate/careers,darwinbox,samunnati,https://samunnati.darwinbox.in/ms/candidate/careers,,,,,darwinbox:samunnati,high,
+Kaleidofin,kaleidofin.com,Chennai,fintech,yes,https://www.kaleidofin.com/,https://www.kaleidofin.com/careers,instahyre,kaleidofin,,,,,,instahyre:kaleidofin,high,
+Vastu Housing,vastuhfc.com,Mumbai,fintech,yes,https://www.vastuhfc.com/,https://www.vastuhfc.com/careers,,,,,,,,,high,
+Ola Maps,olamaps.io,Bengaluru,saas,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Genie Maps,geniemaps.in,Bengaluru,saas,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+CoRover BharatGPT,bharatgpt.ai,Bengaluru,ai,yes,https://bharatgpt.ai,,,,,,,,,,medium,site reachable; no careers page or job board found
+Smallest.ai,smallest.ai,Bengaluru,ai,yes,https://smallest.ai,https://jobs.ashbyhq.com/smallest,ashby,smallest,https://jobs.ashbyhq.com/smallest,yes,2,1,,ashby:smallest,high,
+Sarvagya,sarvagya.ai,Bengaluru,ai,yes,https://www.sarvagya.ai/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Dubverse,dubverse.ai,Delhi NCR,ai,yes,https://dubverse.ai,https://dubverse-ai.notion.site/dubverse-ai/Careers-at-Dubverse-afd52b8d135f44cab3f94124a00b5582,notion,dubverseai,,,,,,notion:dubverseai,high,
+Pepper Content,peppercontent.io,Mumbai,ai,yes,https://www.pepper.inc/,https://www.pepper.inc/careers/,,,,,,,,,high,
+Writesonic,writesonic.com,Bengaluru,ai,yes,https://writesonic.com,https://writesonic.com/careers,workable,writesonic,https://apply.workable.com/writesonic,,,,yes,workable:writesonic,high,
+Rocket.new,rocket.new,Bengaluru,ai,yes,https://www.rocket.new/,https://www.rocket.new/careers,,,,,,,,,high,
+Emergent,emergent.sh,Bengaluru,ai,yes,https://emergent.sh,https://emergent.sh/careers,,,,,,,,,high,
+Lyzr,lyzr.ai,Bengaluru,ai,yes,https://www.lyzr.ai/,https://careers.lyzr.ai/,ashby,lyzr,https://jobs.ashbyhq.com/lyzr,yes,36,0,,,medium,slug guess; board has India/remote locations
+Nurix AI,nurix.ai,Bengaluru,ai,yes,https://www.nuplay.ai/,https://www.nuplay.ai/use-case/how-nurix-ai-streamlined-hiring-for-airline-operations-staff,keka,nurix,https://nurix.keka.com/careers,,,,,keka:nurix,high,
+Atomicwork,atomicwork.com,Bengaluru,ai,yes,https://www.atomicwork.com/,https://www.atomicwork.com/company/careers,,,,,,,,,high,
+Spry,spry.so,Bengaluru,ai,yes,https://spry.so,,,,,,,,,,medium,site reachable; no careers page or job board found
+Floworks,floworks.ai,Bengaluru,ai,yes,https://www.floworks.ai/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Kalvium,kalvium.com,Bengaluru,edtech,yes,https://kalvium.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Entri,entri.app,Kochi,edtech,yes,https://entri.app,https://entri.app/career-guidance/?utm_source=home_page_visitors&utm_medium=entri.app_home_page,,,,,,,,,high,
+Fold,fold.money,Bengaluru,fintech,yes,https://fold.money,https://fold.money/,,,,,,,,,high,
+Kiwi,gokiwi.in,Bengaluru,fintech,yes,https://gokiwi.in,https://jobs.ashbyhq.com/kiwi,ashby,kiwi,https://jobs.ashbyhq.com/kiwi,yes,4,0,,,medium,slug guess; board has India/remote locations
+Super.money,super.money,Bengaluru,fintech,yes,https://super.money,https://job-boards.greenhouse.io/super,greenhouse,super,https://job-boards.greenhouse.io/super,yes,0,0,,,medium,slug guess; board name 'Super Technologies'
+Pop,popclub.co.in,Bengaluru,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+OneCard,getonecard.app,Pune,fintech,yes,https://getonecard.app,https://getonecard.app/careers/,,,,,,,,,high,
+Payworld,payworldindia.com,Delhi NCR,fintech,yes,https://www.payworldindia.com,,,,,,,,,,medium,site reachable; no careers page or job board found
+Spice Money,spicemoney.com,Delhi NCR,fintech,yes,https://www.spicemoney.com/,https://www.spicemoney.com/career/,,,,,,,,,high,
+PayNearby,paynearby.in,Mumbai,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Eko,eko.in,Delhi NCR,fintech,yes,https://eko.in,https://job-boards.greenhouse.io/eko,greenhouse,eko,https://job-boards.greenhouse.io/eko,yes,0,0,,,medium,slug guess; board name 'eko'
+Airpay,airpay.co.in,Mumbai,fintech,yes,https://www.airpay.co.in/,https://www.airpay.co.in/jobs,,,,,,,,,high,
+Paysharp,paysharp.in,Bengaluru,fintech,yes,https://www.paysharp.in/,,,,,,,,,,medium,site reachable; no careers page or job board found
+PayGlocal,payglocal.in,Bengaluru,fintech,yes,https://payglocal.in,https://payglocal.in/careers,,,,,,,,,high,
+Xflow,xflowpay.com,Bengaluru,fintech,yes,https://www.xflowpay.com/,https://www.xflowpay.com/careers,,,,,,,,,high,
+Skydo,skydo.com,Bengaluru,fintech,yes,https://www.skydo.com:443/,https://www.skydo.com:443/careers,keka,skydo,https://skydo.keka.com/careers,,,,,keka:skydo,high,
+Briskpe,briskpe.com,Mumbai,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Aspora,aspora.com,Bengaluru,fintech,yes,https://www.aspora.com/,https://aspora.notion.site/Careers-at-Aspora-2c41ab62faf580d782c9db3e06ccb605,notion,aspora,,,,,,notion:aspora,high,
+Vance,vance.club,Bengaluru,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Mintoak,mintoak.com,Mumbai,fintech,yes,https://www.mintoak.com,https://www.mintoak.com/career,,,,,,,,,high,
+Zwitch,zwitch.io,Mumbai,fintech,yes,https://www.zwitch.io/,https://www.zwitch.io/careers,,,,,,,,,high,
+Finvu,finvu.in,Pune,fintech,yes,https://finvu.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+OneMoney,onemoney.in,Bengaluru,fintech,yes,https://www.onemoney.in/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Digio,digio.in,Bengaluru,fintech,yes,https://www.digio.in/,https://www.digio.in/careers,,,,,,,,,high,
+Leegality,leegality.com,Delhi NCR,legaltech,yes,https://www.leegality.com/,https://careers.leegality.com/jobs/Careers,,,,,,,,,high,
+Vakilsearch,vakilsearch.com,Chennai,legaltech,yes,https://vakilsearch.com,https://vakilsearch.com/careers,,,,,,,,,high,
+LegalWiz,legalwiz.in,Ahmedabad,legaltech,yes,https://www.legalwiz.in/,https://www.legalwiz.in/career,,,,,,,yes,,high,
+IndiaFilings,indiafilings.com,Chennai,legaltech,yes,https://www.indiafilings.com/,https://www.indiafilings.com/careers,,,,,,,,,high,
+Quicko,quicko.com,Ahmedabad,fintech,yes,https://quicko.com,https://quicko.zohorecruit.in/jobs/Careers,zohorecruit,quicko,https://quicko.zohorecruit.in/jobs/Careers,,,,,zohorecruit:quicko,high,
+TaxBuddy,taxbuddy.com,Mumbai,fintech,yes,https://www.taxbuddy.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+EZTax,eztax.in,Hyderabad,fintech,yes,https://eztax.in,https://eztax.in/careers,,,,,,,,,high,
+Tax2win,tax2win.in,Jaipur,fintech,yes,https://tax2win.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Suvidha Saathi,suvidhasaathi.com,Bengaluru,fintech,,,,,,,,,,,,uncertain,homepage not reachable (HTTP None)
+Zype,getzype.com,Mumbai,fintech,yes,https://www.getzype.com/,https://www.getzype.com/job-openings/,,,,,,,,,high,
+TrueBalance,truebalance.io,Delhi NCR,fintech,yes,https://www.truebalance.io:443/,https://www.truebalance.io:443/careers,,,,,,,,,high,
+Moneyfront,moneyfront.in,Mumbai,fintech,yes,https://moneyfront.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Fyers,fyers.in,Bengaluru,fintech,yes,https://fyers.in,https://recruit.fyers.in/jobs/Careers,,,,,,,,,high,
+Alice Blue,aliceblueonline.com,Bengaluru,fintech,yes,https://aliceblueonline.com,https://aliceblueonline.com/careers,,,,,,,,,high,
+mStock,mstock.com,Mumbai,fintech,yes,https://www.mstock.com/,,,,,,,,,,medium,site reachable; no careers page or job board found
+Sahi,sahi.com,Bengaluru,fintech,yes,https://www.sahi.com:443/,https://www.sahi.com:443/career,,,,,,,,,high,
+Liquide,liquide.life,Bengaluru,fintech,yes,https://liquide.life,https://liquide.life/careers,zohorecruit,liquide,https://liquide.zohorecruit.in/jobs/Careers,,,,,zohorecruit:liquide,high,
+StockGro,stockgro.club,Bengaluru,fintech,yes,https://www.stockgro.club/,https://www.stockgro.club/careers/,,,,,,,,,high,
+Univest,univest.in,Mumbai,fintech,yes,https://univest.in,,,,,,,,,,medium,site reachable; no careers page or job board found
+Pi42,pi42.com,Bengaluru,crypto,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Giottus,giottus.com,Chennai,crypto,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+ZebPay,zebpay.com,Mumbai,crypto,,,,,,,,,,,,uncertain,homepage not reachable (HTTP 403)
+Biconomy,biconomy.io,Bengaluru,crypto,yes,https://www.biconomy.io/,https://www.biconomy.io/careers,,,,,,,,,high,
+Router Protocol,routerprotocol.com,Jaipur,crypto,yes,https://www.routerprotocol.com/,https://www.routerprotocol.com/careers,,,,,,,,,high,
+Push Protocol,push.org,Delhi NCR,crypto,yes,https://push.org,,notion,pushprotocol,,,,,,notion:pushprotocol,high,
+Instadapp,instadapp.io,Delhi NCR,crypto,yes,https://instadapp.io,,,,,,,,,,medium,site reachable; no careers page or job board found
+Quillhash,quillaudits.com,Delhi NCR,crypto,yes,https://www.quillaudits.com/,https://www.quillaudits.com/careers,,,,,,,,,high,
+Shardeum,shardeum.org,Bengaluru,crypto,yes,https://shardeum.org,https://docs.google.com/forms/d/e/1FAIpQLScU5tNho2lvoUSrsTZUOqXXWDfZpqxdwie7gNCtUeNX-rhuuw/viewform,,,,,,,,,high,
