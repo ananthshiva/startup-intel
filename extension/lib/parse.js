@@ -76,7 +76,9 @@ export function interpret(raw) {
   let domain = url.domain;
   if (!domain && ld.companyUrl) domain = fromUrl(ld.companyUrl).domain;
 
-  const description = String(site.description || ld.description || g.text || "").trim();
+  // On LinkedIn and Naukri the rest of the page is other jobs and ads, so
+  // never fall back to it: skills from there would not be this posting's.
+  const description = String(site.description || ld.description || (url.kind === "jobsite" ? "" : g.text) || "").trim();
   const listed = [site.skills, ld.skills].filter(Boolean).join(", ");
   const isJob = Boolean(raw.jsonld || (site.title && site.description) || /\b(responsibilit|requirement|qualification|what you('|’)ll do|about the role|job description)/i.test(description));
 
@@ -91,7 +93,10 @@ const wordRe = (w) => new RegExp(`(^|[^A-Za-z0-9+#])${esc(w)}(s)?(?=$|[^A-Za-z0-
 const PREFERRED_HEAD = /\b(nice to have|good to have|preferred|bonus|plus points?|added advantage|desirable|optional)\b/i;
 const REQUIRED_HEAD = /\b(requirements?|qualifications?|must have|you (have|bring|will need)|what we('|’)re looking for|who you are|skills|eligibility|about you)\b/i;
 const OTHER_HEAD = /\b(responsibilit|what you('|’)ll do|the role|about (us|the company)|benefits|perks|why join|what we offer|role overview)\b/i;
-const PREFERRED_LINE = /\b(is a plus|are a plus|preferred|nice to have|good to have|bonus|advantage|desirable|ideally)\b/i;
+const PREFERRED_LINE = /\b(is a plus|are a plus|preferred|nice to have|good to have|bonus|advantage|desirable|ideally|optional|optionally)\b/i;
+// "A strong background in PHP and Java, with optional experience in Golang":
+// only the clause that says optional makes its skills optional.
+const clauses = (line) => line.split(/[,;]|\s(?=(?:with|but|and ideally|plus)\s)/i);
 const RESP_HEAD = /\b(responsibilit|what you('|’)ll do|what you will do|your role|the role|day to day|key result areas|kras?)\b/i;
 
 const isHeading = (line) => line.length < 70 && !/[.;]$/.test(line) && !/^[•\-*·▪◦●]/.test(line);
@@ -122,9 +127,12 @@ export function extractSkills(description, listed = "") {
       else if (REQUIRED_HEAD.test(line)) section = "required";
       else if (OTHER_HEAD.test(line)) section = "other";
     }
-    const importance = section === "preferred" || PREFERRED_LINE.test(line) ? "preferred" : "required";
+    const parts = clauses(line);
+    const wholeLine = section === "preferred" || PREFERRED_LINE.test(parts[0]);
     for (const s of DICT) {
       if (!s.res.some((re) => re.test(line))) continue;
+      const own = parts.filter((c) => s.res.some((re) => re.test(c)));
+      const importance = wholeLine || (own.length > 0 && own.every((c) => PREFERRED_LINE.test(c))) ? "preferred" : "required";
       const prev = out.get(s.name);
       // Keep the strongest reason: a requirements line beats a "nice to have" or a description line.
       if (!prev || (prev.importance === "preferred" && importance === "required"))

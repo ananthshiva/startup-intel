@@ -6,7 +6,7 @@ export const SKILLS = {
   technical: [
     ["Python"], ["Java"], ["JavaScript", "JS"], ["TypeScript", "TS"], ["Go", "Golang"], ["Rust"], ["C++", "CPP"], ["C#"],
     ["Kotlin"], ["Swift"], ["Scala"], ["Ruby"], ["PHP"], ["SQL"], ["NoSQL"], ["R"], ["Dart"],
-    ["React", "ReactJS", "React.js"], ["React Native"], ["Next.js", "NextJS"], ["Angular"], ["Vue", "Vue.js"], ["Node.js", "NodeJS"],
+    ["React", "ReactJS", "React.js"], ["React Native"], ["Next.js", "NextJS"], ["Angular"], ["Vue", "Vue.js"], ["Node.js", "NodeJS", "Node js"],
     ["Django"], ["Flask"], ["FastAPI"], ["Spring Boot", "Spring"], ["Ruby on Rails", "Rails"], ["Flutter"], ["Android"], ["iOS"],
     ["HTML"], ["CSS"], ["GraphQL"], ["REST APIs", "REST", "RESTful"], ["gRPC"], ["Microservices"], ["Distributed systems"],
     ["System design"], ["Data structures"], ["Algorithms"], ["Machine learning", "ML"], ["Deep learning"], ["NLP"],

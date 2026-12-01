@@ -15,14 +15,24 @@
   };
   const meta = (name) =>
     document.querySelector(`meta[property="${name}"], meta[name="${name}"]`)?.getAttribute("content")?.trim() || "";
+  // Text with its line breaks kept. innerText loses them when the element is
+  // hidden or clamped (LinkedIn's "Show more"), and textContent glues
+  // "About the job" onto the next sentence, so build lines from the HTML.
+  // DOMParser makes an inert document: nothing in it loads or runs.
   const htmlToText = (html) => {
-    const d = document.createElement("div");
-    d.innerHTML = String(html || "")
-      .replace(/<\s*br\s*\/?>/gi, "\n")
-      .replace(/<\/(p|li|div|h[1-6]|ul|ol|tr)>/gi, "\n")
-      .replace(/<li[^>]*>/gi, "\n• ");
-    return (d.textContent || "").replace(/\n{3,}/g, "\n\n").trim();
+    const d = new DOMParser().parseFromString(
+      String(html || "")
+        .replace(/\s+/g, " ")
+        .replace(/<\s*br\s*\/?>/gi, "\n")
+        .replace(/<\/(p|li|div|h[1-6]|ul|ol|tr|section|header|article)>/gi, "$&\n")
+        .replace(/<li[^>]*>/gi, "\n• "),
+      "text/html",
+    );
+    d.querySelectorAll("script, style, button, noscript, svg").forEach((e) => e.remove());
+    return (d.body.textContent || "")
+      .split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
   };
+  const blockText = (el) => (el ? htmlToText(el.innerHTML) : "");
 
   // 1. Structured data: most careers pages, Naukri and LinkedIn's public pages
   //    publish a schema.org JobPosting for search engines.
@@ -78,7 +88,7 @@
         }
         return "";
       })(),
-      description: txt(first([
+      description: blockText(first([
         "#job-details", ".jobs-description__content", ".jobs-description-content__text",
         ".show-more-less-html__markup", ".description__text",
       ])).slice(0, MAX),
@@ -89,7 +99,7 @@
       name: "naukri",
       title: txt(first(['[class*="jd-header-title"]', "header h1", "main h1", "h1"])),
       company: txt(first(['[class*="jd-header-comp-name"] a', '[class*="jd-header-comp-name"]', ".jd-header-comp-name"])),
-      description: txt(first(['[class*="dang-inner-html"]', '[class*="job-desc"]', "section.job-desc"])).slice(0, MAX),
+      description: blockText(first(['[class*="dang-inner-html"]', '[class*="job-desc"]', "section.job-desc"])).slice(0, MAX),
       skills: [...document.querySelectorAll('[class*="key-skill"] a, [class*="key-skill"] span.chip, .key-skill a')]
         .map(txt).filter((s) => s && s.length < 60).join(", "),
     };
@@ -107,7 +117,7 @@
       ogSite: meta("og:site_name"),
       ogTitle: meta("og:title"),
       docTitle: document.title,
-      text: txt(main).slice(0, MAX),
+      text: blockText(main).slice(0, MAX),
     },
   };
 })();

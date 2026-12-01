@@ -45,6 +45,7 @@ const site = `http://127.0.0.1:${server.address().port}`;
 const PAGES = {
   "https://www.linkedin.com/jobs/view/4100000001/": "linkedin.html",
   "https://www.linkedin.com/jobs/search/?currentJobId=4100000002": "linkedin-renamed.html",
+  "https://www.linkedin.com/jobs/search?keywords=backend%20engineer&location=Bengaluru": "linkedin-guest.html",
   "https://www.naukri.com/job-listings-data-analyst-zestmoney-bengaluru-2-to-4-years-011225000123": "naukri.html",
   "https://careers.grocerly.in/jobs/product-designer": "careers-jsonld.html",
   "https://kitekart.com/careers/senior-frontend-engineer": "careers-plain.html",
@@ -91,6 +92,7 @@ for (const [url, file] of Object.entries(PAGES)) {
     skills: await popup.locator(".chips").first().locator(".chip").allInnerTexts().catch(() => []),
     preferred: await popup.locator(".chip.pref").allInnerTexts(),
     have: await popup.locator(".chip.have").allInnerTexts(),
+    quotes: await popup.locator(".chip").evaluateAll((els) => els.map((e) => e.title.split("\n")[0])),
     text: await popup.locator("main").innerText(),
   };
   if (shots) await popup.addStyleTag({ content: "main { max-height: none }" });
@@ -101,7 +103,7 @@ for (const [url, file] of Object.entries(PAGES)) {
 await ctx.close();
 server.close();
 
-for (const [f, r] of Object.entries(results)) console.log(f, JSON.stringify({ ...r, text: undefined }));
+for (const [f, r] of Object.entries(results)) console.log(f, JSON.stringify({ ...r, text: undefined, quotes: undefined }));
 console.log("lookup requests:", JSON.stringify(seen));
 
 const li = results["linkedin.html"];
@@ -118,6 +120,17 @@ const lr = results["linkedin-renamed.html"];
 assert.equal(lr.title, "Backend Engineer");
 assert.equal(lr.company, "Acmepay");
 assert.match(lr.text, /This role on startup-intel/i);
+
+// A real posting (Eltropy, LinkedIn guest page, 1 Dec 2026). Every skill must
+// be in the posting, each quoted from its own line, none from the job list.
+const lg = results["linkedin-guest.html"];
+assert.equal(lg.title, "Senior Backend Engineer");
+assert.equal(lg.company, "Eltropy");
+for (const s of ["Java", "Go", "PHP", "MongoDB", "Redis", "PostgreSQL", "AWS", "Docker", "Kubernetes", "SQL", "Git", "Communication", "Problem solving"])
+  assert.ok(lg.skills.includes(s) || lg.preferred.includes(s), `guest: missing ${s}`);
+for (const s of ["Tableau", "Excel", "Figma", "Python"]) assert.ok(![...lg.skills, ...lg.preferred].includes(s), `guest: invented ${s}`);
+assert.deepEqual(lg.preferred, ["Node.js"]);
+for (const q of lg.quotes) assert.ok(q.length < 300 && !/About The Job/.test(q), `quote is not one line: ${q.slice(0, 80)}`);
 
 const nk = results["naukri.html"];
 assert.equal(nk.title, "Data Analyst");

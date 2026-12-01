@@ -54,3 +54,10 @@ test("LinkedIn company from the tab title when the panel has none", () => {
     generic: { docTitle: "(12) Backend Engineer | Acmepay | LinkedIn" } });
   assert.deepEqual(j.companies, ["Acmepay"]);
 });
+
+test("only the optional clause is optional", () => {
+  const by = Object.fromEntries(extractSkills("The ideal candidate has a strong background in PHP and Java, with optional experience in Golang and Node.js.").map((x) => [x.name, x.importance]));
+  assert.deepEqual(by, { PHP: "required", Java: "required", Go: "preferred", "Node.js": "preferred" });
+  const nice = extractSkills("Nice to have: Docker, Kubernetes").map((x) => x.importance);
+  assert.deepEqual(nice, ["preferred", "preferred"]);
+});
