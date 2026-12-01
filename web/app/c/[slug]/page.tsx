@@ -244,7 +244,7 @@ export default async function CompanyPage({ params }: Props) {
         })}
       </section>
 
-      <FundingAndFounders claims={claims} />
+      <FundingAndFounders claims={claims} openRoles={jobs.length} />
 
       <section id="news">
         <h2>Recent news</h2>
@@ -261,7 +261,7 @@ export default async function CompanyPage({ params }: Props) {
       <section className="quiet muted small">
         <h2>Not covered yet</h2>
         <p>
-          Revenue and profitability from filings, and competitors, are coming next.
+          Revenue from company filings, and competitors, are coming next.
           Until then, they are shown as nothing rather than as a guess.
         </p>
         <p>

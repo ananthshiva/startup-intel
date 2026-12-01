@@ -49,7 +49,19 @@ function Facts({ items }: { items: Claim[] }) {
 
 const roundDate = (c: Claim) => c.sources?.published_at ?? c.created_at;
 
-export default function FundingAndFounders({ claims }: { claims: Claim[] }) {
+// Rough headcount bands for Indian startups by latest funding stage. A rule
+// of thumb, not data: shown only as an Estimate, with this method stated,
+// and only when no source states the company's size.
+const SIZE_BANDS: [RegExp, string][] = [
+  [/^(Pre-seed|Seed)/, "5 to 30"],
+  [/^(Pre-Series A|Series A)/, "20 to 100"],
+  [/^Series B/, "60 to 300"],
+  [/^Series C/, "150 to 600"],
+  [/^Series D/, "300 to 1,500"],
+  [/^Series [E-H]|^Pre-IPO/, "500 to 3,000"],
+];
+
+export default function FundingAndFounders({ claims, openRoles }: { claims: Claim[]; openRoles?: number }) {
   const f = (field: string) => claims.filter((c) => c.field === field && c.label !== "unavailable" && c.value);
 
   // Funding rounds: one round is reported by many outlets with different
@@ -121,14 +133,26 @@ export default function FundingAndFounders({ claims }: { claims: Claim[] }) {
 
   // Founders: company site (Verified) and Wikidata (Reported), merged by name.
   const founders = new Map<string, { name: string; claims: Claim[] }>();
-  [...f("founders"), ...f("wd_founder")].forEach((c) => {
+  [...f("founders"), ...f("wd_founder"), ...f("wp_founder")].forEach((c) => {
     const k = norm(c.value!);
     founders.set(k, { name: founders.get(k)?.name ?? c.value!, claims: [...(founders.get(k)?.claims ?? []), c] });
   });
   const ventures = f("founder_venture");
 
-  const founded = [...f("founded"), ...f("wd_founded")];
-  const size = [...f("team_size"), ...f("wd_employees")];
+  const founded = [...f("founded"), ...f("wd_founded"), ...f("wp_founded")];
+  const size = [...f("team_size"), ...f("wd_employees"), ...f("wp_employees")];
+  const revenue = [...f("wp_revenue"), ...f("wp_net_income")];
+  const keyPeople = f("wp_key_people");
+  const ipo = plans.some((p) => p.kind === "IPO");
+  const stageRound = named?.[0].value!.match(ROUND)?.[0];
+  const sizeBand = listed.length || ipo
+    ? { range: "1,000 or more", basis: listed.length ? "listed on a stock exchange" : "preparing for an IPO" }
+    : stageRound
+      ? (() => {
+          const b = SIZE_BANDS.find(([re]) => re.test(stageRound));
+          return b ? { range: b[1], basis: `latest reported round: ${stageRound}` } : null;
+        })()
+      : null;
   const offices = [...f("offices"), ...f("wd_hq")];
 
   return (
@@ -160,7 +184,36 @@ export default function FundingAndFounders({ claims }: { claims: Claim[] }) {
       {founded.length ? <Facts items={founded} /> : <Unavailable what="No founding year found." />}
 
       <h3>Size</h3>
-      {size.length ? <Facts items={size} /> : <Unavailable what="The company doesn't state its size, and no public record was found." />}
+      {size.length ? (
+        <Facts items={size} />
+      ) : sizeBand ? (
+        <ul className="claims">
+          <li className="claim">
+            <Label label="estimate" /> About {sizeBand.range} employees
+            <div className="muted small">
+              Rough range for an Indian startup at this stage ({sizeBand.basis}). A rule of thumb, not a count: the
+              real number can be well outside it.
+              {openRoles ? ` It currently lists ${openRoles} open roles on its job board.` : ""}
+            </div>
+          </li>
+        </ul>
+      ) : (
+        <Unavailable what="No source states its size, and there's no funding stage to estimate from." />
+      )}
+
+      <h3>Revenue and profit</h3>
+      {revenue.length ? (
+        <Facts items={revenue} />
+      ) : (
+        <Unavailable what="Not publicly available from the sources we check." />
+      )}
+
+      {keyPeople.length > 0 && (
+        <>
+          <h3>Key people</h3>
+          <Facts items={keyPeople} />
+        </>
+      )}
 
       {offices.length > 0 && (
         <>
