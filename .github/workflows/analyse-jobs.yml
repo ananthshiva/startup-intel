@@ -1,0 +1,25 @@
+name: Analyse jobs
+on:
+  workflow_dispatch:
+    inputs:
+      max_jobs:
+        description: "Most jobs to analyse in this run"
+        required: false
+        default: "100"
+  schedule:
+    - cron: "15 1 * * *"   # daily, 6:45 AM IST, after the job fetch
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r fetchers/requirements.txt
+      - name: Extract skills and requirements from new or changed postings
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python fetchers/analyse_jobs.py ${{ github.event.inputs.max_jobs || '100' }}
