@@ -26,3 +26,11 @@ ul { padding-left: 0; list-style: none; } li { margin: 6px 0; }
 blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--line); }
 .apply { font-size: 14px; white-space: nowrap; }
 .companies li { font-size: 18px; }
+.button { display: inline-block; padding: 8px 14px; border-radius: 6px; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.skills li { margin: 0; }
+.skills summary { cursor: pointer; padding: 3px 10px; border: 1px solid var(--line); border-radius: 14px; list-style: none; }
+.skills details[open] { flex-basis: 100%; }
+.skills blockquote, details blockquote { font-size: 14px; color: var(--muted); }
+.bullets { list-style: disc; padding-left: 22px; }
+.posting { white-space: pre-wrap; font-size: 14px; color: var(--muted); margin-top: 8px; }

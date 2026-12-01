@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getCompany, type Claim, type Job, type News } from "@/lib/db";
+import { getCompany, type Claim, type JobWithAnalysisFlag as Job, type News } from "@/lib/db";
 import { Label, Legend } from "../../Label";
 
 export const revalidate = 600;
@@ -104,7 +104,7 @@ function NewsSection({ news }: { news: News[] }) {
   );
 }
 
-function JobsSection({ jobs }: { jobs: Job[] }) {
+function JobsSection({ jobs, slug }: { jobs: Job[]; slug: string }) {
   if (!jobs.length) return <p className="muted">No open roles on its public job board right now.</p>;
   const groups = groupBy(jobs, (j) => j.department ?? "Other");
   return (
@@ -125,6 +125,11 @@ function JobsSection({ jobs }: { jobs: Job[] }) {
                   {j.employment_type ? ` · ${j.employment_type}` : ""}
                   {j.compensation ? ` · ${j.compensation}` : ""}
                 </span>{" "}
+                {j.job_analyses && (
+                  <a className="apply" href={`/c/${slug}/jobs/${j.id}`}>
+                    What they want →
+                  </a>
+                )}{" "}
                 <a className="apply" href={j.apply_url} rel="noopener" target="_blank">
                   Apply ↗
                 </a>
@@ -179,7 +184,7 @@ export default async function CompanyPage({ params }: Props) {
 
       <section>
         <h2>Open roles ({jobs.length})</h2>
-        <JobsSection jobs={jobs} />
+        <JobsSection jobs={jobs} slug={company.slug} />
       </section>
 
       <section className="muted small">

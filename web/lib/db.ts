@@ -67,6 +67,8 @@ export type News = {
   amount: string | null;
 };
 
+export type JobWithAnalysisFlag = Job & { job_analyses: { model: string } | null };
+
 export const listCompanies = () =>
   get<Company & { jobs: { count: number }[] }>(
     "companies?select=id,slug,name,website,jobs(count)&jobs.closed_at=is.null&order=name",
@@ -80,8 +82,8 @@ export async function getCompany(slug: string) {
       `claims?select=field,value,label,quote,method_note,extraction_method,stale_after,created_at,sources(url,source_name,retrieved_at)` +
         `&company_id=eq.${c.id}&superseded_by=is.null&order=id`,
     ),
-    get<Job>(
-      `jobs?select=id,title,location,department,employment_type,compensation,posting_url,apply_url,last_seen_at,job_boards(ats)` +
+    get<JobWithAnalysisFlag>(
+      `jobs?select=id,title,location,department,employment_type,compensation,posting_url,apply_url,last_seen_at,job_boards(ats),job_analyses(model)` +
         `&company_id=eq.${c.id}&closed_at=is.null&order=department.nullslast,title`,
     ),
     get<News>(
@@ -90,4 +92,25 @@ export async function getCompany(slug: string) {
     ),
   ]);
   return { company: c, claims, jobs, news };
+}
+
+export type Skill = { name: string; importance: "required" | "preferred"; category: string; quote: string };
+export type Quoted = { text: string; quote: string };
+export type Analysis = {
+  skills: Skill[];
+  experience: Quoted | null;
+  responsibilities: Quoted[];
+  model: string;
+  analysed_at: string;
+};
+
+export async function getJob(slug: string, id: string) {
+  if (!/^\d+$/.test(id)) return null;
+  const [c] = await get<Company>(`companies?select=id,slug,name,website&slug=eq.${encodeURIComponent(slug)}`);
+  if (!c) return null;
+  const [job] = await get<Job & { description_text: string | null; closed_at: string | null; job_analyses: Analysis | null }>(
+    `jobs?select=id,title,location,department,employment_type,compensation,posting_url,apply_url,last_seen_at,closed_at,description_text,` +
+      `job_boards(ats),job_analyses(skills,experience,responsibilities,model,analysed_at)&id=eq.${id}&company_id=eq.${c.id}`,
+  );
+  return job ? { company: c, job } : null;
 }
