@@ -55,8 +55,8 @@ export default async function AddPage({ searchParams }: Props) {
       <p className="eyebrow">Add a company</p>
       <h1>{company ? `Add ${company} to startup-intel` : "Add a company to startup-intel"}</h1>
       <p className="lead">
-        We&apos;ll find the company&apos;s website and public job board, build its sourced brief, and look for this role.
-        It usually takes about an hour.
+        We&apos;ll check it&apos;s a startup we cover, find its website and public job board, build its sourced brief, and
+        look for this role. It usually takes about an hour.
       </p>
       {q.error === "name" && <p className="warn">Please enter the company&apos;s name.</p>}
       <section>
