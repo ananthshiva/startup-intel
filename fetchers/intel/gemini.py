@@ -12,53 +12,63 @@ import urllib.request
 API = "https://generativelanguage.googleapis.com/v1beta"
 URL = API + "/models/{model}:generateContent"
 
+MODEL = "unselected"        # the model that produced the last successful answer
+_CANDIDATES: list[str] = []
+
 
 def _version_key(name: str) -> tuple:
     return tuple(int(n) for n in re.findall(r"\d+", name.split("-")[1])) if "-" in name else ()
 
 
-def pick_model() -> str:
-    """Use GEMINI_MODEL if set; otherwise ask the API for the newest stable
-    'flash' model that supports generateContent. Model names change often."""
+def pick_models() -> list[str]:
+    """Models to try, in order. GEMINI_MODEL (comma-separated) wins if set.
+    Otherwise ask the API: newest stable flash, then flash-lite, then older
+    flash models. Model names change often, so nothing is hard-coded."""
     if os.environ.get("GEMINI_MODEL"):
-        return os.environ["GEMINI_MODEL"]
+        return [m.strip() for m in os.environ["GEMINI_MODEL"].split(",") if m.strip()]
     req = urllib.request.Request(API + "/models?pageSize=200",
                                  headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
     with urllib.request.urlopen(req, timeout=30) as r:
         models = json.loads(r.read()).get("models", [])
     names = [m["name"].removeprefix("models/") for m in models
              if "generateContent" in m.get("supportedGenerationMethods", [])]
-    stable = [n for n in names if re.fullmatch(r"gemini-[\d.]+-flash", n)]
-    if not stable:
+    flash = sorted((n for n in names if re.fullmatch(r"gemini-[\d.]+-flash", n)), key=_version_key, reverse=True)
+    lite = sorted((n for n in names if re.fullmatch(r"gemini-[\d.]+-flash-lite", n)), key=_version_key, reverse=True)
+    order = flash[:1] + lite[:1] + flash[1:3]
+    if not order:
         raise RuntimeError(f"no stable flash model found among: {', '.join(names[:20])}")
-    return max(stable, key=_version_key)
+    return order
 
 
-MODEL = "unselected"
+def _call(model: str, body: bytes) -> dict:
+    req = urllib.request.Request(URL.format(model=model), data=body, method="POST", headers={
+        "Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        data = json.loads(r.read())
+    return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
 
 
-def generate_json(prompt: str, schema: dict, tries: int = 3) -> dict:
-    global MODEL
-    if MODEL == "unselected":
-        MODEL = pick_model()
-        print(f"using Gemini model {MODEL}")
+def generate_json(prompt: str, schema: dict, tries_per_model: int = 2) -> dict:
+    global MODEL, _CANDIDATES
+    if not _CANDIDATES:
+        _CANDIDATES = pick_models()
+        print(f"Gemini models, in order of preference: {', '.join(_CANDIDATES)}")
     body = json.dumps({
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "responseSchema": schema},
     }).encode()
-    last = None
-    for i in range(tries):
-        req = urllib.request.Request(URL.format(model=MODEL), data=body, method="POST", headers={
-            "Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
-        try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                data = json.loads(r.read())
-            return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
-        except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}: {e.read()[:300]!r}"
-            if e.code not in (429, 500, 503):
-                break
-        except Exception as e:  # noqa: BLE001
-            last = repr(e)
-        time.sleep(20 * (i + 1))   # free tier: back off on rate limits
-    raise RuntimeError(f"Gemini call failed: {last}")
+    errors = []
+    for model in _CANDIDATES:
+        for i in range(tries_per_model):
+            try:
+                result = _call(model, body)
+                MODEL = model
+                return result
+            except urllib.error.HTTPError as e:
+                errors.append(f"{model}: HTTP {e.code}")
+                if e.code not in (429, 500, 503):
+                    break                       # not retryable on this model
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{model}: {e!r}"[:200])
+            time.sleep(15 * (i + 1))           # free tier: back off before retrying
+    raise RuntimeError("Gemini call failed: " + "; ".join(errors))
