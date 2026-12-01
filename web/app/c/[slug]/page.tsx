@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getCompany, type Claim, type Job, type News } from "@/lib/db";
 import { Label, Legend } from "../../Label";
 
-export const revalidate = 3600;
+export const revalidate = 600;
 
 type Props = { params: Promise<{ slug: string }> };
 

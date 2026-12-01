@@ -3,7 +3,7 @@
 
 const URL = process.env.SUPABASE_URL?.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
 const KEY = process.env.SUPABASE_ANON_KEY?.trim();
-const REVALIDATE = 3600; // rebuild a page at most once an hour
+const REVALIDATE = 600; // refresh data at most every 10 minutes
 
 export const configured = Boolean(URL && KEY);
 

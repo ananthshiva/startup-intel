@@ -1,7 +1,7 @@
 import { listCompanies } from "@/lib/db";
 import { Legend } from "./Label";
 
-export const revalidate = 3600;
+export const revalidate = 600;
 
 export default async function Home() {
   // A bad setting should show a message, not break the whole build.
