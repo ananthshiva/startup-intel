@@ -114,3 +114,42 @@ export async function getJob(slug: string, id: string) {
   );
   return job ? { company: c, job } : null;
 }
+
+// ---- Company requests (from the extension's "Add to startup-intel") -------
+// The anon key may insert a request and read one back by id, nothing else.
+
+export type RequestStatus = {
+  company_name: string;
+  role_title: string | null;
+  status: "pending" | "added" | "exists" | "no_website" | "failed";
+  company_slug: string | null;
+  role_job_id: number | null;
+  note: string | null;
+  created_at: string;
+  processed_at: string | null;
+};
+
+export async function fileRequest(r: { id: string; company_name: string; website: string | null; role_title: string | null; posting_url: string | null }) {
+  if (configProblem) throw new Error(configProblem);
+  const res = await fetch(`${URL}/rest/v1/company_requests`, {
+    method: "POST",
+    headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(r),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
+}
+
+export async function getRequest(id: string): Promise<RequestStatus | null> {
+  if (configProblem) throw new Error(configProblem);
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  const res = await fetch(`${URL}/rest/v1/rpc/request_status`, {
+    method: "POST",
+    headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ request_id: id }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const rows = (await res.json()) as RequestStatus[];
+  return rows[0] ?? null;
+}

@@ -244,3 +244,14 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 .src { font-size: 13px; color: var(--muted); }
 .src summary { cursor: pointer; }
 .claims.nested { margin: 4px 0 0 18px; }
+
+/* Add a company */
+.add-form { display: grid; gap: 14px; max-width: 520px; }
+.add-form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.add-form label .small { font-weight: 400; }
+.add-form input {
+  font: inherit; font-size: 16px; color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+}
+.add-form input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.add-form .button { justify-self: start; }
