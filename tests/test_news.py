@@ -18,6 +18,7 @@ FEED = """<?xml version="1.0"?><rss><channel>
 
 def test_parse_feed_filters_and_categorises():
     items = parse_feed(FEED, "Zeta")
+    assert not parse_feed(FEED.replace("Zeta raises", "at a zeta raises"), "Glance")
     titles = [i.title for i in items]
     assert "Zeta raises $250 million in Series D led by SoftBank" in titles
     assert not any("Zetaland" in t or "Zeta-Jones" in t for t in titles)

@@ -1,14 +1,14 @@
-slug,name,website,ats,board
-razorpay,Razorpay,razorpay.com,greenhouse,razorpaysoftwareprivatelimited
-cred,CRED,cred.club,lever,cred
-meesho,Meesho,meesho.com,lever,meesho
-groww,Groww,groww.in,greenhouse,groww
-fi,Fi,fi.money,lever,epifi
-fampay,FamPay,famapp.in,lever,fampay
-observe-ai,Observe.AI,observe.ai,greenhouse,observeai
-mindtickle,Mindtickle,mindtickle.com,lever,mindtickle
-sarvam-ai,Sarvam AI,sarvam.ai,ashby,sarvam
-pocket-fm,Pocket FM,pocketfm.com,lever,pocketfm
-inmobi,InMobi,inmobi.com,greenhouse,inmobi
-glance,Glance,glance.com,greenhouse,glance
-zeta,Zeta,zeta.tech,lever,zeta
+slug,name,website,ats,board,news_query
+razorpay,Razorpay,razorpay.com,greenhouse,razorpaysoftwareprivatelimited,
+cred,CRED,cred.club,lever,cred,
+meesho,Meesho,meesho.com,lever,meesho,
+groww,Groww,groww.in,greenhouse,groww,
+fi,Fi,fi.money,lever,epifi,"""Fi Money"" OR ""Epifi"""
+fampay,FamPay,famapp.in,lever,fampay,
+observe-ai,Observe.AI,observe.ai,greenhouse,observeai,"""Observe.AI"""
+mindtickle,Mindtickle,mindtickle.com,lever,mindtickle,
+sarvam-ai,Sarvam AI,sarvam.ai,ashby,sarvam,
+pocket-fm,Pocket FM,pocketfm.com,lever,pocketfm,
+inmobi,InMobi,inmobi.com,greenhouse,inmobi,
+glance,Glance,glance.com,greenhouse,glance,"""Glance"" InMobi OR lockscreen"
+zeta,Zeta,zeta.tech,lever,zeta,"""Zeta"" fintech OR banking OR Bhavin"

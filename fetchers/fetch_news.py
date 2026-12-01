@@ -14,7 +14,7 @@ from pathlib import Path
 import psycopg
 
 sys.path.insert(0, str(Path(__file__).parent))
-from intel.news import fetch_feed, parse_feed  # noqa: E402
+from intel.news import fetch_feed, names_company, parse_feed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,7 +27,7 @@ def main() -> int:
             if not row:
                 continue
             try:
-                items = parse_feed(fetch_feed(c["name"]), c["name"])
+                items = parse_feed(fetch_feed(c["name"], c.get("news_query") or None), c["name"])
             except Exception as e:  # noqa: BLE001
                 print(f"FAIL {c['name']}: {e}")
                 continue
@@ -38,10 +38,16 @@ def main() -> int:
                         """insert into news_items (company_id, title, url, outlet, published_at, category, amount)
                            values (%s,%s,%s,%s,%s,%s,%s) on conflict (company_id, url) do nothing""",
                         (row[0], n.title, n.url, n.outlet, n.published_at, n.category, n.amount)).rowcount
+                # Re-apply the current filter to stored headlines and hide misses.
+                stored = db.execute("select id, title from news_items where company_id = %s and not hidden",
+                                    (row[0],)).fetchall()
+                bad = [i for i, t in stored if not names_company(t, c["name"])]
+                if bad:
+                    db.execute("update news_items set hidden = true where id = any(%s)", (bad,))
             cats = {}
             for n in items:
                 cats[n.category] = cats.get(n.category, 0) + 1
-            print(f"ok   {c['name']}: {len(items)} headlines ({new} new) {cats}")
+            print(f"ok   {c['name']}: {len(items)} headlines ({new} new, {len(bad)} hidden) {cats}")
             time.sleep(3)
     return 0
 
