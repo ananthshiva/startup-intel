@@ -34,7 +34,7 @@ export default function ResumeMatch({ skills }: { skills: Skill[] }) {
   const have = matches.filter((m) => m.found);
   const missingRequired = matches.filter((m) => !m.found && m.skill.importance === "required");
   const missingPreferred = matches.filter((m) => !m.found && m.skill.importance === "preferred");
-  const buildable = missingRequired.filter((m) => ["technical", "tool", "analytical"].includes(m.skill.category)).slice(0, 3);
+  const buildable = missingRequired.filter((m) => ["technical", "tool"].includes(m.skill.category)).slice(0, 3);
 
   return (
     <section>
