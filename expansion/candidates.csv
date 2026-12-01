@@ -1,0 +1,514 @@
+name,website,city,sector
+Lenskart,lenskart.com,Delhi NCR,ecommerce
+Blinkit,blinkit.com,Delhi NCR,quick commerce
+Cars24,cars24.com,Delhi NCR,auto
+Spinny,spinny.com,Delhi NCR,auto
+CarDekho,cardekho.com,Jaipur,auto
+Droom,droom.in,Delhi NCR,auto
+BharatPe,bharatpe.com,Delhi NCR,fintech
+MobiKwik,mobikwik.com,Delhi NCR,fintech
+PayU India,payu.in,Delhi NCR,fintech
+Easebuzz,easebuzz.in,Pune,fintech
+Navi,navi.com,Bengaluru,fintech
+Kissht,kissht.com,Mumbai,fintech
+MoneyView,moneyview.in,Bengaluru,fintech
+Stashfin,stashfin.com,Delhi NCR,fintech
+Indifi,indifi.com,Delhi NCR,fintech
+FlexiLoans,flexiloans.com,Mumbai,fintech
+Rupeek,rupeek.com,Bengaluru,fintech
+OkCredit,okcredit.in,Bengaluru,fintech
+Vyapar,vyaparapp.in,Bengaluru,fintech
+Zaggle,zaggle.in,Hyderabad,fintech
+Instamojo,instamojo.com,Bengaluru,fintech
+Paytm Money,paytmmoney.com,Bengaluru,fintech
+INDmoney,indmoney.com,Delhi NCR,fintech
+Upstox,upstox.com,Mumbai,fintech
+Dhan,dhan.co,Mumbai,fintech
+Kuvera,kuvera.in,Bengaluru,fintech
+Scripbox,scripbox.com,Bengaluru,fintech
+ET Money,etmoney.com,Delhi NCR,fintech
+Sensibull,sensibull.com,Bengaluru,fintech
+Streak,streak.tech,Bengaluru,fintech
+Tickertape,tickertape.in,Bengaluru,fintech
+Wint Wealth,wintwealth.com,Bengaluru,fintech
+Stable Money,stablemoney.in,Bengaluru,fintech
+Jiraaf,jiraaf.com,Mumbai,fintech
+Grip Invest,gripinvest.in,Delhi NCR,fintech
+Koinx,koinx.com,Delhi NCR,fintech
+CoinDCX,coindcx.com,Mumbai,crypto
+CoinSwitch,coinswitch.co,Bengaluru,crypto
+WazirX,wazirx.com,Mumbai,crypto
+Mudrex,mudrex.com,Bengaluru,crypto
+Polygon,polygon.technology,Bengaluru,crypto
+Lentra,lentra.ai,Pune,fintech
+Decentro,decentro.tech,Bengaluru,fintech
+Fintso,fintso.com,Mumbai,fintech
+IDfy,idfy.com,Mumbai,fintech
+HyperVerge,hyperverge.co,Bengaluru,ai
+Bureau,bureau.id,Bengaluru,fintech
+Karbon Card,karboncard.com,Bengaluru,fintech
+EnKash,enkash.com,Mumbai,fintech
+Volopay,volopay.com,Bengaluru,fintech
+Happay,happay.com,Bengaluru,fintech
+Credgenics,credgenics.com,Delhi NCR,fintech
+Spocto,spocto.com,Mumbai,fintech
+Recko,recko.io,Bengaluru,fintech
+Clear,clear.in,Bengaluru,fintech
+Kissflow,kissflow.com,Chennai,saas
+Facilio,facilio.com,Chennai,saas
+SpotDraft,spotdraft.com,Bengaluru,saas
+LeadSquared,leadsquared.com,Bengaluru,saas
+Capillary Technologies,capillarytech.com,Bengaluru,saas
+Unbxd,unbxd.com,Bengaluru,saas
+Netcore Cloud,netcorecloud.com,Mumbai,saas
+Interakt,interakt.shop,Mumbai,saas
+Wati,wati.io,Bengaluru,saas
+AiSensy,aisensy.com,Delhi NCR,saas
+Limechat,limechat.ai,Bengaluru,ai
+Verloop,verloop.io,Bengaluru,ai
+Gnani.ai,gnani.ai,Bengaluru,ai
+Rephrase.ai,rephrase.ai,Bengaluru,ai
+Wysa,wysa.com,Bengaluru,healthtech
+Mad Street Den,madstreetden.com,Chennai,ai
+Vue.ai,vue.ai,Chennai,ai
+SigTuple,sigtuple.com,Bengaluru,healthtech
+Qure.ai,qure.ai,Mumbai,healthtech
+Niramai,niramai.com,Bengaluru,healthtech
+Tricog,tricog.com,Bengaluru,healthtech
+Tiger Analytics,tigeranalytics.com,Chennai,ai
+Sigmoid,sigmoid.com,Bengaluru,data
+Tredence,tredence.com,Bengaluru,data
+MathCo,mathco.com,Bengaluru,data
+Gramener,gramener.com,Hyderabad,data
+Saama,saama.com,Pune,data
+Arya.ai,arya.ai,Mumbai,ai
+Mihup,mihup.com,Kolkata,ai
+Reverie Language,reverieinc.com,Bengaluru,ai
+Corover,corover.ai,Bengaluru,ai
+Ema,ema.co,Bengaluru,ai
+Composio,composio.dev,Bengaluru,ai
+Giga ML,gigaml.com,Bengaluru,ai
+Neysa,neysa.ai,Mumbai,ai
+E2E Networks,e2enetworks.com,Delhi NCR,cloud
+Yotta,yotta.com,Mumbai,cloud
+CloudSEK,cloudsek.com,Bengaluru,security
+Sequretek,sequretek.com,Mumbai,security
+Appknox,appknox.com,Bengaluru,security
+Securden,securden.com,Chennai,security
+Instasafe,instasafe.com,Bengaluru,security
+Cyble,cyble.com,Bengaluru,security
+Scrut Automation,scrut.io,Bengaluru,security
+Sprinto,sprinto.com,Bengaluru,security
+Akto,akto.io,Bengaluru,security
+Levo.ai,levo.ai,Bengaluru,security
+Innefu Labs,innefu.com,Delhi NCR,security
+Toplyne,toplyne.io,Bengaluru,saas
+Zluri,zluri.com,Bengaluru,saas
+Hevo Data,hevodata.com,Bengaluru,data
+Fyle,fylehq.com,Bengaluru,saas
+Zenoti,zenoti.com,Hyderabad,saas
+Keka,keka.com,Hyderabad,saas
+greytHR,greythr.com,Bengaluru,saas
+Zimyo,zimyo.com,Delhi NCR,saas
+HROne,hrone.cloud,Delhi NCR,saas
+sumHR,sumhr.com,Mumbai,saas
+Springworks,springworks.in,Bengaluru,saas
+Vantage Circle,vantagecircle.com,Guwahati,saas
+Xoxoday,xoxoday.com,Bengaluru,saas
+Sprouts.ai,sprouts.ai,Bengaluru,ai
+Mesh,mesh.ai,Bengaluru,saas
+CloudCherry,cloudcherry.com,Chennai,saas
+VWO,vwo.com,Delhi NCR,saas
+LambdaTest,lambdatest.com,Delhi NCR,devtools
+Testsigma,testsigma.com,Bengaluru,devtools
+DevRev,devrev.ai,Bengaluru,saas
+Appsmith,appsmith.com,Bengaluru,devtools
+ToolJet,tooljet.com,Kochi,devtools
+Hoppscotch,hoppscotch.com,Bengaluru,devtools
+Gluestack,gluestack.io,Pune,devtools
+GeekyAnts,geekyants.com,Bengaluru,devtools
+Middleware,middleware.io,Bengaluru,devtools
+SigNoz,signoz.io,Bengaluru,devtools
+Last9,last9.io,Bengaluru,devtools
+Druva,druva.com,Pune,saas
+Icertis,icertis.com,Pune,saas
+Amagi,amagi.com,Bengaluru,saas
+Ozonetel,ozonetel.com,Hyderabad,saas
+Knowlarity,knowlarity.com,Delhi NCR,saas
+MyOperator,myoperator.com,Delhi NCR,saas
+Marg ERP,margcompusoft.com,Delhi NCR,saas
+Busy Infotech,busy.in,Delhi NCR,saas
+Shipway,shipway.com,Delhi NCR,logistics
+ClickPost,clickpost.ai,Delhi NCR,logistics
+Locus,locus.sh,Bengaluru,logistics
+FarEye,getfareye.com,Delhi NCR,logistics
+LogiNext,loginextsolutions.com,Mumbai,logistics
+Shadowfax,shadowfax.in,Bengaluru,logistics
+Porter,porter.in,Bengaluru,logistics
+Xpressbees,xpressbees.com,Pune,logistics
+Blackbuck,blackbuck.com,Bengaluru,logistics
+Rivigo,rivigo.com,Delhi NCR,logistics
+LetsTransport,letstransport.in,Bengaluru,logistics
+Pickrr,pickrr.com,Delhi NCR,logistics
+Holisol,holisollogistics.com,Delhi NCR,logistics
+Zippee,zippee.delivery,Delhi NCR,logistics
+ElasticRun,elastic.run,Pune,commerce
+Zetwerk,zetwerk.com,Bengaluru,manufacturing
+OfBusiness,ofbusiness.com,Delhi NCR,b2b
+Moglix,moglix.com,Delhi NCR,b2b
+Infra.Market,infra.market,Mumbai,b2b
+Bizongo,bizongo.com,Mumbai,b2b
+Vegrow,vegrow.in,Bengaluru,agritech
+DeHaat,agrevolution.in,Patna,agritech
+AgroStar,agrostar.in,Pune,agritech
+Arya.ag,arya.ag,Delhi NCR,agritech
+BharatAgri,bharatagri.com,Pune,agritech
+CropIn,cropin.com,Bengaluru,agritech
+Fasal,fasal.co,Bengaluru,agritech
+Gramophone,gramophone.in,Indore,agritech
+Waycool,waycool.in,Chennai,agritech
+Otipy,otipy.com,Delhi NCR,agritech
+Kisan Network,kisannetwork.com,Delhi NCR,agritech
+Absolute,absolute.ag,Bengaluru,agritech
+Stellapps,stellapps.com,Bengaluru,agritech
+Milkbasket,milkbasket.com,Delhi NCR,commerce
+FreshToHome,freshtohome.com,Bengaluru,commerce
+FirstClub,firstclub.in,Bengaluru,quick commerce
+Slikk,slikk.club,Bengaluru,quick commerce
+KNOT,knot.club,Bengaluru,quick commerce
+Snabbit,snabbit.co,Mumbai,consumer
+Pronto,pronto.in,Delhi NCR,consumer
+Rebel Foods,rebelfoods.com,Mumbai,foodtech
+EatClub,eatclub.in,Mumbai,foodtech
+Curefoods,curefoods.in,Bengaluru,foodtech
+Wow! Momo,wowmomo.com,Kolkata,foodtech
+Chaayos,chaayos.com,Delhi NCR,foodtech
+Chai Point,chaipoint.com,Bengaluru,foodtech
+Third Wave Coffee,thirdwavecoffee.in,Bengaluru,foodtech
+Blue Tokai,bluetokaicoffee.com,Delhi NCR,d2c
+Sleepy Owl,sleepyowl.co,Delhi NCR,d2c
+The Whole Truth,thewholetruthfoods.com,Mumbai,d2c
+Yoga Bar,yogabars.in,Bengaluru,d2c
+Epigamia,epigamia.com,Mumbai,d2c
+iD Fresh Food,idfreshfood.com,Bengaluru,d2c
+Boat,boat-lifestyle.com,Delhi NCR,d2c
+Noise,gonoise.com,Delhi NCR,d2c
+Fire-Boltt,fireboltt.com,Delhi NCR,d2c
+Mamaearth,mamaearth.in,Delhi NCR,d2c
+Sugar Cosmetics,sugarcosmetics.com,Mumbai,d2c
+Plum Goodness,plumgoodness.com,Mumbai,d2c
+Minimalist,beminimalist.co,Jaipur,d2c
+Mcaffeine,mcaffeine.com,Mumbai,d2c
+Bombay Shaving Company,bombayshavingcompany.com,Delhi NCR,d2c
+Wakefit,wakefit.co,Bengaluru,d2c
+Sleepyhead,sleepyhead.com,Bengaluru,d2c
+The Sleep Company,thesleepcompany.in,Mumbai,d2c
+Pepperfry,pepperfry.com,Mumbai,ecommerce
+Urban Ladder,urbanladder.com,Bengaluru,ecommerce
+Bewakoof,bewakoof.com,Mumbai,d2c
+The Souled Store,thesouledstore.com,Mumbai,d2c
+Snitch,snitch.co.in,Bengaluru,d2c
+Rare Rabbit,thehouseofrare.com,Bengaluru,d2c
+Bluestone,bluestone.com,Bengaluru,d2c
+CaratLane,caratlane.com,Chennai,d2c
+Giva,giva.co,Bengaluru,d2c
+Libas,libas.in,Delhi NCR,d2c
+Purplle,purplle.com,Mumbai,ecommerce
+FirstCry,firstcry.com,Pune,ecommerce
+Hopscotch,hopscotch.in,Mumbai,ecommerce
+Mensa Brands,mensabrands.com,Bengaluru,d2c
+GlobalBees,globalbees.com,Delhi NCR,d2c
+Good Glamm Group,goodglamm.com,Mumbai,d2c
+Lahori Zeera,lahorizeera.com,Chandigarh,d2c
+Country Bean,countrybean.in,Mumbai,d2c
+Bira 91,bira91.com,Delhi NCR,d2c
+Rage Coffee,ragecoffee.com,Delhi NCR,d2c
+Ultrahuman,ultrahuman.com,Bengaluru,healthtech
+Fitterfly,fitterfly.com,Mumbai,healthtech
+Sugar.fit,sugarfit.com,Bengaluru,healthtech
+Even Healthcare,even.in,Bengaluru,healthtech
+Loop Health,loophealth.com,Bengaluru,healthtech
+Medikabazaar,medikabazaar.com,Mumbai,healthtech
+PharmEasy,pharmeasy.in,Mumbai,healthtech
+Tata 1mg,1mg.com,Delhi NCR,healthtech
+Truemeds,truemeds.in,Mumbai,healthtech
+MediBuddy,medibuddy.in,Bengaluru,healthtech
+Healthians,healthians.com,Delhi NCR,healthtech
+Redcliffe Labs,redcliffelabs.com,Delhi NCR,healthtech
+Orange Health,orangehealth.in,Bengaluru,healthtech
+Eka Care,eka.care,Bengaluru,healthtech
+HealthPlix,healthplix.com,Bengaluru,healthtech
+Mfine,mfine.co,Bengaluru,healthtech
+Cloudnine,cloudninecare.com,Bengaluru,healthtech
+Allo Health,allohealth.care,Bengaluru,healthtech
+Amaha,amahahealth.com,Mumbai,healthtech
+MindPeers,mindpeers.co,Delhi NCR,healthtech
+Dozee,dozee.health,Bengaluru,healthtech
+Ultraviolette,ultraviolette.com,Bengaluru,ev
+Simple Energy,simpleenergy.in,Bengaluru,ev
+River,rideriver.com,Bengaluru,ev
+Euler Motors,eulermotors.com,Delhi NCR,ev
+Log9 Materials,log9materials.com,Bengaluru,ev
+Battery Smart,batterysmart.in,Delhi NCR,ev
+Sun Mobility,sunmobility.com,Bengaluru,ev
+Exponent Energy,exponent.energy,Bengaluru,ev
+Statiq,statiq.in,Delhi NCR,ev
+ChargeZone,chargezone.co.in,Vadodara,ev
+BluSmart,blu-smart.com,Delhi NCR,mobility
+Zoomcar,zoomcar.com,Bengaluru,mobility
+Revv,revv.co.in,Delhi NCR,mobility
+Chalo,chalo.com,Mumbai,mobility
+Park+,parkplus.io,Delhi NCR,mobility
+Vahan,vahan.co,Bengaluru,jobs
+Apna,apna.co,Bengaluru,jobs
+WorkIndia,workindia.in,Mumbai,jobs
+Instahyre,instahyre.com,Bengaluru,jobs
+Cutshort,cutshort.io,Bengaluru,jobs
+Hirect,hirect.in,Bengaluru,jobs
+Unstop,unstop.com,Delhi NCR,jobs
+Internshala,internshala.com,Delhi NCR,edtech
+Superset,joinsuperset.com,Bengaluru,jobs
+HackerEarth,hackerearth.com,Bengaluru,hrtech
+Mettl,mettl.com,Delhi NCR,hrtech
+iMocha,imocha.io,Pune,hrtech
+Talview,talview.com,Bengaluru,hrtech
+Betterplace,betterplace.co.in,Bengaluru,hrtech
+Refyne,refyne.co.in,Bengaluru,fintech
+Smartstaff,smartstaff.ai,Bengaluru,hrtech
+BYJU'S,byjus.com,Bengaluru,edtech
+PhysicsWallah,pw.live,Delhi NCR,edtech
+Eruditus,eruditus.com,Mumbai,edtech
+Great Learning,mygreatlearning.com,Bengaluru,edtech
+Leap Scholar,leapscholar.com,Bengaluru,edtech
+LeverageEdu,leverageedu.com,Delhi NCR,edtech
+Cuemath,cuemath.com,Bengaluru,edtech
+Toppr,toppr.com,Mumbai,edtech
+Testbook,testbook.com,Mumbai,edtech
+Adda247,adda247.com,Delhi NCR,edtech
+Doubtnut,doubtnut.com,Delhi NCR,edtech
+Seekho,seekho.ai,Bengaluru,edtech
+Masai School,masaischool.com,Bengaluru,edtech
+NxtWave,ccbp.in,Hyderabad,edtech
+Newton School,newtonschool.co,Bengaluru,edtech
+AlmaBetter,almabetter.com,Bengaluru,edtech
+Coding Ninjas,codingninjas.com,Delhi NCR,edtech
+GeeksforGeeks,geeksforgeeks.org,Delhi NCR,edtech
+Teachmint,teachmint.com,Bengaluru,edtech
+LEAD School,leadschool.in,Mumbai,edtech
+Filo,askfilo.com,Delhi NCR,edtech
+Suraasa,suraasa.com,Delhi NCR,edtech
+Stoa School,stoa.school,Bengaluru,edtech
+Hero Vired,herovired.com,Mumbai,edtech
+Board Infinity,boardinfinity.com,Delhi NCR,edtech
+Sunstone,sunstone.in,Delhi NCR,edtech
+Jaro Education,jaroeducation.com,Mumbai,edtech
+Edureka,edureka.co,Bengaluru,edtech
+Intellipaat,intellipaat.com,Bengaluru,edtech
+Practically,practically.com,Hyderabad,edtech
+Embibe,embibe.com,Bengaluru,edtech
+Lido Learning,lidolearning.com,Mumbai,edtech
+PlanetSpark,planetspark.in,Delhi NCR,edtech
+Codeyoung,codeyoung.com,Bengaluru,edtech
+Brightchamps,brightchamps.com,Delhi NCR,edtech
+Kutumb,kutumbapp.com,Bengaluru,social
+Moj,mojapp.in,Bengaluru,social
+Josh,myjosh.in,Bengaluru,social
+Koo,kooapp.com,Bengaluru,social
+Pratilipi,pratilipi.com,Bengaluru,media
+STAGE,stage.in,Delhi NCR,media
+Eloelo,eloelo.in,Bengaluru,social
+FRND,frnd.app,Bengaluru,social
+WinZO,winzogames.com,Delhi NCR,gaming
+Zupee,zupee.com,Delhi NCR,gaming
+Rooter,rooter.gg,Delhi NCR,gaming
+Loco,loco.gg,Mumbai,gaming
+SuperGaming,supergaming.com,Pune,gaming
+Head Digital Works,headdigitalworks.com,Hyderabad,gaming
+Junglee Games,jungleegames.com,Delhi NCR,gaming
+Gameberry Labs,gameberry.games,Bengaluru,gaming
+Moonfrog Labs,moonfroglabs.com,Bengaluru,gaming
+Octro,octro.com,Delhi NCR,gaming
+Pocket Aces,pocketaces.in,Mumbai,media
+InShorts,inshorts.com,Delhi NCR,media
+Public,public.app,Bengaluru,media
+Way2News,way2news.com,Hyderabad,media
+Lokal,getlokalapp.com,Bengaluru,media
+JioSaavn,jiosaavn.com,Mumbai,media
+Aha,aha.video,Hyderabad,media
+District,district.in,Delhi NCR,consumer
+Skillmatics,skillmatics.com,Mumbai,d2c
+Magicpin,magicpin.in,Delhi NCR,consumer
+Nearbuy,nearbuy.com,Delhi NCR,consumer
+Square Yards,squareyards.com,Delhi NCR,proptech
+NestAway,nestaway.com,Bengaluru,proptech
+Colive,colive.com,Bengaluru,proptech
+Your-Space,your-space.in,Delhi NCR,proptech
+Settl,settl.in,Bengaluru,proptech
+Smartworks,smartworksoffice.com,Delhi NCR,proptech
+Awfis,awfis.com,Delhi NCR,proptech
+91springboard,91springboard.com,Delhi NCR,proptech
+BHIVE,bhiveworkspace.com,Bengaluru,proptech
+Table Space,tablespace.com,Bengaluru,proptech
+Brick&Bolt,bricknbolt.com,Bengaluru,proptech
+Powerplay,getpowerplay.in,Bengaluru,saas
+Arzooo,arzooo.com,Bengaluru,b2b
+Shopkirana,shopkirana.com,Indore,b2b
+Fynd,fynd.com,Mumbai,commerce
+Shopflo,shopflo.com,Bengaluru,commerce
+GoKwik,gokwik.co,Delhi NCR,commerce
+Simpl,getsimpl.com,Bengaluru,fintech
+Snapmint,snapmint.com,Mumbai,fintech
+ZestMoney,zestmoney.in,Bengaluru,fintech
+Dukaan,mydukaan.io,Bengaluru,commerce
+Bikayi,bikayi.com,Bengaluru,commerce
+Unicommerce,unicommerce.com,Delhi NCR,commerce
+EasyEcom,easyecom.io,Delhi NCR,commerce
+Increff,increff.com,Bengaluru,commerce
+Vinculum,vinculumgroup.com,Delhi NCR,commerce
+Omuni,omuni.com,Mumbai,commerce
+Atomberg,atomberg.com,Mumbai,consumer hardware
+Agnikul Cosmos,agnikul.in,Chennai,spacetech
+Skyroot Aerospace,skyroot.in,Hyderabad,spacetech
+Pixxel,pixxel.space,Bengaluru,spacetech
+Digantara,digantara.co.in,Bengaluru,spacetech
+Bellatrix Aerospace,bellatrixaerospace.com,Bengaluru,spacetech
+Dhruva Space,dhruvaspace.com,Hyderabad,spacetech
+GalaxEye,galaxeye.space,Bengaluru,spacetech
+ideaForge,ideaforgetech.com,Mumbai,drones
+Garuda Aerospace,garudaaerospace.com,Chennai,drones
+Skye Air,skyeair.tech,Delhi NCR,drones
+Tonbo Imaging,tonboimaging.com,Bengaluru,deeptech
+Netradyne,netradyne.com,Bengaluru,ai
+Tessolve,tessolve.com,Bengaluru,semiconductors
+Mindgrove,mindgrove.in,Chennai,semiconductors
+InCore Semiconductors,incoresemi.com,Chennai,semiconductors
+Saankhya Labs,saankhyalabs.com,Bengaluru,semiconductors
+Cleartrip,cleartrip.com,Bengaluru,travel
+Thrillophilia,thrillophilia.com,Jaipur,travel
+Zostel,zostel.com,Delhi NCR,travel
+Treebo,treebo.com,Bengaluru,travel
+FabHotels,fabhotels.com,Delhi NCR,travel
+Pickyourtrail,pickyourtrail.com,Chennai,travel
+Scapia,scapia.cards,Bengaluru,fintech
+BookMyForex,bookmyforex.com,Delhi NCR,fintech
+Atlys,atlys.com,Delhi NCR,travel
+Juno School,junoschool.org,Bengaluru,edtech
+Toddle,toddleapp.com,Bengaluru,edtech
+Namma Yatri,nammayatri.in,Bengaluru,mobility
+Quick Ride,quickride.in,Bengaluru,mobility
+Vogo,vogo.in,Bengaluru,mobility
+Turtlemint,turtlemint.com,Mumbai,insurtech
+InsuranceDekho,insurancedekho.com,Delhi NCR,insurtech
+RenewBuy,renewbuy.com,Delhi NCR,insurtech
+Coverfox,coverfox.com,Mumbai,insurtech
+Riskcovry,riskcovry.com,Mumbai,insurtech
+Kenko Health,kenkohealth.in,Mumbai,insurtech
+Nova Benefits,novabenefits.com,Bengaluru,insurtech
+Pazcare,pazcare.com,Bengaluru,insurtech
+Zopper,zopper.com,Delhi NCR,insurtech
+Paisabazaar,paisabazaar.com,Delhi NCR,fintech
+BankBazaar,bankbazaar.com,Chennai,fintech
+Freo,freo.money,Bengaluru,fintech
+Avail Finance,availfinance.in,Bengaluru,fintech
+Progcap,progcap.com,Delhi NCR,fintech
+Vayana,vayana.com,Pune,fintech
+CredAble,credable.in,Mumbai,fintech
+KredX,kredx.com,Bengaluru,fintech
+M1xchange,m1xchange.com,Delhi NCR,fintech
+Yubi,go-yubi.com,Chennai,fintech
+Northern Arc,northernarc.com,Chennai,fintech
+Aye Finance,ayefin.com,Delhi NCR,fintech
+Ummeed Housing,ummeedhfc.com,Delhi NCR,fintech
+Easy Home Finance,easyhomefinance.in,Mumbai,fintech
+Varthana,varthana.com,Bengaluru,fintech
+Propelld,propelld.com,Bengaluru,fintech
+GyanDhan,gyandhan.com,Delhi NCR,fintech
+CityMall,citymall.live,Delhi NCR,ecommerce
+Kirana Club,kiranaclub.com,Delhi NCR,b2b
+Kapiva,kapiva.in,Bengaluru,d2c
+Wellbeing Nutrition,wellbeingnutrition.com,Mumbai,d2c
+Supertails,supertails.com,Bengaluru,d2c
+Heads Up For Tails,headsupfortails.com,Delhi NCR,d2c
+Wiggles,wiggles.in,Bengaluru,d2c
+Zigly,zigly.com,Delhi NCR,d2c
+Drools,drools.com,Bengaluru,d2c
+Furlenco,furlenco.com,Bengaluru,consumer
+RentoMojo,rentomojo.com,Bengaluru,consumer
+Cashify,cashify.in,Delhi NCR,recommerce
+Yaantra,yaantra.com,Delhi NCR,recommerce
+Servify,servify.in,Mumbai,consumer
+Onsitego,onsitego.com,Mumbai,consumer
+Housejoy,housejoy.in,Bengaluru,consumer
+Pagarbook,pagarbook.com,Bengaluru,saas
+Sarvagram,sarvagram.com,Bengaluru,fintech
+Jai Kisan,jai-kisan.com,Mumbai,fintech
+Samunnati,samunnati.com,Chennai,agritech
+Kaleidofin,kaleidofin.com,Chennai,fintech
+Vastu Housing,vastuhfc.com,Mumbai,fintech
+Ola Maps,olamaps.io,Bengaluru,saas
+Genie Maps,geniemaps.in,Bengaluru,saas
+CoRover BharatGPT,bharatgpt.ai,Bengaluru,ai
+Smallest.ai,smallest.ai,Bengaluru,ai
+Sarvagya,sarvagya.ai,Bengaluru,ai
+Dubverse,dubverse.ai,Delhi NCR,ai
+Pepper Content,peppercontent.io,Mumbai,ai
+Writesonic,writesonic.com,Bengaluru,ai
+Rocket.new,rocket.new,Bengaluru,ai
+Emergent,emergent.sh,Bengaluru,ai
+Lyzr,lyzr.ai,Bengaluru,ai
+Nurix AI,nurix.ai,Bengaluru,ai
+Atomicwork,atomicwork.com,Bengaluru,ai
+Spry,spry.so,Bengaluru,ai
+Floworks,floworks.ai,Bengaluru,ai
+Kalvium,kalvium.com,Bengaluru,edtech
+Entri,entri.app,Kochi,edtech
+Fold,fold.money,Bengaluru,fintech
+Kiwi,gokiwi.in,Bengaluru,fintech
+Super.money,super.money,Bengaluru,fintech
+Pop,popclub.co.in,Bengaluru,fintech
+OneCard,getonecard.app,Pune,fintech
+Payworld,payworldindia.com,Delhi NCR,fintech
+Spice Money,spicemoney.com,Delhi NCR,fintech
+PayNearby,paynearby.in,Mumbai,fintech
+Eko,eko.in,Delhi NCR,fintech
+Airpay,airpay.co.in,Mumbai,fintech
+Paysharp,paysharp.in,Bengaluru,fintech
+PayGlocal,payglocal.in,Bengaluru,fintech
+Xflow,xflowpay.com,Bengaluru,fintech
+Skydo,skydo.com,Bengaluru,fintech
+Briskpe,briskpe.com,Mumbai,fintech
+Aspora,aspora.com,Bengaluru,fintech
+Vance,vance.club,Bengaluru,fintech
+Mintoak,mintoak.com,Mumbai,fintech
+Zwitch,zwitch.io,Mumbai,fintech
+Finvu,finvu.in,Pune,fintech
+OneMoney,onemoney.in,Bengaluru,fintech
+Digio,digio.in,Bengaluru,fintech
+Leegality,leegality.com,Delhi NCR,legaltech
+Vakilsearch,vakilsearch.com,Chennai,legaltech
+LegalWiz,legalwiz.in,Ahmedabad,legaltech
+IndiaFilings,indiafilings.com,Chennai,legaltech
+Quicko,quicko.com,Ahmedabad,fintech
+TaxBuddy,taxbuddy.com,Mumbai,fintech
+EZTax,eztax.in,Hyderabad,fintech
+Tax2win,tax2win.in,Jaipur,fintech
+Suvidha Saathi,suvidhasaathi.com,Bengaluru,fintech
+Zype,getzype.com,Mumbai,fintech
+TrueBalance,truebalance.io,Delhi NCR,fintech
+Moneyfront,moneyfront.in,Mumbai,fintech
+Fyers,fyers.in,Bengaluru,fintech
+Alice Blue,aliceblueonline.com,Bengaluru,fintech
+mStock,mstock.com,Mumbai,fintech
+Sahi,sahi.com,Bengaluru,fintech
+Liquide,liquide.life,Bengaluru,fintech
+StockGro,stockgro.club,Bengaluru,fintech
+Univest,univest.in,Mumbai,fintech
+Pi42,pi42.com,Bengaluru,crypto
+Giottus,giottus.com,Chennai,crypto
+ZebPay,zebpay.com,Mumbai,crypto
+Biconomy,biconomy.io,Bengaluru,crypto
+Router Protocol,routerprotocol.com,Jaipur,crypto
+Push Protocol,push.org,Delhi NCR,crypto
+Instadapp,instadapp.io,Delhi NCR,crypto
+Quillhash,quillaudits.com,Delhi NCR,crypto
+Shardeum,shardeum.org,Bengaluru,crypto
