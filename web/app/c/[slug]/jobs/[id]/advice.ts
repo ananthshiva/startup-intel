@@ -34,9 +34,13 @@ export function resumeTips(a: Analysis): string[] {
   const required = a.skills.filter((s) => s.importance === "required").map((s) => s.name);
   if (required.length)
     out.push(`Move the skills this role asks for that you genuinely have (${list(required.slice(0, 4), "and")}) higher up.`);
+  const SIDE: Record<string, string> = {
+    technical: "technical", tool: "hands-on tool", analytical: "analytical", communication: "communication",
+    leadership: "leadership", domain: "industry",
+  };
   const top = a.skills[0]?.category;
-  if (top && top !== "other")
-    out.push(`Reword an existing project to bring out its ${top} side, without changing what you actually did.`);
+  if (top && SIDE[top])
+    out.push(`Reword an existing project to bring out its ${SIDE[top]} side, without changing what you actually did.`);
   out.push("Add numbers to outcomes only where you can substantiate them.");
   const preferred = a.skills.filter((s) => s.importance === "preferred").map((s) => s.name);
   if (preferred.length) {
