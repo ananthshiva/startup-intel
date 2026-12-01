@@ -1,7 +1,8 @@
 """Load companies from data/companies.csv and sync their open jobs.
 
-Usage: SUPABASE_DB_URL=... python fetchers/fetch_jobs.py
+Usage: SUPABASE_DB_URL=... python fetchers/fetch_jobs.py [slug ...]
 Jobs that disappear from a board are marked closed, not deleted.
+Companies without a public board (empty ats) are skipped here.
 """
 
 from __future__ import annotations
@@ -21,8 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_NAMES = {"greenhouse": "Greenhouse job board", "lever": "Lever job board", "ashby": "Ashby job board"}
 
 
-def main() -> int:
-    companies = list(csv.DictReader(open(ROOT / "data/companies.csv", encoding="utf-8")))
+def main(only: list[str] | None = None) -> int:
+    companies = [c for c in csv.DictReader(open(ROOT / "data/companies.csv", encoding="utf-8"))
+                 if c.get("ats") in SOURCE_NAMES and (not only or c["slug"] in only)]
     failures = 0
     with psycopg.connect(os.environ["SUPABASE_DB_URL"], autocommit=False) as db:
         for c in companies:
@@ -67,8 +69,8 @@ def main() -> int:
                        where board_id = %s and closed_at is null and not (external_id = any(%s))""",
                     (board_id, [j.external_id for j in jobs])).rowcount
             print(f"ok   {c['name']}: {len(jobs)} open, {closed} closed since last run")
-    return 1 if failures == len(companies) else 0
+    return 1 if companies and failures == len(companies) else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

@@ -77,7 +77,7 @@ def main():
         if name in seed:
             r["city"] = SEED_CITY.get(name, "Bengaluru")
         k = known.get(r["website"])
-        if k:  # board already confirmed and in use by the job fetcher
+        if k and k["ats"]:  # board already confirmed and in use by the job fetcher
             if (r["ats"], r["slug"]) != (k["ats"], k["board"]):
                 r["ats"], r["slug"], r["open_jobs"], r["bengaluru_jobs"] = k["ats"], k["board"], "", ""
             r["api_confirmed"], r["confidence"] = "yes", "high"

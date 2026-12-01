@@ -44,6 +44,8 @@ const site = `http://127.0.0.1:${server.address().port}`;
 
 const PAGES = {
   "https://www.linkedin.com/jobs/view/4100000001/": "linkedin.html",
+  "https://www.linkedin.com/jobs/search/?currentJobId=4100000002": "linkedin-renamed.html",
+  "https://www.linkedin.com/jobs/search?keywords=backend%20engineer&location=Bengaluru": "linkedin-guest.html",
   "https://www.naukri.com/job-listings-data-analyst-zestmoney-bengaluru-2-to-4-years-011225000123": "naukri.html",
   "https://careers.grocerly.in/jobs/product-designer": "careers-jsonld.html",
   "https://kitekart.com/careers/senior-frontend-engineer": "careers-plain.html",
@@ -72,7 +74,7 @@ async function findId() {
 const opts = await ctx.newPage();
 await opts.goto(`chrome-extension://${id}/options.html`);
 await opts.evaluate(async (s) => {
-  await chrome.storage.local.set({ site: s, resume: { text: "Backend developer.\nBuilt payment APIs in Java and Python on Postgres.\nLed weekly demos to stakeholders, strong communication.", savedAt: new Date().toISOString() } });
+  await chrome.storage.local.set({ site: s });
 }, site);
 
 const results = {};
@@ -87,9 +89,7 @@ for (const [url, file] of Object.entries(PAGES)) {
   results[file] = {
     title: await popup.locator("h1").innerText(),
     company: await popup.locator("input[aria-label=Company]").inputValue(),
-    skills: await popup.locator(".chips").first().locator(".chip").allInnerTexts().catch(() => []),
-    preferred: await popup.locator(".chip.pref").allInnerTexts(),
-    have: await popup.locator(".chip.have").allInnerTexts(),
+    add: await popup.locator("a.btn", { hasText: /^Add / }).getAttribute("href").catch(() => null),
     text: await popup.locator("main").innerText(),
   };
   if (shots) await popup.addStyleTag({ content: "main { max-height: none }" });
@@ -103,35 +103,41 @@ server.close();
 for (const [f, r] of Object.entries(results)) console.log(f, JSON.stringify({ ...r, text: undefined }));
 console.log("lookup requests:", JSON.stringify(seen));
 
+const params = (href) => Object.fromEntries(new URL(href).searchParams);
+
 const li = results["linkedin.html"];
 assert.equal(li.title, "Backend Engineer");
 assert.equal(li.company, "Acmepay");
-for (const s of ["Java", "Go", "Python", "Rust", "SQL", "PostgreSQL", "Kafka"]) assert.ok(li.skills.includes(s), `linkedin: ${s}`);
-assert.deepEqual(li.preferred.sort(), ["AWS", "Fintech", "Kubernetes", "Payments"].sort());
-assert.doesNotMatch(li.text, /\bfalse\b/);
-assert.ok(li.have.includes("Java") && li.have.includes("PostgreSQL"));
 assert.match(li.text, /Payment gateway and business banking/);
 assert.match(li.text, /This role on startup-intel/i);
+assert.equal(li.add, null, "covered company: no add button");
+assert.doesNotMatch(li.text, /\bfalse\b|Skills asked for/i);
+
+const lr = results["linkedin-renamed.html"];
+assert.equal(lr.company, "Acmepay");
+
+const lg = results["linkedin-guest.html"];
+assert.equal(lg.title, "Senior Backend Engineer");
+assert.equal(lg.company, "Eltropy");
+assert.match(lg.text, /Eltropy isn't on startup-intel yet/);
+assert.ok(lg.add.startsWith(`${site}/add?`));
+assert.deepEqual(params(lg.add), { company: "Eltropy", title: "Senior Backend Engineer" }, "no LinkedIn URL passed on");
 
 const nk = results["naukri.html"];
 assert.equal(nk.title, "Data Analyst");
 assert.equal(nk.company, "Zestmoney Technologies Pvt Ltd");
-assert.ok(nk.skills.includes("Data Visualization") && nk.skills.includes("Excel"));
-assert.ok(nk.preferred.includes("Tableau"));
-assert.match(nk.text, /isn't in startup-intel yet/);
+assert.deepEqual(params(nk.add), { company: "Zestmoney Technologies Pvt Ltd", title: "Data Analyst" });
 
 const gj = results["careers-jsonld.html"];
-assert.equal(gj.title, "Product Designer");
 assert.equal(gj.company, "Grocerly");
-assert.ok(gj.skills.includes("Figma") && gj.skills.includes("User research"));
-assert.deepEqual(gj.preferred, ["Webflow"]);
+assert.deepEqual(params(gj.add), { company: "Grocerly", title: "Product Designer", domain: "grocerly.in",
+  url: "https://careers.grocerly.in/jobs/product-designer" });
 
 const kk = results["careers-plain.html"];
-assert.equal(kk.title, "Senior Frontend Engineer");
-assert.ok(/kitekart/i.test(kk.company));
-assert.ok(kk.skills.includes("React") && kk.skills.includes("GraphQL"));
-assert.deepEqual(kk.preferred, ["Next.js"]);
+assert.equal(kk.company, "Kitekart");
+assert.equal(params(kk.add).domain, "kitekart.com");
 
 // Privacy: only company, domain and title ever leave the browser.
+for (const q of seen) assert.ok(q.company?.some(Boolean) || q.domain, "lookup sent without a company");
 for (const q of seen) for (const k of Object.keys(q)) assert.ok(["company", "domain", "title"].includes(k), `sent ${k}`);
 console.log("e2e: all checks passed");

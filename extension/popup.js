@@ -1,4 +1,4 @@
-import { interpret, extractSkills, extractResponsibilities, experience, highlights, matchSkill } from "./lib/parse.js";
+import { interpret } from "./lib/parse.js";
 import { getSettings } from "./lib/settings.js";
 
 const app = document.getElementById("app");
@@ -28,22 +28,36 @@ async function readTab() {
 }
 
 async function lookup(site, job, companyOverride) {
+  if (!companyOverride && !job.companies.length && !job.domain) return { needName: true };
   const q = new URLSearchParams();
   for (const c of companyOverride ? [companyOverride] : job.companies.slice(0, 4)) q.append("company", c);
   if (job.domain && !companyOverride) q.set("domain", job.domain);
   if (job.title) q.set("title", job.title);
   const res = await fetch(`${site}/api/lookup?${q}`);
-  if (!res.ok) throw new Error(`startup-intel answered ${res.status}`);
-  return res.json();
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(body?.error ? `${res.status}: ${body.error}` : `startup-intel answered ${res.status}`);
+  return body;
 }
 
-function briefCard(data, site) {
+// The site's "add a company" page, pre-filled. The reader confirms there.
+function addUrl(site, job, company) {
+  const q = new URLSearchParams();
+  if (company) q.set("company", company);
+  if (job.title) q.set("title", job.title);
+  if (job.domain) q.set("domain", job.domain);
+  if (job.postingUrl) q.set("url", job.postingUrl);
+  return `${site}/add?${q}`;
+}
+
+function result(data, site, job, company) {
   if (!data) return h("p", { class: "muted" }, "Looking up the company…");
+  if (data.needName) return h("p", { class: "muted" }, "Couldn't tell the company from this page. Type it above and press Look up.");
   if (data.error) return h("p", { class: "muted" }, `Couldn't reach startup-intel (${data.error}).`);
   if (!data.found)
-    return h("div", {},
-      h("p", {}, "This company isn't in startup-intel yet, so there's no sourced brief. The role insight below still works."),
-      link(site, "Browse covered companies ↗"));
+    return h("div", { class: "card" },
+      h("strong", {}, `${company || "This company"} isn't on startup-intel yet`),
+      h("p", { class: "small" }, "Add it and startup-intel will find its website and public job board, build a sourced brief, and look for this role. It usually takes about an hour."),
+      link(addUrl(site, job, company), `Add ${company || "this company"} to startup-intel ↗`, "btn"));
   return h("div", { class: "card" },
     h("strong", {}, data.company.name),
     h("div", { class: "muted small" }, `${data.open_roles} open roles on its public board · ${data.headlines} recent headlines`),
@@ -52,33 +66,15 @@ function briefCard(data, site) {
         h("summary", {}, h("span", { class: `label ${c.label}` }, LABEL[c.label] ?? c.label), " ", FIELD[c.field] ?? c.field, ": ", c.value),
         c.quote && h("blockquote", {}, `“${c.quote}”`),
         c.source && h("div", { class: "small" }, "Source: ", link(c.source.url, c.source.name)))),
-    data.roles.length > 0 && h("div", {}, h("h2", {}, "This role on startup-intel"),
-      h("ul", {}, data.roles.map((r) => h("li", {}, link(r.url, r.title), r.location ? h("span", { class: "muted" }, ` · ${r.location}`) : null,
-        r.analysed ? h("span", { class: "muted small" }, " · analysed") : null)))),
+    data.roles.length > 0
+      ? h("div", {}, h("h2", {}, "This role on startup-intel"),
+          h("ul", {}, data.roles.map((r) => h("li", {}, link(r.url, r.title), r.location ? h("span", { class: "muted" }, ` · ${r.location}`) : null))))
+      : job.title && h("p", { class: "muted small" }, "This role isn't on the company's public job board, so it isn't on startup-intel."),
     link(data.brief_url, "Open the full brief ↗", "btn"));
 }
 
-function skillsSection(skills, resume) {
-  if (!skills.length) return h("p", { class: "muted" }, "No skills we recognise in the posting text.");
-  const chip = (s) => {
-    const m = resume ? matchSkill(s, resume.text) : null;
-    const cls = ["chip", s.importance === "preferred" && "pref", m && (m.found ? "have" : "miss")].filter(Boolean).join(" ");
-    const tip = `From the posting: “${s.quote}”` + (m ? (m.found ? `\nIn your resume: “${m.line}”` : "\nNot found in your resume") : "");
-    return h("span", { class: cls, title: tip }, s.name);
-  };
-  const req = skills.filter((s) => s.importance === "required");
-  const pref = skills.filter((s) => s.importance === "preferred");
-  const have = resume ? skills.filter((s) => matchSkill(s, resume.text).found).length : 0;
-  return h("div", {},
-    req.length > 0 && h("div", { class: "chips" }, req.map(chip)),
-    pref.length > 0 && h("div", {}, h("div", { class: "muted small", style: "margin:8px 0 4px" }, "Nice to have"), h("div", { class: "chips" }, pref.map(chip))),
-    h("p", { class: "muted small" }, resume
-      ? `Your resume mentions ${have} of ${skills.length}. Green: found, red: not found. Hover a skill for the lines it came from.`
-      : "Hover a skill to see the line of the posting it came from. Add your resume in Settings to see which you have."));
-}
-
 async function main() {
-  const { site, resume } = await getSettings();
+  const { site } = await getSettings();
   let raw;
   try {
     raw = await readTab();
@@ -87,40 +83,29 @@ async function main() {
     return;
   }
   const job = interpret(raw);
-  const skills = extractSkills(job.description, job.listed);
-  const resp = extractResponsibilities(job.description);
-  const exp = experience(job.description);
-
-  const briefSlot = h("div", {}, briefCard(null, site));
+  const slot = h("div", {});
   const companyInput = h("input", { type: "text", value: job.company, placeholder: "Company name", "aria-label": "Company" });
-  const relookup = async (override) => {
-    briefSlot.replaceChildren(briefCard(null, site));
+  const run = async (override) => {
+    const company = override || job.company;
+    slot.replaceChildren(result(null, site, job, company));
     let data;
     try {
       data = await lookup(site, job, override);
     } catch (e) {
       data = { error: e.message };
     }
-    briefSlot.replaceChildren(briefCard(data, site));
+    slot.replaceChildren(result(data, site, job, company));
   };
 
   app.replaceChildren(...[
     h("div", { class: "muted small" }, `Read from ${job.source}`),
     h("h1", {}, job.title || "Role not found on this page"),
-    !job.isJob && h("p", { class: "muted small" }, "This doesn't look like a single job posting. Open one posting and try again."),
-    h("form", { class: "row", onsubmit: (e) => { e.preventDefault(); relookup(companyInput.value.trim()); } },
+    h("form", { class: "row", onsubmit: (e) => { e.preventDefault(); run(companyInput.value.trim()); } },
       companyInput, h("button", { type: "submit" }, "Look up")),
-    h("h2", {}, "Company brief"),
-    briefSlot,
-    h("h2", {}, "Skills asked for"),
-    skillsSection(skills, resume),
-    exp && h("p", { class: "small" }, h("span", { class: "muted" }, "Experience: "), `“${exp}”`),
-    h("h2", {}, "What to highlight"),
-    h("ul", {}, highlights(skills, resp).map((t) => h("li", {}, t))),
-    h("p", { class: "muted small" }, "Only point to things you have actually done. Nothing here describes you; it's built from the posting."),
+    h("h2", {}, "Company"),
+    slot,
   ].filter(Boolean));
-  if (job.company || job.domain) relookup();
-  else briefSlot.replaceChildren(h("p", { class: "muted" }, "Couldn't tell the company from this page. Type it above."));
+  run();
 }
 
 main();

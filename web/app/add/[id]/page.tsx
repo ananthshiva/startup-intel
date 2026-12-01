@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getRequest } from "@/lib/db";
+
+export const metadata: Metadata = { title: "Adding a company" };
+export const dynamic = "force-dynamic";
+
+type Props = { params: Promise<{ id: string }> };
+
+export default async function RequestPage({ params }: Props) {
+  const r = await getRequest((await params).id);
+  if (!r) notFound();
+  const brief = r.company_slug ? `/c/${r.company_slug}` : null;
+  const role = brief && r.role_job_id ? `${brief}/jobs/${r.role_job_id}` : null;
+
+  return (
+    <article>
+      {r.status === "pending" && <meta httpEquiv="refresh" content="60" />}
+      <p className="eyebrow">Add a company</p>
+      <h1>{r.company_name}</h1>
+      {r.role_title && <p className="muted">Role: {r.role_title}</p>}
+      <section>
+        {r.status === "pending" && (
+          <>
+            <h2>Queued</h2>
+            <p>
+              We check new requests every hour. This page refreshes itself, so you can leave it open or come back to it
+              later from the same link.
+            </p>
+          </>
+        )}
+        {(r.status === "added" || r.status === "exists") && (
+          <>
+            <h2>{r.status === "added" ? `${r.company_name} is now on startup-intel` : `${r.company_name} was already on startup-intel`}</h2>
+            {role ? (
+              <p>We found this role on the company&apos;s own job board.</p>
+            ) : r.role_title ? (
+              <p className="muted">We didn&apos;t find this role on a public job board the company runs, so it isn&apos;t listed.</p>
+            ) : null}
+            {r.note && <p className="muted small">{r.note}</p>}
+            <p style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              {role && <a className="button" href={role}>Open the role</a>}
+              {brief && <a className={role ? "apply" : "button"} href={brief}>Open the company brief</a>}
+            </p>
+          </>
+        )}
+        {r.status === "no_website" && (
+          <>
+            <h2>We couldn&apos;t find the company&apos;s website</h2>
+            <p>{r.note ?? "Without its own website we can't build a sourced brief."} You can add it again with the website filled in.</p>
+            <a className="button" href={`/add?company=${encodeURIComponent(r.company_name)}&title=${encodeURIComponent(r.role_title ?? "")}`}>Try again with the website</a>
+          </>
+        )}
+        {r.status === "failed" && (
+          <>
+            <h2>Something went wrong</h2>
+            <p className="muted">{r.note ?? "We couldn't add this company."}</p>
+          </>
+        )}
+      </section>
+    </article>
+  );
+}
