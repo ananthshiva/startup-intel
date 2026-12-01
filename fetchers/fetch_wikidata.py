@@ -16,9 +16,11 @@ import psycopg
 sys.path.insert(0, str(Path(__file__).parent))
 from intel.claims import Claim, ClaimRejected, check_claim  # noqa: E402
 from intel.wikidata import company_facts, find_item, founder_ventures, venture_text  # noqa: E402
+from intel import wikipedia  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-FIELDS = ["wd_founded", "wd_founder", "wd_employees", "wd_investor", "wd_listed", "wd_dissolved", "wd_hq", "founder_venture"]
+FIELDS = ["wd_founded", "wd_founder", "wd_employees", "wd_investor", "wd_listed", "wd_dissolved", "wd_hq", "founder_venture",
+          "wp_founder", "wp_employees", "wp_founded", "wp_revenue", "wp_net_income", "wp_key_people"]
 
 
 def claims_for(slug: str, name: str, f: dict) -> list[Claim]:
@@ -78,16 +80,36 @@ def main() -> int:
                 note = f"{items[0]}"
             else:
                 note = "no item" if not items else f"ambiguous: {', '.join(items)}"
+            # Wikipedia infobox, only if the article's website is this company's.
+            try:
+                found = wikipedia.find_article(c["name"], c["website"], items[0] if len(items) == 1 else None)
+            except Exception as e:  # noqa: BLE001
+                found = None
+                print(f"  wikipedia lookup failed: {e}")
+            if found:
+                title, box = found
+                url = "https://en.wikipedia.org/wiki/" + title.replace(" ", "_")
+                for field, value, quote in wikipedia.facts(box):
+                    cl = Claim(company=c["slug"], field=field, value=value, label="reported", extraction_method="wikipedia",
+                               source_url=url, source_name="Wikipedia", quote=quote)
+                    try:
+                        claims.append(check_claim(cl, subject=c["name"]))
+                    except ClaimRejected as e:
+                        print(f"  rejected {value!r}: {e}")
+                note += f"; Wikipedia: {title}"
+            else:
+                note += "; no Wikipedia article with this website"
             with db.transaction():
                 new_ids = []
                 for cl in claims:
                     sid = db.execute(
-                        """insert into sources (url, source_name, retrieved_at) values (%s, 'Wikidata', now())
-                           on conflict (url) do update set retrieved_at = now() returning id""", (cl.source_url,)).fetchone()[0]
+                        """insert into sources (url, source_name, retrieved_at) values (%s, %s, now())
+                           on conflict (url) do update set retrieved_at = now() returning id""",
+                        (cl.source_url, cl.source_name)).fetchone()[0]
                     new_ids.append(db.execute(
                         """insert into claims (company_id, field, value, label, source_id, quote, extraction_method, stale_after)
-                           values (%s,%s,%s,'reported',%s,%s,'wikidata',%s) returning id""",
-                        (row[0], cl.field, cl.value, sid, cl.quote, cl.stale_after)).fetchone()[0])
+                           values (%s,%s,%s,'reported',%s,%s,%s,%s) returning id""",
+                        (row[0], cl.field, cl.value, sid, cl.quote, cl.extraction_method, cl.stale_after)).fetchone()[0])
                 # Retire previous Wikidata claims (including ones Wikidata no longer has).
                 db.execute(
                     """update claims o set superseded_by = coalesce(
