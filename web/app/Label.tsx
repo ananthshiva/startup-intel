@@ -16,14 +16,27 @@ export function Label({ label }: { label: L }) {
   );
 }
 
+// Compact by default: the four badges, with their meanings one tap away.
 export function Legend() {
+  const keys = Object.keys(TEXT) as L[];
   return (
-    <p className="legend">
-      {(Object.keys(TEXT) as L[]).map((k) => (
-        <span key={k}>
-          <Label label={k} /> {TEXT[k].help}
-        </span>
-      ))}
-    </p>
+    <details className="legend">
+      <summary>
+        {keys.map((k) => (
+          <Label key={k} label={k} />
+        ))}
+        <span className="hint">What these labels mean</span>
+      </summary>
+      <dl>
+        {keys.map((k) => (
+          <div key={k} style={{ display: "contents" }}>
+            <dt>
+              <Label label={k} />
+            </dt>
+            <dd>{TEXT[k].help}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
   );
 }

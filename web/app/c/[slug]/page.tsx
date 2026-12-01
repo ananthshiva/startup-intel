@@ -34,17 +34,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: data ? `${data.company.name}: company brief and open roles` : "Not found" };
 }
 
+const SHORT_FIELDS = new Set(["products", "named_customers"]);
+
 function ClaimRow({ c }: { c: Claim }) {
   if (c.label === "unavailable")
     return (
       <li className="claim">
-        <Label label="unavailable" /> <span className="muted">Not found on the company&apos;s own pages.</span>
+        <Label label="unavailable" /> <span className="value muted">Not found on the company&apos;s own pages.</span>
       </li>
     );
   const stale = c.stale_after && new Date(c.stale_after) < new Date();
   return (
-    <li className={`claim${stale ? " stale" : ""}`}>
-      <Label label={c.label} /> {c.value}
+    <li className={`claim${stale ? " stale" : ""}`} title={c.sources ? `Source: ${c.sources.source_name}` : undefined}>
+      <Label label={c.label} /> <span className="value">{c.value}</span>
       {c.sources && (
         <details>
           <summary>
@@ -55,7 +57,7 @@ function ClaimRow({ c }: { c: Claim }) {
           <a href={c.sources.url} rel="nofollow noopener" target="_blank">
             {c.sources.url}
           </a>
-          <div className="muted small">Extracted by {c.extraction_method}; checked against the quoted text.</div>
+          <div className="small">Extracted by {c.extraction_method}; checked against the quoted text.</div>
         </details>
       )}
     </li>
@@ -66,6 +68,19 @@ function groupBy<T>(xs: T[], key: (x: T) => string) {
   const m = new Map<string, T[]>();
   for (const x of xs) m.set(key(x), [...(m.get(key(x)) ?? []), x]);
   return m;
+}
+
+function NewsItem({ n }: { n: News }) {
+  return (
+    <li>
+      <a href={n.url} rel="nofollow noopener" target="_blank">
+        {n.title}
+      </a>
+      <span className="meta">
+        <Label label="reported" /> {n.outlet ?? "Unknown outlet"} · {fmtDate(n.published_at)}
+      </span>
+    </li>
+  );
 }
 
 function NewsSection({ news }: { news: News[] }) {
@@ -79,25 +94,34 @@ function NewsSection({ news }: { news: News[] }) {
   const order = Object.keys(NEWS_TITLES).filter((k) => groups.has(k));
   return (
     <>
-      {order.map((k) => (
-        <div key={k}>
-          <h3>{NEWS_TITLES[k]}</h3>
-          <ul className="news">
-            {groups.get(k)!.slice(0, k === "other" ? 6 : 10).map((n) => (
-              <li key={n.id}>
-                <Label label="reported" />{" "}
-                <a href={n.url} rel="nofollow noopener" target="_blank">
-                  {n.title}
-                </a>
-                <span className="muted">
-                  {" "}
-                  · {n.outlet ?? "unknown outlet"}, {fmtDate(n.published_at)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      {order.map((k) => {
+        const items = groups.get(k)!.slice(0, k === "other" ? 6 : 10);
+        const first = items.slice(0, 3);
+        const rest = items.slice(3);
+        return (
+          <div key={k}>
+            <h3>
+              {NEWS_TITLES[k]}
+              <span className="count">{items.length}</span>
+            </h3>
+            <ul className="news">
+              {first.map((n) => (
+                <NewsItem key={n.id} n={n} />
+              ))}
+            </ul>
+            {rest.length > 0 && (
+              <details className="more">
+                <summary>Show {rest.length} more</summary>
+                <ul className="news">
+                  {rest.map((n) => (
+                    <NewsItem key={n.id} n={n} />
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        );
+      })}
       <p className="muted small">
         Headlines are grouped by keywords in the headline itself. Read the article before relying on it.
       </p>
@@ -113,27 +137,30 @@ function JobsSection({ jobs, slug }: { jobs: Job[]; slug: string }) {
       {[...groups.entries()].map(([dept, js]) => (
         <div key={dept}>
           <h3>
-            {dept} <span className="muted">({js.length})</span>
+            {dept}
+            <span className="count">{js.length}</span>
           </h3>
           <ul className="jobs">
             {js.map((j) => (
               <li key={j.id}>
-                <a href={j.posting_url} rel="noopener" target="_blank">
-                  {j.title}
-                </a>
-                <span className="muted">
-                  {j.location ? ` · ${j.location}` : ""}
-                  {j.employment_type ? ` · ${j.employment_type}` : ""}
-                  {j.compensation ? ` · ${j.compensation}` : ""}
-                </span>{" "}
-                {j.job_analyses && (
-                  <a className="apply" href={`/c/${slug}/jobs/${j.id}`}>
-                    What they want →
+                <div className="job-main">
+                  <a className="job-title" href={j.posting_url} rel="noopener" target="_blank">
+                    {j.title}
                   </a>
-                )}{" "}
-                <a className="apply" href={j.apply_url} rel="noopener" target="_blank">
-                  Apply ↗
-                </a>
+                  <span className="meta">
+                    {[j.location, j.employment_type, j.compensation].filter(Boolean).join(" · ") || "Details on the posting"}
+                  </span>
+                </div>
+                <div className="actions">
+                  {j.job_analyses && (
+                    <a className="apply" href={`/c/${slug}/jobs/${j.id}`}>
+                      What they want →
+                    </a>
+                  )}
+                  <a className="apply primary" href={j.apply_url} rel="noopener" target="_blank">
+                    Apply ↗
+                  </a>
+                </div>
               </li>
             ))}
           </ul>
@@ -151,46 +178,87 @@ export default async function CompanyPage({ params }: Props) {
   if (!data) notFound();
   const { company, claims, jobs, news } = data;
   const byField = groupBy(claims, (c) => c.field);
+  const initials = company.name
+    .split(/[\s.]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
+  const verified = claims.filter((c) => c.label === "verified").length;
 
   return (
     <article>
-      <h1>{company.name}</h1>
-      {company.website && (
-        <p>
-          <a href={`https://${company.website}`} rel="noopener" target="_blank">
-            {company.website}
-          </a>
-        </p>
-      )}
+      <p className="crumbs">
+        <a href="/">← All companies</a>
+      </p>
+      <div className="brief-head">
+        <span className="avatar lg" aria-hidden>
+          {initials}
+        </span>
+        <div>
+          <h1>{company.name}</h1>
+          {company.website && (
+            <p>
+              <a href={`https://${company.website}`} rel="noopener" target="_blank">
+                {company.website} ↗
+              </a>
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="facts-row">
+        <span className="pill">
+          <strong>{jobs.length}</strong> open roles
+        </span>
+        <span className="pill">
+          <strong>{news.length}</strong> recent headlines
+        </span>
+        <span className="pill">
+          <strong>{verified}</strong> verified facts
+        </span>
+      </div>
       <Legend />
 
-      <section>
+      <nav className="toc" aria-label="On this page">
+        <a href="#business">The business</a>
+        <a href="#funding">Funding and founders</a>
+        <a href="#news">Recent news</a>
+        <a href="#roles">Open roles ({jobs.length})</a>
+      </nav>
+
+      <section id="business">
         <h2>The business</h2>
-        {Object.entries(FIELD_TITLES).map(([field, title]) => (
-          <div key={field}>
-            <h3>{title}</h3>
-            <ul className="claims">
-              {(byField.get(field) ?? [{ field, label: "unavailable" } as Claim]).map((c, i) => (
-                <ClaimRow key={i} c={c} />
-              ))}
-            </ul>
-          </div>
-        ))}
+        {Object.entries(FIELD_TITLES).map(([field, title]) => {
+          const rows = byField.get(field) ?? [{ field, label: "unavailable" } as Claim];
+          const chips = SHORT_FIELDS.has(field) && rows.every((c) => c.label !== "unavailable" && (c.value ?? "").length < 40);
+          return (
+            <div key={field}>
+              <h3>{title}</h3>
+              <ul className={chips ? "claims chips" : "claims"}>
+                {rows.map((c, i) => (
+                  <ClaimRow key={i} c={c} />
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </section>
 
       <FundingAndFounders claims={claims} openRoles={jobs.length} />
 
-      <section>
+      <section id="news">
         <h2>Recent news</h2>
         <NewsSection news={news} />
       </section>
 
-      <section>
-        <h2>Open roles ({jobs.length})</h2>
+      <section id="roles">
+        <h2>
+          Open roles<span className="count">{jobs.length}</span>
+        </h2>
         <JobsSection jobs={jobs} slug={company.slug} />
       </section>
 
-      <section className="muted small">
+      <section className="quiet muted small">
         <h2>Not covered yet</h2>
         <p>
           Revenue from company filings, and competitors, are coming next.
