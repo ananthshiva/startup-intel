@@ -93,3 +93,59 @@ def fit_check(facts: dict | None, countries: set[str], india_jobs: int, domain: 
     if countries and not india:
         return False, "Public records place it outside India, and its job board lists no roles in India."
     return True, ""
+
+
+# ---- Names as job sites show them ------------------------------------------
+
+YC_TAG = re.compile(r"\(?\b(?:YC|Y\s*Combinator)\s*[-:]?\s*([WSFX])\s*'?(\d{2})\b\)?", re.I)
+SEASON = {"w": "Winter", "s": "Summer", "f": "Fall", "x": "Spring"}
+
+
+def clean_name(raw: str) -> tuple[str, str | None]:
+    """'Weekday AI (YC W21)' -> ('Weekday AI', 'Winter 2021'). Drops other bracketed asides too."""
+    batch = None
+    m = YC_TAG.search(raw)
+    if m:
+        batch = f"{SEASON[m.group(1).lower()]} 20{m.group(2)}"
+        raw = raw[: m.start()] + raw[m.end():]
+    name = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", raw)
+    name = re.split(r"\s+[|–—-]\s+", name)[0]
+    return " ".join(name.split()).strip(" ,.-"), batch
+
+
+def _loose(s: str) -> str:
+    n = norm_name(s)
+    return n[:-2] if n.endswith("ai") and len(n) > 4 else n
+
+
+# ---- Y Combinator's public company directory ------------------------------
+
+def yc_match(companies: list[dict], name: str, batch: str | None, site: str) -> dict | None:
+    """The YC company that is this one: same website, or same name (ignoring 'AI'
+    and legal suffixes), narrowed by batch when the posting gave one."""
+    if site:
+        hits = [c for c in companies if usable_website(c.get("website") or "") == site]
+        if len(hits) == 1:
+            return hits[0]
+    want = _loose(name)
+    if len(want) < 3:
+        return None
+    hits = [c for c in companies if _loose(c.get("name") or "") == want]
+    if batch:
+        hits = [c for c in hits if c.get("batch") == batch] or hits
+    return hits[0] if len(hits) == 1 else None
+
+
+def yc_fit(c: dict, india_jobs: int = 0) -> tuple[bool, str]:
+    """Evidence from YC's directory: (False, why) to turn away, else (True, '').
+    A YC company with no India location still fits if it is hiring in India."""
+    src = f"Y Combinator's directory ({c.get('url') or c.get('name')})"
+    status = (c.get("status") or "").lower()
+    if status in {"inactive", "public"}:
+        return False, f"{src} lists it as {status}."
+    if status == "acquired":
+        return False, f"{src} lists it as acquired, so it is no longer an independent startup."
+    india = "India" in (c.get("regions") or []) or "India" in (c.get("all_locations") or "")
+    if not india and not india_jobs:
+        return False, f"{src} lists no location in India ({c.get('all_locations') or 'none given'})."
+    return True, ""

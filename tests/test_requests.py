@@ -49,3 +49,31 @@ def test_needs_an_india_link_only_when_records_say_elsewhere():
     assert not fit_check(FACTS, {"Q30"}, 0, "acme.com", 2026)[0]          # US company, no India roles
     assert fit_check(FACTS, {"Q30"}, 3, "acme.com", 2026)[0]              # but hiring in India
     assert fit_check(FACTS, {"Q30", "Q668"}, 0, "acme.com", 2026)[0]
+
+
+from intel.requests import clean_name, yc_fit, yc_match  # noqa: E402
+
+YC = [
+    {"name": "Weekday", "website": "https://weekday.works", "batch": "Winter 2021", "status": "Active",
+     "regions": ["India", "Remote"], "all_locations": "Bengaluru, KA, India; Remote", "url": "https://www.ycombinator.com/companies/weekday"},
+    {"name": "Weekday", "website": "https://weekday.example", "batch": "Summer 2012", "status": "Inactive", "regions": [], "all_locations": ""},
+    {"name": "Acme", "website": "https://acme.com", "batch": "Winter 2019", "status": "Acquired", "regions": ["India"], "all_locations": "Pune"},
+]
+
+
+def test_clean_name_drops_yc_tag_and_asides():
+    assert clean_name("Weekday AI (YC W21)") == ("Weekday AI", "Winter 2021")
+    assert clean_name("Acme (Series B) | Careers") == ("Acme", None)
+    assert clean_name("Razorpay") == ("Razorpay", None)
+
+
+def test_yc_match_by_name_and_batch():
+    assert yc_match(YC, "Weekday AI", "Winter 2021", "")["website"] == "https://weekday.works"
+    assert yc_match(YC, "Weekday AI", None, "") is None           # two Weekdays, no batch: don't guess
+    assert yc_match(YC, "Anything", None, "acme.com")["name"] == "Acme"
+
+
+def test_yc_fit():
+    assert yc_fit(YC[0]) == (True, "")
+    assert yc_fit(YC[1])[0] is False
+    assert yc_fit(YC[2])[0] is False
