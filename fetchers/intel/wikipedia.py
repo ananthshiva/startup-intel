@@ -144,12 +144,30 @@ def find_article(name: str, domain: str, qid: str | None) -> tuple[str, dict] | 
         if box and (website_matches(box, domain) or uses_wikidata_website(box)):
             return linked, box
     # 2. Otherwise search by name, and accept only an infobox that names this domain.
+    #    If the infobox fills its website from Wikidata, check that the article's
+    #    own Wikidata item lists this domain as its official website.
     for t in [t for t in search_titles(name) if t != linked][:5]:
         box = infobox(wikitext(t) or "")
         if box and website_matches(box, domain):
             return t, box
+        if box and uses_wikidata_website(box) and item_has_website(article_item(t), domain):
+            return t, box
         time.sleep(0.5)
     return None
+
+
+def article_item(title: str) -> str | None:
+    d = api({"action": "query", "prop": "pageprops", "titles": title, "redirects": 1})
+    pages = (d.get("query") or {}).get("pages") or []
+    return (pages[0].get("pageprops") or {}).get("wikibase_item") if pages else None
+
+
+def item_has_website(qid: str | None, domain: str) -> bool:
+    if not qid:
+        return False
+    from .wikidata import site_variants, sparql
+    rows = sparql(f"SELECT ?s WHERE {{ VALUES ?s {{ {' '.join(site_variants(domain))} }} wd:{qid} wdt:P856 ?s }}")
+    return bool(rows)
 
 
 def uses_wikidata_website(box: dict[str, str]) -> bool:
