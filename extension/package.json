@@ -1,0 +1,6 @@
+{
+  "name": "startup-intel-extension",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/parse.test.mjs", "e2e": "node test/e2e.mjs" }
+}
