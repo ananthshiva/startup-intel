@@ -28,17 +28,20 @@ async function readTab() {
 }
 
 async function lookup(site, job, companyOverride) {
+  if (!companyOverride && !job.companies.length && !job.domain) return { needName: true };
   const q = new URLSearchParams();
   for (const c of companyOverride ? [companyOverride] : job.companies.slice(0, 4)) q.append("company", c);
   if (job.domain && !companyOverride) q.set("domain", job.domain);
   if (job.title) q.set("title", job.title);
   const res = await fetch(`${site}/api/lookup?${q}`);
-  if (!res.ok) throw new Error(`startup-intel answered ${res.status}`);
-  return res.json();
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(body?.error ? `${res.status}: ${body.error}` : `startup-intel answered ${res.status}`);
+  return body;
 }
 
 function briefCard(data, site) {
   if (!data) return h("p", { class: "muted" }, "Looking up the company…");
+  if (data.needName) return h("p", { class: "muted" }, "Couldn't tell the company from this page. Type it above and press Look up.");
   if (data.error) return h("p", { class: "muted" }, `Couldn't reach startup-intel (${data.error}).`);
   if (!data.found)
     return h("div", {},
@@ -119,8 +122,7 @@ async function main() {
     h("ul", {}, highlights(skills, resp).map((t) => h("li", {}, t))),
     h("p", { class: "muted small" }, "Only point to things you have actually done. Nothing here describes you; it's built from the posting."),
   ].filter(Boolean));
-  if (job.company || job.domain) relookup();
-  else briefSlot.replaceChildren(h("p", { class: "muted" }, "Couldn't tell the company from this page. Type it above."));
+  relookup();
 }
 
 main();

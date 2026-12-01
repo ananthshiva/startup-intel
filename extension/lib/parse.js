@@ -56,6 +56,11 @@ export function interpret(raw) {
 
   const title = clean(site.title || ld.title || g.h1 || splitTitle(g.ogTitle || g.docTitle)[0] || "");
   const names = [site.company, ld.company];
+  // LinkedIn and Naukri tab titles read "Role | Company | LinkedIn" and "Role - Company - 2 to 4 years - City".
+  if (site.name && !site.company) {
+    const parts = splitTitle(String(g.docTitle || "").replace(/^\(\d+\)\s*/, ""));
+    if (parts.length >= 2 && parts[0].toLowerCase() === title.toLowerCase()) names.push(parts[1]);
+  }
   if (url.kind !== "jobsite") {
     names.push(...url.names, g.ogSite);
     // A title piece that is not the role is usually the company.

@@ -68,7 +68,16 @@
       company: txt(first([
         ".job-details-jobs-unified-top-card__company-name a", ".job-details-jobs-unified-top-card__company-name",
         ".jobs-unified-top-card__company-name a", ".topcard__org-name-link", ".top-card-layout__second-subline a",
-      ])),
+      ])) || (() => {
+        // LinkedIn renames its classes often; the company is still the first
+        // named link to a /company/ page in the job panel.
+        const panel = document.querySelector(".jobs-search__job-details, .job-view-layout, .scaffold-layout__detail, main") || document;
+        for (const a of panel.querySelectorAll('a[href*="/company/"]')) {
+          const t = txt(a) || a.getAttribute("aria-label") || "";
+          if (t && t.length < 80 && !/logo|followers/i.test(t)) return t.replace(/^Company,?\s*/i, "").trim();
+        }
+        return "";
+      })(),
       description: txt(first([
         "#job-details", ".jobs-description__content", ".jobs-description-content__text",
         ".show-more-less-html__markup", ".description__text",

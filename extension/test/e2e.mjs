@@ -44,6 +44,7 @@ const site = `http://127.0.0.1:${server.address().port}`;
 
 const PAGES = {
   "https://www.linkedin.com/jobs/view/4100000001/": "linkedin.html",
+  "https://www.linkedin.com/jobs/search/?currentJobId=4100000002": "linkedin-renamed.html",
   "https://www.naukri.com/job-listings-data-analyst-zestmoney-bengaluru-2-to-4-years-011225000123": "naukri.html",
   "https://careers.grocerly.in/jobs/product-designer": "careers-jsonld.html",
   "https://kitekart.com/careers/senior-frontend-engineer": "careers-plain.html",
@@ -113,6 +114,11 @@ assert.ok(li.have.includes("Java") && li.have.includes("PostgreSQL"));
 assert.match(li.text, /Payment gateway and business banking/);
 assert.match(li.text, /This role on startup-intel/i);
 
+const lr = results["linkedin-renamed.html"];
+assert.equal(lr.title, "Backend Engineer");
+assert.equal(lr.company, "Acmepay");
+assert.match(lr.text, /This role on startup-intel/i);
+
 const nk = results["naukri.html"];
 assert.equal(nk.title, "Data Analyst");
 assert.equal(nk.company, "Zestmoney Technologies Pvt Ltd");
@@ -133,5 +139,6 @@ assert.ok(kk.skills.includes("React") && kk.skills.includes("GraphQL"));
 assert.deepEqual(kk.preferred, ["Next.js"]);
 
 // Privacy: only company, domain and title ever leave the browser.
+for (const q of seen) assert.ok(q.company?.some(Boolean) || q.domain, "lookup sent without a company");
 for (const q of seen) for (const k of Object.keys(q)) assert.ok(["company", "domain", "title"].includes(k), `sent ${k}`);
 console.log("e2e: all checks passed");

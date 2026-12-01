@@ -48,3 +48,9 @@ test("resume match accepts other spellings", () => {
   assert.equal(matchSkill({ name: "PostgreSQL" }, "Built APIs on Postgres and Redis").found, true);
   assert.equal(matchSkill({ name: "Kafka" }, "Built APIs on Postgres").found, false);
 });
+
+test("LinkedIn company from the tab title when the panel has none", () => {
+  const j = interpret({ url: "https://www.linkedin.com/jobs/search/?currentJobId=1", site: { name: "linkedin", title: "Backend Engineer", company: "", description: "" },
+    generic: { docTitle: "(12) Backend Engineer | Acmepay | LinkedIn" } });
+  assert.deepEqual(j.companies, ["Acmepay"]);
+});
