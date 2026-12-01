@@ -81,6 +81,19 @@ def api_jobs(ats, slug):
     return len(jobs), sum(1 for l in locs if BLR.search(l or ""))
 
 
+def slug_guesses(name, site):
+    """Likely board names: 'Pine Labs' / pinelabs.com -> pinelabs, pine-labs, ..."""
+    stem = site.split("/")[0].rsplit(".", 1)[0].replace("www.", "")
+    words = re.findall(r"[a-z0-9]+", name.lower())
+    first = words[0] if words and len(words[0]) >= 4 else ""
+    out = [stem.replace(".", ""), "".join(words), "-".join(words), first]
+    seen = []
+    for s in out:
+        if s and s not in seen:
+            seen.append(s)
+    return seen
+
+
 def probe(name, site):
     base = "https://" + site.strip().strip("/")
     found, pages_ok, jobposting = {}, 0, False
@@ -111,6 +124,18 @@ def probe(name, site):
                 row["api_confirmed"] = "yes"
                 row["open_jobs"], row["bengaluru_jobs"] = res
             break
+    # Careers pages often load board links with JavaScript, which we can't see.
+    # Fall back to asking each public API about likely board names.
+    if not row["api_confirmed"]:
+        for ats in ("greenhouse", "lever", "ashby"):
+            for slug in slug_guesses(name, site):
+                res = api_jobs(ats, slug)
+                if res is not None and res[1] > 0:  # needs a Bengaluru job, to avoid a namesake company
+                    row["ats"], row["slug"], row["api_confirmed"] = ats, slug, "yes (guessed name)"
+                    row["open_jobs"], row["bengaluru_jobs"] = res
+                    break
+            if row["api_confirmed"]:
+                break
     return row
 
 
