@@ -241,3 +241,6 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 .skills details[open] summary { border-color: var(--accent); color: var(--accent); }
 .skills details[open] { flex-basis: 100%; }
 .posting { white-space: pre-wrap; font-size: 14px; color: var(--muted); margin-top: 10px; padding: 14px; background: var(--bg); border-radius: 8px; max-height: 480px; overflow: auto; }
+.src { font-size: 13px; color: var(--muted); }
+.src summary { cursor: pointer; }
+.claims.nested { margin: 4px 0 0 18px; }

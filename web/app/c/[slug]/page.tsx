@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCompany, type Claim, type JobWithAnalysisFlag as Job, type News } from "@/lib/db";
 import { Label, Legend } from "../../Label";
+import FundingAndFounders from "./Funding";
 
 export const revalidate = 600;
 
@@ -220,6 +221,7 @@ export default async function CompanyPage({ params }: Props) {
 
       <nav className="toc" aria-label="On this page">
         <a href="#business">The business</a>
+        <a href="#funding">Funding and founders</a>
         <a href="#news">Recent news</a>
         <a href="#roles">Open roles ({jobs.length})</a>
       </nav>
@@ -242,6 +244,8 @@ export default async function CompanyPage({ params }: Props) {
         })}
       </section>
 
+      <FundingAndFounders claims={claims} />
+
       <section id="news">
         <h2>Recent news</h2>
         <NewsSection news={news} />
@@ -257,7 +261,7 @@ export default async function CompanyPage({ params }: Props) {
       <section className="quiet muted small">
         <h2>Not covered yet</h2>
         <p>
-          Revenue and profitability from filings, founders and their past companies, and competitors are coming next.
+          Revenue and profitability from filings, and competitors, are coming next.
           Until then, they are shown as nothing rather than as a guess.
         </p>
         <p>

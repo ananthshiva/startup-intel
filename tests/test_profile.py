@@ -31,7 +31,7 @@ def test_keeps_supported_and_rejects_invented():
     assert any("does not appear" in r for r in reasons)
     assert any("bad page number" in r for r in reasons)
     unavailable = {c.field for c in kept if c.label == "unavailable"}
-    assert unavailable == {"customers", "products"}
+    assert unavailable == set(FIELDS) - {"what_it_sells", "named_customers"}
     assert all(c.source_name == "Company website" for c in kept if c.label == "verified")
 
 

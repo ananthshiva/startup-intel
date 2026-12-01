@@ -14,6 +14,11 @@ FIELDS = {
     "customers": "Who buys or uses it (for example: small businesses, consumers, banks).",
     "products": "Named products or services, one per item.",
     "named_customers": "Customer or partner organisations the company names on these pages.",
+    "founders": "People these pages name as the company's founders or co-founders, one per item, by full name only.",
+    "founded": "The year the company was founded, only if a page states it (value: just the year).",
+    "team_size": "Team or employee size, only as a page states it (e.g. '500+ employees').",
+    "investors": "Investors or backers these pages name, one organisation or person per item.",
+    "offices": "Cities or countries where the pages say the company has offices.",
 }
 
 ITEM = {"type": "object", "properties": {
@@ -36,7 +41,7 @@ Rules:
 - For every item, copy an exact supporting quote from the page, character for character.
 - If the pages don't support a field, return an empty list for it. Never guess.
 - Write values in plain, neutral language. No marketing adjectives.
-- At most 6 items per field.
+- At most 6 items per field (10 for investors).
 
 Fields:
 {fields}

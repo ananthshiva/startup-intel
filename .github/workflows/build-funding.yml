@@ -1,0 +1,24 @@
+name: Build funding and founders
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"   # daily, 7:30 AM IST, after news
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r fetchers/requirements.txt
+      - name: Wikidata facts (matched by official website)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: python fetchers/fetch_wikidata.py
+      - name: Funding rounds from headlines
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python fetchers/build_funding.py
