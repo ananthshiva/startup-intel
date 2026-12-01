@@ -69,6 +69,12 @@ def tokens_to_check(value: str) -> tuple[list[str], list[str]]:
     return numbers, names
 
 
+def _name_in(name: str, quote: str) -> bool:
+    """A name counts as found if it, or its singular ('IPOs' -> 'IPO'), is in the quote."""
+    n = _norm(name).rstrip(".,;:!?)")
+    return n in quote or (len(n) > 2 and n.endswith("s") and n[:-1] in quote)
+
+
 def check_claim(claim: Claim, source_text: str | None = None) -> Claim:
     """Raise ClaimRejected unless the claim obeys the trust rules."""
     if claim.label not in LABELS:
@@ -97,7 +103,7 @@ def check_claim(claim: Claim, source_text: str | None = None) -> Claim:
 
     numbers, names = tokens_to_check(claim.value)
     missing = [n for n in numbers if not re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", quote)]
-    missing += [n for n in names if _norm(n) not in quote]
+    missing += [n for n in names if not _name_in(n, quote)]
     if missing:
         raise ClaimRejected(f"not found in the quote: {', '.join(missing)}")
     return claim

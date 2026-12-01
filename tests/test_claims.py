@@ -84,3 +84,8 @@ def test_estimate_needs_method():
 def test_freshness():
     job = Claim("nexora", "open_job", "Business Analyst", "verified", "ats_api")
     assert (job.stale_after - job.retrieved_at).days == 7
+
+
+def test_plural_and_trailing_punctuation_of_names():
+    c = reported("Stocks, ETFs and IPOs.", "invest in stocks, ETF and IPO offerings")
+    assert check_claim(c)
