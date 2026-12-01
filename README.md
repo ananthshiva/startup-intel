@@ -28,7 +28,7 @@ Run it locally with `cd coverage && python probe_ats.py`, or from the Actions ta
 | Fetchers | Python, scheduled by GitHub Actions |
 | Database | Postgres (Supabase free tier) |
 | AI extraction | A free Gemini or Groq API tier, cached briefs |
-| Browser extension | Manifest V3, reads only the job page you have open |
+| Browser extension | Manifest V3, reads only the job page you have open ([extension/](extension/README.md)) |
 
 See [docs/trust-model.md](docs/trust-model.md) for the labelling rules.
 

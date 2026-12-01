@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "startup-intel: know the startup",
+  "short_name": "startup-intel",
+  "version": "0.1.0",
+  "description": "Reads the job page you have open and shows the company's sourced brief and what the role asks for. Your resume stays in this browser.",
+  "action": { "default_popup": "popup.html", "default_title": "Read this job with startup-intel" },
+  "options_page": "options.html",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

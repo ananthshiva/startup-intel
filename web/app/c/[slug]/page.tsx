@@ -144,7 +144,7 @@ function JobsSection({ jobs, slug }: { jobs: Job[]; slug: string }) {
             {js.map((j) => (
               <li key={j.id}>
                 <div className="job-main">
-                  <a className="job-title" href={j.posting_url} rel="noopener" target="_blank">
+                  <a className="job-title" href={`/c/${slug}/jobs/${j.id}`}>
                     {j.title}
                   </a>
                   <span className="meta">
@@ -152,11 +152,9 @@ function JobsSection({ jobs, slug }: { jobs: Job[]; slug: string }) {
                   </span>
                 </div>
                 <div className="actions">
-                  {j.job_analyses && (
-                    <a className="apply" href={`/c/${slug}/jobs/${j.id}`}>
-                      What they want →
-                    </a>
-                  )}
+                  <a className="apply" href={`/c/${slug}/jobs/${j.id}`}>
+                    {j.job_analyses ? "What they want →" : "Role details →"}
+                  </a>
                   <a className="apply primary" href={j.apply_url} rel="noopener" target="_blank">
                     Apply ↗
                   </a>
