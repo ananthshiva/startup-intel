@@ -41,7 +41,7 @@ export type Claim = {
   extraction_method: string;
   stale_after: string | null;
   created_at: string;
-  sources: { url: string; source_name: string; retrieved_at: string } | null;
+  sources: { url: string; source_name: string; retrieved_at: string; published_at: string | null } | null;
 };
 
 export type Job = {
@@ -79,7 +79,7 @@ export async function getCompany(slug: string) {
   if (!c) return null;
   const [claims, jobs, news] = await Promise.all([
     get<Claim>(
-      `claims?select=field,value,label,quote,method_note,extraction_method,stale_after,created_at,sources(url,source_name,retrieved_at)` +
+      `claims?select=field,value,label,quote,method_note,extraction_method,stale_after,created_at,sources(url,source_name,retrieved_at,published_at)` +
         `&company_id=eq.${c.id}&superseded_by=is.null&order=id`,
     ),
     get<JobWithAnalysisFlag>(

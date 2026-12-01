@@ -34,3 +34,6 @@ blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--lin
 .skills blockquote, details blockquote { font-size: 14px; color: var(--muted); }
 .bullets { list-style: disc; padding-left: 22px; }
 .posting { white-space: pre-wrap; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.src { font-size: 13px; color: var(--muted); }
+.src summary { cursor: pointer; }
+.claims.nested { margin: 4px 0 0 18px; }
