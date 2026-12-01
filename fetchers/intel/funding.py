@@ -68,7 +68,7 @@ def round_text(r: dict) -> str:
         parts.append("In talks:")
     if r["status"] == "ipo":
         parts.append("IPO:")
-    if r["round"] != "Unspecified":
+    if r["round"] != "Unspecified" and not (r["status"] == "ipo" and r["round"] == "IPO"):
         parts.append(r["round"])
     if r["amount"]:
         parts.append(r["amount"])

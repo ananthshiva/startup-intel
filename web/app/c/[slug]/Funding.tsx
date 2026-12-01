@@ -60,7 +60,23 @@ export default function FundingAndFounders({ claims }: { claims: Claim[] }) {
     .map((cs) => cs.sort((a, b) => roundDate(a).localeCompare(roundDate(b))))
     .sort((a, b) => roundDate(b[0]).localeCompare(roundDate(a[0])));
   const raised = groups.filter((g) => !/^(In talks|IPO):/.test(g[0].value!));
-  const talks = groups.filter((g) => /^(In talks|IPO):/.test(g[0].value!));
+  // Plans and talks are reported again and again; show one line per kind.
+  const planClaims = (prefix: string) =>
+    rounds.filter((c) => c.value!.startsWith(prefix)).sort((a, b) => roundDate(b).localeCompare(roundDate(a)));
+  const plans = [
+    { kind: "IPO", items: planClaims("IPO:") },
+    { kind: "talks", items: planClaims("In talks:") },
+  ].filter((p) => p.items.length);
+  // Distinct amounts as written in headlines, e.g. "$600 million, ₹6,000 cr".
+  const amounts = (cs: Claim[]) => {
+    const seen = new Map<string, string>();
+    for (const c of cs) {
+      const m = c.value!.replace(/^(IPO|In talks):\s*/, "").split(" · ")[0].replace(/^IPO\s*/, "").trim();
+      if (m && !seen.has(m.toLowerCase())) seen.set(m.toLowerCase(), m);
+    }
+    const xs = [...seen.values()].slice(0, 3);
+    return xs.length ? "amounts reported include " + xs.join(", ") : "";
+  };
 
   // Stage: listed (Wikidata) > latest named round in a headline. Labelled Estimate.
   const listed = f("wd_listed");
@@ -100,6 +116,13 @@ export default function FundingAndFounders({ claims }: { claims: Claim[] }) {
       <h3>Stage</h3>
       {listed.length ? (
         <Facts items={listed} />
+      ) : plans.some((p) => p.kind === "IPO") ? (
+        <ul className="claims">
+          <li className="claim">
+            <Label label="estimate" /> Late stage, preparing for an IPO
+            <div className="muted small">Derived from IPO headlines; see IPO plans below.</div>
+          </li>
+        </ul>
       ) : named ? (
         <ul className="claims">
           <li className="claim">
@@ -142,20 +165,22 @@ export default function FundingAndFounders({ claims }: { claims: Claim[] }) {
       ) : (
         <Unavailable what="No funding round found in recent headlines (last 6 months)." />
       )}
-      {talks.length > 0 && (
-        <>
-          <h3>Reported plans and talks</h3>
+      {plans.map(({ kind, items }) => (
+        <div key={kind}>
+          <h3>{kind === "IPO" ? "IPO plans" : "Reported talks"}</h3>
           <ul className="claims">
-            {talks.map((g) => (
-              <li key={g[0].value} className="claim">
-                <Label label="reported" /> {g[0].value}
-                <span className="muted small"> · {fmt(roundDate(g[0]))}</span>
-                <Src c={g[0]} />
-              </li>
-            ))}
+            <li className="claim">
+              <Label label="reported" /> {kind === "IPO" ? "Preparing for an IPO" : "Reportedly in talks to raise"}
+              {amounts(items) && <> ({amounts(items)})</>}
+              <span className="muted small">
+                {" "}
+                · {items.length} headline{items.length > 1 ? "s" : ""}, latest {fmt(roundDate(items[0]))}
+              </span>
+              <Src c={items[0]} />
+            </li>
           </ul>
-        </>
-      )}
+        </div>
+      ))}
       <p className="muted small">From news headlines only; the amount and investors must appear in the headline itself.</p>
 
       <h3>Investors</h3>
