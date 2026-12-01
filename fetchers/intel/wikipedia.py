@@ -130,22 +130,32 @@ def website_matches(box: dict[str, str], domain: str) -> bool:
 
 
 def find_article(name: str, domain: str, qid: str | None) -> tuple[str, dict] | None:
-    titles = []
+    # 1. The article linked from the Wikidata item, which we already matched by
+    #    official website. Many infoboxes show the site via {{Official URL}},
+    #    which reads it from that same Wikidata item, so no second check is needed.
+    linked = None
     if qid:
         try:
-            t = title_from_wikidata(qid)
-            if t:
-                titles.append(t)
+            linked = title_from_wikidata(qid)
         except Exception:  # noqa: BLE001
-            pass
-    titles += [t for t in search_titles(name) if t not in titles]
-    for t in titles[:5]:
-        text = wikitext(t)
-        box = infobox(text or "")
+            linked = None
+    if linked:
+        box = infobox(wikitext(linked) or "")
+        if box and (website_matches(box, domain) or uses_wikidata_website(box)):
+            return linked, box
+    # 2. Otherwise search by name, and accept only an infobox that names this domain.
+    for t in [t for t in search_titles(name) if t != linked][:5]:
+        box = infobox(wikitext(t) or "")
         if box and website_matches(box, domain):
             return t, box
         time.sleep(0.5)
     return None
+
+
+def uses_wikidata_website(box: dict[str, str]) -> bool:
+    """True when the website field is filled from Wikidata, or left empty."""
+    raw = (box.get("website", "") + box.get("url", "")).strip().lower()
+    return not raw or "official url" in raw or "official website" in raw or "url|wikidata" in raw
 
 
 def facts(box: dict[str, str]) -> list[tuple[str, str, str]]:

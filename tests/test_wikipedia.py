@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fetchers"))
 from intel.claims import Claim, check_claim  # noqa: E402
-from intel.wikipedia import clean, facts, infobox, website_matches  # noqa: E402
+from intel.wikipedia import clean, facts, infobox, uses_wikidata_website, website_matches  # noqa: E402
 
 TEXT = """Some intro {{Short description|Indian company}}
 {{Infobox company
@@ -40,3 +40,8 @@ def test_facts_pass_quote_check():
 def test_clean_links_and_lists():
     assert clean("[[Kunal Shah (entrepreneur)|Kunal Shah]]") == "Kunal Shah"
     assert clean("{{plainlist|\n* A\n* B}}") == "A; B"
+
+
+def test_official_url_template_counts_as_wikidata_website():
+    box = infobox("{{Infobox company\n| name = X\n| website = {{Official URL}}\n}}")
+    assert uses_wikidata_website(box) and not website_matches(box, "x.com")
