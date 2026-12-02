@@ -72,3 +72,9 @@ def generate_json(prompt: str, schema: dict, tries_per_model: int = 2) -> dict:
                 errors.append(f"{model}: {e!r}"[:200])
             time.sleep(15 * (i + 1))           # free tier: back off before retrying
     raise RuntimeError("Gemini call failed: " + "; ".join(errors))
+
+
+def quota_exhausted(err: Exception) -> bool:
+    """True when every model answered 429: the free tier's daily quota is used up."""
+    parts = str(err).removeprefix("Gemini call failed: ").split("; ")
+    return bool(parts) and all("HTTP 429" in p for p in parts)

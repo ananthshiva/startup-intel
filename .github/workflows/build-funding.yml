@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,9 +16,12 @@ jobs:
       - name: Wikidata facts (matched by official website)
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BUDGET_MINUTES: "6"      # oldest first; each company every 14 days once caught up
         run: python fetchers/fetch_wikidata.py
       - name: Funding rounds from headlines
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUDGET_MINUTES: "5"      # only companies with new funding headlines
+          MAX_COMPANIES: "10"      # Gemini free tier: a few dozen requests a day in all
         run: python fetchers/build_funding.py

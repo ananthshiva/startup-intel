@@ -161,7 +161,7 @@ def _listed(**kw):
     return {**base, **kw}
 
 
-def test_to_site_adds_only_trusted_boards():
+def test_to_site_adds_every_startup_but_syncs_only_trusted_boards():
     site = [{"slug": "razorpay", "name": "Razorpay", "website": "razorpay.com", "ats": "greenhouse", "board": "razorpay"}]
     listed = [
         _listed(),                                                                         # linked from its site
@@ -173,8 +173,17 @@ def test_to_site_adds_only_trusted_boards():
     ]
     checks = {"juno.finance": "rejected", "clueso.io": "likely", "butter.money": "likely"}
     got = to_site.new_rows(listed, site, checks)
-    assert [(r["slug"], r["board"]) for r in got] == [("acme", "acme"), ("clueso", "clueso")]
+    assert [(r["slug"], r["ats"], r["board"]) for r in got] == [
+        ("acme", "ashby", "acme"), ("juno", "", ""), ("clueso", "ashby", "clueso"), ("butter", "", ""), ("tiny", "", "")]
     rest = to_site.directory(listed, site + got, checks)
-    assert [x["n"] for x in rest] == ["Butter", "Juno", "Tiny"]
+    assert [x["n"] for x in rest] == ["Acme", "Butter", "Clueso", "Juno", "Razorpay", "Tiny"]
+    assert {x["n"]: x["l"] for x in rest}["Razorpay"] == "razorpay"          # every row links to its brief
+    assert {x["n"]: x["y"] for x in rest} == {"Acme": 1, "Butter": 0, "Clueso": 1, "Juno": 0, "Razorpay": 1, "Tiny": 0}
     juno = next(x for x in rest if x["n"] == "Juno")
     assert juno["b"] == "" and juno["j"] == "https://acme.in/careers"   # its own careers page, not the other company's board
+    assert to_site.new_rows(listed, site + got, checks) == []           # re-run adds nothing
+
+
+def test_one_word_names_get_a_narrower_news_search():
+    assert to_site.news_query("Swift") == '"Swift" (startup OR founder OR funding OR raises)'
+    assert to_site.news_query("Huddle Up") == ""

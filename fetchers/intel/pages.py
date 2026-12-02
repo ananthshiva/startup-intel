@@ -52,3 +52,23 @@ def fetch_company_pages(website: str, max_chars: int = 30000) -> list[tuple[str,
         if len(text) > 200:
             pages.append((final, text[:max_chars]))
     return pages
+
+
+META_DESC = r'(?is)<meta[^>]+(?:name|property)=["\'](?:description|og:description)["\'][^>]*content=["\']([^"\']+)'
+
+
+def homepage_description(website: str) -> tuple[str, str] | None:
+    """(url, text) of the homepage's own meta description, the company's one-line
+    statement of what it does. One request, no model: used to give every company
+    a sourced 'what it sells' line before (or without) a full AI profile."""
+    url = "https://" + website.strip().strip("/")
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        if r.status != 200 or "html" not in r.headers.get("Content-Type", ""):
+            return None
+        final, body = r.geturl(), r.read(1_000_000).decode("utf-8", "replace")
+    for m in re.findall(META_DESC, body):
+        text = re.sub(r"\s+", " ", html.unescape(m)).strip()
+        if 40 <= len(text) <= 400:          # skip empty, "Home" and keyword-stuffed tags
+            return final, text
+    return None

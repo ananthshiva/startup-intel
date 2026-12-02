@@ -2,7 +2,8 @@
 
 Usage: SUPABASE_DB_URL=... python fetchers/fetch_jobs.py [slug ...]
 Jobs that disappear from a board are marked closed, not deleted.
-Companies without a public board (empty ats) are skipped here.
+Every company in the file gets a companies row (and so a brief page); only
+those with a public board we can read (ats set) have jobs synced.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import psycopg
 
 sys.path.insert(0, str(Path(__file__).parent))
 from intel.ats import board_api_url, fetch, parse  # noqa: E402
+from intel.refresh import read_companies, upsert_companies  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_NAMES = {"greenhouse": "Greenhouse job board", "lever": "Lever job board", "ashby": "Ashby job board"}
@@ -27,6 +29,9 @@ def main(only: list[str] | None = None) -> int:
                  if c.get("ats") in SOURCE_NAMES and (not only or c["slug"] in only)]
     failures = 0
     with psycopg.connect(os.environ["SUPABASE_DB_URL"], autocommit=False) as db:
+        tracked = upsert_companies(db, read_companies(only or None))
+        db.commit()
+        print(f"{len(tracked)} companies tracked; {len(companies)} with a job board to sync")
         for c in companies:
             try:
                 url = board_api_url(c["ats"], c["board"])

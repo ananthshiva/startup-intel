@@ -1,24 +1,27 @@
 """Build 'what it sells / who buys' claims from each company's own website.
 
 Usage: SUPABASE_DB_URL=... GEMINI_API_KEY=... python fetchers/build_profiles.py [slug ...]
-Old claims for a field are marked superseded, never deleted.
+Old claims for a field are marked superseded, never deleted. See main() for
+how a scheduled run (no slugs) spreads ~1,000 companies over the free tiers.
 """
 
 from __future__ import annotations
 
-import csv
 import hashlib
 import os
 import sys
 import time
+from datetime import timedelta
 from pathlib import Path
 
 import psycopg
 
 sys.path.insert(0, str(Path(__file__).parent))
 from intel import gemini  # noqa: E402
-from intel.pages import fetch_company_pages  # noqa: E402
-from intel.profile import FIELDS, SCHEMA, build_prompt, to_claims  # noqa: E402
+from intel.claims import ClaimRejected  # noqa: E402
+from intel.pages import fetch_company_pages, homepage_description  # noqa: E402
+from intel.profile import FIELDS, SCHEMA, build_prompt, description_claim, to_claims  # noqa: E402
+from intel.refresh import Budget, due, mark, read_companies, upsert_companies  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,34 +51,112 @@ def save(db, company_id: int, claims, pages_by_url: dict[str, str]) -> None:
             (new_ids, company_id, list(FIELDS), new_ids))
 
 
+def ai_profile(db, c: dict, company_id: int) -> str:
+    """Full profile from the company's pages via Gemini. Returns 'quota' when the free tier is used up."""
+    try:
+        pages = fetch_company_pages(c["website"])
+    except Exception as e:  # noqa: BLE001
+        print(f"FAIL {c['name']}: {e}")
+        mark(db, company_id, "profile", f"failed: {e}")
+        return "failed"
+    if not pages:
+        print(f"skip {c['name']}: no readable pages (site may need JavaScript)")
+        mark(db, company_id, "profile", "no readable pages")
+        return "no pages"
+    try:
+        result = gemini.generate_json(build_prompt(c["name"], pages), SCHEMA)
+    except Exception as e:  # noqa: BLE001
+        print(f"FAIL {c['name']}: {e}")
+        if gemini.quota_exhausted(e):
+            return "quota"                  # not marked, so it is first in line next time
+        mark(db, company_id, "profile", f"failed: {e}")
+        return "failed"
+    kept, rejected = [], []
+    for claim, reason in to_claims(c["slug"], pages, result, gemini.MODEL, c["name"]):
+        (kept.append(claim) if claim else rejected.append(reason))
+    # Keep the homepage's own description rather than replace it with "unavailable".
+    if db.execute("""select 1 from claims where company_id = %s and field = 'what_it_sells' and superseded_by is null
+                     and extraction_method = 'meta-description'""", (company_id,)).fetchone():
+        kept = [k for k in kept if not (k.field == "what_it_sells" and k.label == "unavailable")]
+    save(db, company_id, kept, dict(pages))
+    mark(db, company_id, "profile", "ok")
+    facts = sum(1 for k in kept if k.label != "unavailable")
+    print(f"ok   {c['name']}: {len(pages)} pages, {facts} facts kept, {len(rejected)} rejected")
+    for r in rejected:
+        print(f"       - {r}")
+    time.sleep(6)   # stay well under free-tier rate limits
+    return "ok"
+
+
+def basic_profile(db, c: dict, company_id: int) -> None:
+    """No model: the homepage's own description as 'what it sells'. Never
+    replaces a line an AI profile already found."""
+    has = db.execute("""select 1 from claims where company_id = %s and field = 'what_it_sells'
+                        and superseded_by is null and label <> 'unavailable'""", (company_id,)).fetchone()
+    if has:
+        mark(db, company_id, "profile_basic", "already has a profile")
+        return
+    try:
+        found = homepage_description(c["website"])
+    except Exception as e:  # noqa: BLE001
+        print(f"FAIL {c['name']}: {e}")
+        mark(db, company_id, "profile_basic", f"failed: {e}")
+        return
+    if not found:
+        print(f"skip {c['name']}: no usable description on its homepage")
+        mark(db, company_id, "profile_basic", "no description")
+        return
+    url, text = found
+    try:
+        claim = description_claim(c["slug"], url, text, c["name"])
+    except ClaimRejected as e:
+        mark(db, company_id, "profile_basic", f"rejected: {e}")
+        return
+    with db.transaction():
+        sid = db.execute(
+            """insert into sources (url, source_name, retrieved_at, content_hash) values (%s, %s, now(), %s)
+               on conflict (url) do update set retrieved_at = now() returning id""",
+            (url, claim.source_name, hashlib.sha256(text.encode()).hexdigest())).fetchone()[0]
+        new = db.execute(
+            """insert into claims (company_id, field, value, label, source_id, quote, extraction_method, stale_after)
+               values (%s, 'what_it_sells', %s, 'verified', %s, %s, %s, %s) returning id""",
+            (company_id, claim.value, sid, claim.quote, claim.extraction_method, claim.stale_after)).fetchone()[0]
+        db.execute("""update claims set superseded_by = %s where company_id = %s and field = 'what_it_sells'
+                      and superseded_by is null and id <> %s""", (new, company_id, new))
+    mark(db, company_id, "profile_basic", "ok")
+    print(f"ok   {c['name']}: homepage description")
+
+
 def main(only: list[str]) -> int:
-    companies = list(csv.DictReader(open(ROOT / "data/companies.csv", encoding="utf-8")))
-    if only:
-        companies = [c for c in companies if c["slug"] in only]
+    """Named companies get a full AI profile. With none named, two passes:
+    1. AI profiles for up to MAX_COMPANIES (default 15) companies that are due:
+       never profiled first, then the oldest, each at most weekly. The Gemini
+       free tier allows only a few dozen requests a day across all workflows.
+    2. For the rest, until BUDGET_MINUTES (default 8) runs out: the homepage's
+       own description as a sourced 'what it sells' line, with no model, so
+       every company gets one within days instead of months."""
+    rows = {c["slug"]: c for c in read_companies(only or None)}
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
-        for c in companies:
-            row = db.execute("select id from companies where slug = %s", (c["slug"],)).fetchone()
-            if not row:
-                print(f"skip {c['name']}: not in database yet (run fetch_jobs first)")
-                continue
-            pages = fetch_company_pages(c["website"])
-            if not pages:
-                print(f"skip {c['name']}: no readable pages (site may need JavaScript)")
-                continue
-            try:
-                result = gemini.generate_json(build_prompt(c["name"], pages), SCHEMA)
-            except Exception as e:  # noqa: BLE001
-                print(f"FAIL {c['name']}: {e}")
-                continue
-            kept, rejected = [], []
-            for claim, reason in to_claims(c["slug"], pages, result, gemini.MODEL, c["name"]):
-                (kept.append(claim) if claim else rejected.append(reason))
-            save(db, row[0], kept, dict(pages))
-            facts = sum(1 for k in kept if k.label != "unavailable")
-            print(f"ok   {c['name']}: {len(pages)} pages, {facts} facts kept, {len(rejected)} rejected")
-            for r in rejected:
-                print(f"       - {r}")
-            time.sleep(6)   # stay well under free-tier rate limits
+        ids = upsert_companies(db, list(rows.values()))
+        if only:
+            for slug in rows:
+                ai_profile(db, rows[slug], ids[slug])
+            return 0
+        budget = Budget(float(os.environ.get("BUDGET_MINUTES") or 8))
+        cap = int(os.environ.get("MAX_COMPANIES") or 15)
+        order = due(db, "profile", ids, timedelta(days=7))
+        print(f"AI profiles: {len(order)} companies due; doing up to {cap}")
+        for slug in order[:cap] if os.environ.get("GEMINI_API_KEY") else []:
+            if not budget.left() or ai_profile(db, rows[slug], ids[slug]) == "quota":
+                print("stopping AI profiles for today (time or Gemini quota used up)")
+                break
+        order = due(db, "profile_basic", ids, timedelta(days=30))
+        print(f"Homepage descriptions: {len(order)} companies due")
+        for slug in order:
+            if not budget.left():
+                print("time budget used; the next run carries on from here")
+                break
+            basic_profile(db, rows[slug], ids[slug])
     return 0
 
 

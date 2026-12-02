@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCompany, type Claim, type JobWithAnalysisFlag as Job, type News } from "@/lib/db";
+import { bySlug, sectorName, type DirectoryItem } from "@/lib/tracked";
 import { Label, Legend } from "../../Label";
 import FundingAndFounders from "./Funding";
 
@@ -29,9 +30,28 @@ const NEWS_TITLES: Record<string, string> = {
 const fmtDate = (s: string | null) =>
   s ? new Date(s).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "date unknown";
 
+// A tracked startup the daily fetch hasn't added to the database yet still gets
+// a page: every field shows as Unavailable until a source is found.
+async function load(slug: string) {
+  const listed = bySlug.get(slug) ?? null;
+  const data = await getCompany(slug).catch((e) => {
+    if (!listed) throw e;
+    console.error(`Could not load ${slug}:`, e);
+    return null;
+  });
+  if (data) return { ...data, listed };
+  if (!listed) return null;
+  return { company: { id: 0, slug, name: listed.n, website: listed.w }, claims: [], jobs: [], news: [], listed };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const data = await getCompany((await params).slug);
-  return { title: data ? `${data.company.name}: company brief and open roles` : "Not found" };
+  const data = await load((await params).slug);
+  return {
+    title: data ? `${data.company.name}: company brief${data.jobs.length ? " and open roles" : ""}` : "Not found",
+    description: data
+      ? `What ${data.company.name} sells, its funding, founders, investors and recent news, with a source for every fact.`
+      : undefined,
+  };
 }
 
 const SHORT_FIELDS = new Set(["products", "named_customers"]);
@@ -129,7 +149,20 @@ function NewsSection({ news }: { news: News[] }) {
   );
 }
 
-function JobsSection({ jobs, slug }: { jobs: Job[]; slug: string }) {
+function JobsSection({ jobs, slug, listed }: { jobs: Job[]; slug: string; listed: DirectoryItem | null }) {
+  if (!jobs.length && listed && !listed.y)
+    return (
+      <p className="muted">
+        We don&apos;t read this company&apos;s job board yet, so its roles aren&apos;t listed here.{" "}
+        {listed.j ? (
+          <a href={listed.j} rel="noopener" target="_blank">
+            {listed.b ? `See its jobs on ${listed.b} ↗` : "See its careers page ↗"}
+          </a>
+        ) : (
+          "We didn't find a careers page on its website."
+        )}
+      </p>
+    );
   if (!jobs.length) return <p className="muted">No open roles on its public job board right now.</p>;
   const groups = groupBy(jobs, (j) => j.department ?? "Other");
   return (
@@ -172,9 +205,11 @@ function JobsSection({ jobs, slug }: { jobs: Job[]; slug: string }) {
 }
 
 export default async function CompanyPage({ params }: Props) {
-  const data = await getCompany((await params).slug);
+  const data = await load((await params).slug);
   if (!data) notFound();
-  const { company, claims, jobs, news } = data;
+  const { company, claims, jobs, news, listed } = data;
+  const synced = !listed || listed.y === 1 || jobs.length > 0;
+  const place = listed ? [listed.c, sectorName(listed.s)].filter(Boolean).join(" · ") : "";
   const byField = groupBy(claims, (c) => c.field);
   const initials = company.name
     .split(/[\s.]+/)
@@ -187,7 +222,7 @@ export default async function CompanyPage({ params }: Props) {
   return (
     <article>
       <p className="crumbs">
-        <a href="/">← All companies</a>
+        <a href="/">← All startups</a>
       </p>
       <div className="brief-head">
         <span className="avatar lg" aria-hidden>
@@ -200,14 +235,13 @@ export default async function CompanyPage({ params }: Props) {
               <a href={`https://${company.website}`} rel="noopener" target="_blank">
                 {company.website} ↗
               </a>
+              {place && <span className="muted"> · {place}</span>}
             </p>
           )}
         </div>
       </div>
       <div className="facts-row">
-        <span className="pill">
-          <strong>{jobs.length}</strong> open roles
-        </span>
+        <span className="pill">{synced ? <><strong>{jobs.length}</strong> open roles</> : "Jobs not synced"}</span>
         <span className="pill">
           <strong>{news.length}</strong> recent headlines
         </span>
@@ -216,12 +250,19 @@ export default async function CompanyPage({ params }: Props) {
         </span>
       </div>
       <Legend />
+      {claims.length === 0 && news.length === 0 && (
+        <p className="warn">
+          We&apos;re still building this brief. Facts appear here within a few days, as we read the company&apos;s own
+          website, Wikidata, Wikipedia and news, each with its source. Anything we can&apos;t find stays marked
+          Unavailable.
+        </p>
+      )}
 
       <nav className="toc" aria-label="On this page">
         <a href="#business">The business</a>
         <a href="#funding">Funding and founders</a>
         <a href="#news">Recent news</a>
-        <a href="#roles">Open roles ({jobs.length})</a>
+        <a href="#roles">{synced ? `Open roles (${jobs.length})` : "Jobs"}</a>
       </nav>
 
       <section id="business">
@@ -251,9 +292,9 @@ export default async function CompanyPage({ params }: Props) {
 
       <section id="roles">
         <h2>
-          Open roles<span className="count">{jobs.length}</span>
+          Open roles{synced && <span className="count">{jobs.length}</span>}
         </h2>
-        <JobsSection jobs={jobs} slug={company.slug} />
+        <JobsSection jobs={jobs} slug={company.slug} listed={listed} />
       </section>
 
       <section className="quiet muted small">

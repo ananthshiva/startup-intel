@@ -25,6 +25,13 @@ and job board: ~600 from public knowledge ([expansion/](expansion/README.md)) an
 lesser-known ones found through Y Combinator's directory, Antler and early-stage fund
 portfolios ([discovery/](discovery/README.md)).
 
+Every one of them has a company brief on the site, whether or not we can read its jobs.
+`discovery/to_site.py` puts them all in `data/companies.csv` (with a job board only where
+we can sync it). The daily fetchers work through them stalest first within small time
+budgets, recorded in the `refresh_log` table, so they fit GitHub Actions' and Gemini's free
+tiers: news, Wikidata and Wikipedia, and each homepage's own description need no AI; the
+fuller AI profile and funding rounds take about 15 and 10 Gemini calls a day.
+
 ## Planned stack
 
 | Layer | Choice |
