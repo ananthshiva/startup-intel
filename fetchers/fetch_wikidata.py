@@ -1,14 +1,18 @@
 """Store Reported claims from Wikidata for each company.
 
 Usage: SUPABASE_DB_URL=... python fetchers/fetch_wikidata.py
+
+Covers every tracked company: never checked first, then the least recently
+checked, each at most every 14 days, until BUDGET_MINUTES (default 6) runs
+out; the next run carries on.
 """
 
 from __future__ import annotations
 
-import csv
 import os
 import sys
 import time
+from datetime import timedelta
 from pathlib import Path
 
 import psycopg
@@ -17,8 +21,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from intel.claims import Claim, ClaimRejected, check_claim  # noqa: E402
 from intel.wikidata import company_facts, find_item, founder_ventures, venture_text  # noqa: E402
 from intel import wikipedia  # noqa: E402
-
-ROOT = Path(__file__).resolve().parents[1]
+from intel.refresh import Budget, due, mark, read_companies, upsert_companies  # noqa: E402
 FIELDS = ["wd_founded", "wd_founder", "wd_employees", "wd_investor", "wd_listed", "wd_dissolved", "wd_hq", "founder_venture",
           "wp_founder", "wp_employees", "wp_founded", "wp_revenue", "wp_net_income", "wp_key_people"]
 
@@ -58,16 +61,22 @@ def claims_for(slug: str, name: str, f: dict) -> list[Claim]:
 
 
 def main() -> int:
-    companies = list(csv.DictReader(open(ROOT / "data/companies.csv", encoding="utf-8")))
+    rows = {c["slug"]: c for c in read_companies()}
+    budget = Budget(float(os.environ.get("BUDGET_MINUTES") or 6))
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
-        for c in companies:
-            row = db.execute("select id from companies where slug = %s", (c["slug"],)).fetchone()
-            if not row:
-                continue
+        ids = upsert_companies(db, list(rows.values()))
+        order = due(db, "wikidata", ids, timedelta(days=14))
+        print(f"{len(order)} companies due for a Wikidata/Wikipedia check")
+        for slug in order:
+            if not budget.left():
+                print("time budget used; the next run carries on from here")
+                break
+            c, row = rows[slug], (ids[slug],)
             try:
                 items = find_item(c["website"])
             except Exception as e:  # noqa: BLE001
                 print(f"FAIL {c['name']}: {e}")
+                mark(db, row[0], "wikidata", f"failed: {e}")
                 continue
             claims: list[Claim] = []
             if len(items) == 1:
@@ -116,6 +125,7 @@ def main() -> int:
                          (select min(n.id) from claims n where n.id = any(%s) and n.field = o.field), o.id)
                        where o.company_id = %s and o.field = any(%s) and o.superseded_by is null and not (o.id = any(%s))""",
                     (new_ids, row[0], FIELDS, new_ids))
+            mark(db, row[0], "wikidata", note)
             print(f"ok   {c['name']}: {note}, {len(claims)} claims")
             time.sleep(2)
     return 0

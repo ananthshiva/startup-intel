@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "startup-intel", template: "%s · startup-intel" },
-  description: "Know the startup before you apply. Sourced, labelled research on Indian startups that are hiring.",
+  description: "Know the startup before you apply. Sourced, labelled research on Indian startups, whether or not they are hiring.",
 };
 
 export const viewport: Viewport = {
@@ -27,8 +27,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </a>
             <span className="tag">Know the startup before you apply</span>
             <nav className="nav">
-              <a href="/">Companies</a>
-              <a href="/startups">More startups</a>
+              <a href="/">Startups</a>
+              <a href="/startups">By city</a>
               <a href="/resume">Your resume</a>
               <a className="nav-gh" href="https://github.com/ananthshiva/startup-intel">GitHub</a>
             </nav>

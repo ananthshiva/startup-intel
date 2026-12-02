@@ -1,6 +1,9 @@
 name: Database migrations
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["db/migrations/**"]   # apply new migrations as soon as they merge
 jobs:
   migrate:
     runs-on: ubuntu-latest

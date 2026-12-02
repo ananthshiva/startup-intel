@@ -69,9 +69,19 @@ export type News = {
 
 export type JobWithAnalysisFlag = Job & { job_analyses: { model: string } | null };
 
+// Supabase caps rows per request (1,000 by default), and we track more companies than that.
+async function getAll<T>(path: string, page = 1000): Promise<T[]> {
+  const out: T[] = [];
+  for (;;) {
+    const rows = await get<T>(`${path}&limit=${page}&offset=${out.length}`);
+    if (!rows.length) return out;
+    out.push(...rows);
+  }
+}
+
 export const listCompanies = () =>
-  get<Company & { jobs: { count: number }[] }>(
-    "companies?select=id,slug,name,website,jobs(count)&jobs.closed_at=is.null&order=name",
+  getAll<Company & { jobs: { count: number }[] }>(
+    "companies?select=id,slug,name,website,jobs(count)&jobs.closed_at=is.null&order=name,id",
   );
 
 export async function getCompany(slug: string) {

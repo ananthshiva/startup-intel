@@ -1,17 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-
-// Compact keys keep the JSON small: name, website, city, sector, jobs/careers URL, job board, found via.
-export type DirectoryItem = { n: string; w: string; c: string; s: string; j: string; b: string; f: string };
+import { sectorName as sector, type DirectoryItem } from "@/lib/directory-item";
 
 const PAGE = 60;
-const SECTOR: Record<string, string> = { saas: "SaaS", d2c: "D2C", ai: "AI", devtools: "Dev tools", govtech: "Govtech" };
-const sector = (s: string) => SECTOR[s] ?? (s ? s[0]!.toUpperCase() + s.slice(1) : "");
 
 export function Directory({ items }: { items: DirectoryItem[] }) {
   const [q, setQ] = useState("");
   const [city, setCity] = useState("");
+  const [sectorF, setSectorF] = useState("");
   const [careersOnly, setCareersOnly] = useState(false);
   const [limit, setLimit] = useState(PAGE);
 
@@ -21,15 +18,21 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
     return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
   }, [items]);
 
+  const sectors = useMemo(
+    () => [...new Set(items.map((x) => x.s).filter(Boolean))].sort((a, b) => sector(a).localeCompare(sector(b))),
+    [items],
+  );
+
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return items.filter(
       (x) =>
         (!city || x.c === city) &&
+        (!sectorF || x.s === sectorF) &&
         (!careersOnly || x.j) &&
         (!needle || x.n.toLowerCase().includes(needle) || x.w.includes(needle) || x.s.includes(needle)),
     );
-  }, [items, q, city, careersOnly]);
+  }, [items, q, city, sectorF, careersOnly]);
 
   return (
     <>
@@ -54,7 +57,15 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
           <input type="checkbox" checked={careersOnly} onChange={(e) => setCareersOnly(e.target.checked)} />
           Has a careers page
         </label>
-        <select className="sort" aria-label="City" value={city} onChange={(e) => setCity(e.target.value)}>
+        <select className="sort" aria-label="Sector" value={sectorF} onChange={(e) => (setSectorF(e.target.value), setLimit(PAGE))}>
+          <option value="">All sectors</option>
+          {sectors.map((s) => (
+            <option key={s} value={s}>
+              {sector(s)}
+            </option>
+          ))}
+        </select>
+        <select className="sort" aria-label="City" value={city} onChange={(e) => (setCity(e.target.value), setLimit(PAGE))}>
           <option value="">All cities</option>
           {cities.map((c) => (
             <option key={c} value={c}>
@@ -71,17 +82,23 @@ export function Directory({ items }: { items: DirectoryItem[] }) {
       ) : (
         <ul className="directory">
           {shown.slice(0, limit).map((x) => (
-            <li key={x.w}>
+            <li key={x.l}>
               <div className="dir-main">
-                <a className="name" href={`https://${x.w}`} target="_blank" rel="noopener noreferrer">
+                <a className="name" href={`/c/${x.l}`}>
                   {x.n}
                 </a>
-                <span className="dir-meta">{[x.c, sector(x.s)].filter(Boolean).join(" · ") || x.w}</span>
+                <span className="dir-meta">
+                  {[x.c, sector(x.s)].filter(Boolean).join(" · ")}
+                  {x.c || x.s ? " · " : ""}
+                  <a href={`https://${x.w}`} target="_blank" rel="noopener noreferrer">
+                    {x.w}
+                  </a>
+                </span>
                 {x.f && <span className="dir-src">Found via {x.f}</span>}
               </div>
               {x.j ? (
                 <a className="dir-jobs" href={x.j} target="_blank" rel="noopener noreferrer">
-                  {x.b ? `Jobs on ${x.b}` : "Careers page"}
+                  {x.y ? "Open roles synced" : x.b ? `Jobs on ${x.b}` : "Careers page"}
                 </a>
               ) : (
                 <span className="dir-jobs none">No careers page found</span>

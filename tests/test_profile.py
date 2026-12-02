@@ -46,3 +46,33 @@ def test_page_text_strips_scripts_and_keeps_meta():
            '<script>var x=1</script></head><body><p>Hello world here</p><p>Hello world here</p></body></html>')
     t = page_text(raw)
     assert "Payments for India" in t and "var x" not in t and t.count("Hello world here") == 1
+
+
+def test_homepage_description_becomes_a_verified_claim(monkeypatch):
+    import io
+    from intel import pages
+    from intel.profile import description_claim
+
+    class Resp(io.BytesIO):
+        status = 200
+        headers = {"Content-Type": "text/html; charset=utf-8"}
+
+        def geturl(self):
+            return "https://acme.in/"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    html_doc = ('<html><head><meta name="description" content="Home">'
+                '<meta property="og:description" content="Acme builds payroll software for Indian small '
+                'businesses &amp; their accountants."></head></html>')
+    monkeypatch.setattr(pages.urllib.request, "urlopen", lambda req, timeout: Resp(html_doc.encode()))
+    url, text = pages.homepage_description("acme.in")
+    assert url == "https://acme.in/"
+    assert text == "Acme builds payroll software for Indian small businesses & their accountants."   # 'Home' is too short
+    c = description_claim("acme", url, text, "Acme")
+    assert (c.field, c.label, c.value, c.quote, c.extraction_method) == (
+        "what_it_sells", "verified", text, text, "meta-description")

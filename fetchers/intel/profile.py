@@ -72,3 +72,11 @@ def to_claims(company_slug: str, pages: list[tuple[str, str]], result: dict, mod
         if not accepted:
             yield Claim(company=company_slug, field=field, value=None, label="unavailable",
                         extraction_method=f"llm:{model}"), None
+
+
+def description_claim(company_slug: str, url: str, text: str, company_name: str | None = None) -> Claim:
+    """The homepage's meta description as a Verified 'what it sells' claim: the
+    company's own words, quoted in full, so the value is the quote."""
+    return check_claim(Claim(company=company_slug, field="what_it_sells", value=text, label="verified",
+                             extraction_method="meta-description", source_url=url, source_name="Company website",
+                             quote=text), text, subject=company_name)

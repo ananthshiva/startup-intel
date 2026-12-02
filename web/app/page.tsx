@@ -1,7 +1,7 @@
 import { listCompanies } from "@/lib/db";
+import { bySlug, sectorName, tracked } from "@/lib/tracked";
 import { Legend } from "./Label";
-import { CompanyList } from "./CompanyList";
-import directory from "@/lib/directory.json";
+import { CompanyList, type CompanyItem } from "./CompanyList";
 
 export const revalidate = 600;
 
@@ -15,37 +15,57 @@ export default async function Home() {
     problem = e instanceof Error ? e.message : String(e);
     console.error("Could not load companies:", problem);
   }
-  const items = companies.map((c) => ({ slug: c.slug, name: c.name, website: c.website, roles: c.jobs?.[0]?.count ?? 0 }));
+  const extra = (slug: string) => {
+    const d = bySlug.get(slug);
+    return { place: d ? [d.c, sectorName(d.s)].filter(Boolean).join(" · ") : "", synced: d ? d.y === 1 : true };
+  };
+  const items: CompanyItem[] = companies.map((c) => ({
+    slug: c.slug,
+    name: c.name,
+    website: c.website,
+    roles: c.jobs?.[0]?.count ?? 0,
+    ...extra(c.slug),
+  }));
+  // Startups the daily fetch hasn't added to the database yet still get listed:
+  // their brief page shows what's known so far.
+  const seen = new Set(items.map((c) => c.slug));
+  for (const d of tracked)
+    if (!seen.has(d.l)) items.push({ slug: d.l, name: d.n, website: d.w, roles: 0, ...extra(d.l) });
+  items.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
   const roles = items.reduce((n, c) => n + c.roles, 0);
+  const hiring = items.filter((c) => c.roles > 0).length;
   return (
     <>
-      <h1>Startups that are hiring</h1>
+      <h1>Know the startup before you apply</h1>
       <p className="lead">
-        Independent, sourced briefs on startups, with every open role linking to its original application page.
+        Independent, sourced briefs on {items.length.toLocaleString("en-IN")} Indian startups: what they sell, funding,
+        founders, investors and recent news. Where we can read a startup&apos;s job board, its open roles link to the
+        original application page.
       </p>
-      {!problem && (
-        <div className="stats">
-          <div className="stat">
-            <strong>{items.length}</strong>
-            <span>companies</span>
-          </div>
-          <div className="stat">
-            <strong>{roles.toLocaleString("en-IN")}</strong>
-            <span>open roles</span>
-          </div>
-          <div className="stat">
-            <strong>Daily</strong>
-            <span>job boards re-checked</span>
-          </div>
+      <div className="stats">
+        <div className="stat">
+          <strong>{items.length.toLocaleString("en-IN")}</strong>
+          <span>startup briefs</span>
         </div>
-      )}
+        {!problem && (
+          <>
+            <div className="stat">
+              <strong>{hiring}</strong>
+              <span>with synced jobs</span>
+            </div>
+            <div className="stat">
+              <strong>{roles.toLocaleString("en-IN")}</strong>
+              <span>open roles</span>
+            </div>
+          </>
+        )}
+      </div>
       <Legend />
-      {problem && <p className="warn">Couldn&apos;t load companies from the database. {problem}</p>}
+      {problem && <p className="warn">Couldn&apos;t load jobs from the database, so open roles aren&apos;t shown. {problem}</p>}
       <CompanyList companies={items} />
       <p className="dir-link">
-        Looking for smaller or earlier-stage startups?{" "}
-        <a href="/startups">Browse {directory.length.toLocaleString("en-IN")} more Indian startups</a> with links to their
-        own careers pages.
+        Want to browse by city or sector? <a href="/startups">See every startup by city and sector</a>, with links to
+        their briefs and careers pages.
       </p>
     </>
   );

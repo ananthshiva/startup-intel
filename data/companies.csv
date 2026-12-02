@@ -38,3 +38,984 @@ kenko,Kenko,gokenko.com,lever,kenko,
 reo,Reo,reo.dev,ashby,reo-dev,
 swift,Swift,goswift.in,lever,goswift,
 huddle-up,Huddle Up,huddleup.ai,greenhouse,huddleup,
+zepto,Zepto,zeptonow.com,,,"""Zepto"" (startup OR founder OR funding OR raises)"
+swiggy,Swiggy,swiggy.com,,,"""Swiggy"" (startup OR founder OR funding OR raises)"
+phonepe,PhonePe,phonepe.com,,,"""PhonePe"" (startup OR founder OR funding OR raises)"
+udaan,Udaan,udaan.com,,,"""Udaan"" (startup OR founder OR funding OR raises)"
+rapido,Rapido,rapido.bike,,,"""Rapido"" (startup OR founder OR funding OR raises)"
+licious,Licious,licious.in,,,"""Licious"" (startup OR founder OR funding OR raises)"
+jupiter,Jupiter,jupiter.money,,,"""Jupiter"" (startup OR founder OR funding OR raises)"
+slice,Slice,sliceit.com,,,"""Slice"" (startup OR founder OR funding OR raises)"
+khatabook,Khatabook,khatabook.com,,,"""Khatabook"" (startup OR founder OR funding OR raises)"
+jar,Jar,myjar.app,,,"""Jar"" (startup OR founder OR funding OR raises)"
+smallcase,Smallcase,smallcase.com,,,"""Smallcase"" (startup OR founder OR funding OR raises)"
+zerodha,Zerodha,zerodha.com,,,"""Zerodha"" (startup OR founder OR funding OR raises)"
+chargebee,Chargebee,chargebee.com,,,"""Chargebee"" (startup OR founder OR funding OR raises)"
+freshworks,Freshworks,freshworks.com,,,"""Freshworks"" (startup OR founder OR funding OR raises)"
+postman,Postman,postman.com,,,"""Postman"" (startup OR founder OR funding OR raises)"
+browserstack,BrowserStack,browserstack.com,,,"""BrowserStack"" (startup OR founder OR funding OR raises)"
+hasura,Hasura,hasura.io,,,"""Hasura"" (startup OR founder OR funding OR raises)"
+setu,Setu,setu.co,,,"""Setu"" (startup OR founder OR funding OR raises)"
+m2p-fintech,M2P Fintech,m2pfintech.com,,,
+juspay,Juspay,juspay.in,,,"""Juspay"" (startup OR founder OR funding OR raises)"
+open,Open,open.money,,,"""Open"" (startup OR founder OR funding OR raises)"
+niyo,Niyo,goniyo.com,,,"""Niyo"" (startup OR founder OR funding OR raises)"
+ola-electric,Ola Electric,olaelectric.com,,,
+ather-energy,Ather Energy,atherenergy.com,,,
+yulu,Yulu,yulu.bike,,,"""Yulu"" (startup OR founder OR funding OR raises)"
+bounce,Bounce,bounceshare.com,,,"""Bounce"" (startup OR founder OR funding OR raises)"
+vymo,Vymo,getvymo.com,,,"""Vymo"" (startup OR founder OR funding OR raises)"
+darwinbox,Darwinbox,darwinbox.com,,,"""Darwinbox"" (startup OR founder OR funding OR raises)"
+leena-ai,Leena AI,leena.ai,,,
+yellow-ai,Yellow.ai,yellow.ai,,,"""Yellow.ai"" (startup OR founder OR funding OR raises)"
+sprinklr,Sprinklr,sprinklr.com,,,"""Sprinklr"" (startup OR founder OR funding OR raises)"
+whatfix,Whatfix,whatfix.com,,,"""Whatfix"" (startup OR founder OR funding OR raises)"
+rocketlane,Rocketlane,rocketlane.com,,,"""Rocketlane"" (startup OR founder OR funding OR raises)"
+krutrim,Krutrim,olakrutrim.com,,,"""Krutrim"" (startup OR founder OR funding OR raises)"
+uniphore,Uniphore,uniphore.com,,,"""Uniphore"" (startup OR founder OR funding OR raises)"
+exotel,Exotel,exotel.com,,,"""Exotel"" (startup OR founder OR funding OR raises)"
+plivo,Plivo,plivo.com,,,"""Plivo"" (startup OR founder OR funding OR raises)"
+moengage,MoEngage,moengage.com,,,"""MoEngage"" (startup OR founder OR funding OR raises)"
+webengage,WebEngage,webengage.com,,,"""WebEngage"" (startup OR founder OR funding OR raises)"
+clevertap,CleverTap,clevertap.com,,,"""CleverTap"" (startup OR founder OR funding OR raises)"
+gupshup,Gupshup,gupshup.io,,,"""Gupshup"" (startup OR founder OR funding OR raises)"
+haptik,Haptik,haptik.ai,,,"""Haptik"" (startup OR founder OR funding OR raises)"
+unacademy,Unacademy,unacademy.com,,,"""Unacademy"" (startup OR founder OR funding OR raises)"
+vedantu,Vedantu,vedantu.com,,,"""Vedantu"" (startup OR founder OR funding OR raises)"
+upgrad,upGrad,upgrad.com,,,"""upGrad"" (startup OR founder OR funding OR raises)"
+classplus,Classplus,classplusapp.com,,,"""Classplus"" (startup OR founder OR funding OR raises)"
+simplilearn,Simplilearn,simplilearn.com,,,"""Simplilearn"" (startup OR founder OR funding OR raises)"
+practo,Practo,practo.com,,,"""Practo"" (startup OR founder OR funding OR raises)"
+cure-fit,Cure.fit,cult.fit,,,"""Cure.fit"" (startup OR founder OR funding OR raises)"
+healthifyme,HealthifyMe,healthifyme.com,,,"""HealthifyMe"" (startup OR founder OR funding OR raises)"
+pristyn-care,Pristyn Care,pristyncare.com,,,
+innovaccer,Innovaccer,innovaccer.com,,,"""Innovaccer"" (startup OR founder OR funding OR raises)"
+ninjacart,Ninjacart,ninjacart.com,,,"""Ninjacart"" (startup OR founder OR funding OR raises)"
+jumbotail,Jumbotail,jumbotail.com,,,"""Jumbotail"" (startup OR founder OR funding OR raises)"
+dealshare,DealShare,dealshare.in,,,"""DealShare"" (startup OR founder OR funding OR raises)"
+bigbasket,BigBasket,bigbasket.com,,,"""BigBasket"" (startup OR founder OR funding OR raises)"
+country-delight,Country Delight,countrydelight.in,,,
+nobroker,Nobroker,nobroker.in,,,"""Nobroker"" (startup OR founder OR funding OR raises)"
+livspace,Livspace,livspace.com,,,"""Livspace"" (startup OR founder OR funding OR raises)"
+homelane,HomeLane,homelane.com,,,"""HomeLane"" (startup OR founder OR funding OR raises)"
+zolo,Zolo,zolostays.com,,,"""Zolo"" (startup OR founder OR funding OR raises)"
+stanza-living,Stanza Living,stanzaliving.com,,,
+urban,Urban Company,urbancompany.com,,,
+kuku-fm,Kuku FM,kukufm.com,,,
+sharechat,ShareChat,sharechat.com,,,"""ShareChat"" (startup OR founder OR funding OR raises)"
+dailyhunt,Dailyhunt,dailyhunt.in,,,"""Dailyhunt"" (startup OR founder OR funding OR raises)"
+games24x7,Games24x7,games24x7.com,,,"""Games24x7"" (startup OR founder OR funding OR raises)"
+mobile-premier-league,Mobile Premier League,mpl.live,,,
+dream11,Dream11,dreamsports.group,,,"""Dream11"" (startup OR founder OR funding OR raises)"
+acko,Acko,acko.com,,,"""Acko"" (startup OR founder OR funding OR raises)"
+digit-insurance,Digit Insurance,godigit.com,,,
+plum,Plum,plumhq.com,,,"""Plum"" (startup OR founder OR funding OR raises)"
+onsurity,Onsurity,onsurity.com,,,"""Onsurity"" (startup OR founder OR funding OR raises)"
+ripple-insurance,Ripple Insurance,ripple.insure,,,
+lendingkart,Lendingkart,lendingkart.com,,,"""Lendingkart"" (startup OR founder OR funding OR raises)"
+kreditbee,KreditBee,kreditbee.in,,,"""KreditBee"" (startup OR founder OR funding OR raises)"
+fibe,Fibe,fibe.in,,,"""Fibe"" (startup OR founder OR funding OR raises)"
+incred,InCred,incred.com,,,"""InCred"" (startup OR founder OR funding OR raises)"
+uni-cards,Uni Cards,uni.cards,,,
+signzy,Signzy,signzy.com,,,"""Signzy"" (startup OR founder OR funding OR raises)"
+perfios,Perfios,perfios.com,,,"""Perfios"" (startup OR founder OR funding OR raises)"
+cashfree-payments,Cashfree Payments,cashfree.com,,,
+pine,Pine Labs,pinelabs.com,,,
+shiprocket,Shiprocket,shiprocket.in,,,"""Shiprocket"" (startup OR founder OR funding OR raises)"
+lenskart,Lenskart,lenskart.com,,,"""Lenskart"" (startup OR founder OR funding OR raises)"
+blinkit,Blinkit,blinkit.com,,,"""Blinkit"" (startup OR founder OR funding OR raises)"
+cars24,Cars24,cars24.com,,,"""Cars24"" (startup OR founder OR funding OR raises)"
+spinny,Spinny,spinny.com,,,"""Spinny"" (startup OR founder OR funding OR raises)"
+cardekho,CarDekho,cardekho.com,,,"""CarDekho"" (startup OR founder OR funding OR raises)"
+droom,Droom,droom.in,,,"""Droom"" (startup OR founder OR funding OR raises)"
+bharatpe,BharatPe,bharatpe.com,,,"""BharatPe"" (startup OR founder OR funding OR raises)"
+mobikwik,MobiKwik,mobikwik.com,,,"""MobiKwik"" (startup OR founder OR funding OR raises)"
+payu,PayU India,payu.in,,,
+easebuzz,Easebuzz,easebuzz.in,,,"""Easebuzz"" (startup OR founder OR funding OR raises)"
+navi,Navi,navi.com,,,"""Navi"" (startup OR founder OR funding OR raises)"
+kissht,Kissht,kissht.com,,,"""Kissht"" (startup OR founder OR funding OR raises)"
+moneyview,MoneyView,moneyview.in,,,"""MoneyView"" (startup OR founder OR funding OR raises)"
+stashfin,Stashfin,stashfin.com,,,"""Stashfin"" (startup OR founder OR funding OR raises)"
+indifi,Indifi,indifi.com,,,"""Indifi"" (startup OR founder OR funding OR raises)"
+flexiloans,FlexiLoans,flexiloans.com,,,"""FlexiLoans"" (startup OR founder OR funding OR raises)"
+rupeek,Rupeek,rupeek.com,,,"""Rupeek"" (startup OR founder OR funding OR raises)"
+okcredit,OkCredit,okcredit.in,,,"""OkCredit"" (startup OR founder OR funding OR raises)"
+vyapar,Vyapar,vyaparapp.in,,,"""Vyapar"" (startup OR founder OR funding OR raises)"
+zaggle,Zaggle,zaggle.in,,,"""Zaggle"" (startup OR founder OR funding OR raises)"
+instamojo,Instamojo,instamojo.com,,,"""Instamojo"" (startup OR founder OR funding OR raises)"
+paytm-money,Paytm Money,paytmmoney.com,,,
+indmoney,INDmoney,indmoney.com,,,"""INDmoney"" (startup OR founder OR funding OR raises)"
+upstox,Upstox,upstox.com,,,"""Upstox"" (startup OR founder OR funding OR raises)"
+dhan,Dhan,dhan.co,,,"""Dhan"" (startup OR founder OR funding OR raises)"
+kuvera,Kuvera,kuvera.in,,,"""Kuvera"" (startup OR founder OR funding OR raises)"
+scripbox,Scripbox,scripbox.com,,,"""Scripbox"" (startup OR founder OR funding OR raises)"
+et-money,ET Money,etmoney.com,,,
+sensibull,Sensibull,sensibull.com,,,"""Sensibull"" (startup OR founder OR funding OR raises)"
+streak,Streak,streak.tech,,,"""Streak"" (startup OR founder OR funding OR raises)"
+tickertape,Tickertape,tickertape.in,,,"""Tickertape"" (startup OR founder OR funding OR raises)"
+wint-wealth,Wint Wealth,wintwealth.com,,,
+stable-money,Stable Money,stablemoney.in,,,
+jiraaf,Jiraaf,jiraaf.com,,,"""Jiraaf"" (startup OR founder OR funding OR raises)"
+grip-invest,Grip Invest,gripinvest.in,,,
+koinx,Koinx,koinx.com,,,"""Koinx"" (startup OR founder OR funding OR raises)"
+coindcx,CoinDCX,coindcx.com,,,"""CoinDCX"" (startup OR founder OR funding OR raises)"
+coinswitch,CoinSwitch,coinswitch.co,,,"""CoinSwitch"" (startup OR founder OR funding OR raises)"
+wazirx,WazirX,wazirx.com,,,"""WazirX"" (startup OR founder OR funding OR raises)"
+mudrex,Mudrex,mudrex.com,,,"""Mudrex"" (startup OR founder OR funding OR raises)"
+polygon,Polygon,polygon.technology,,,"""Polygon"" (startup OR founder OR funding OR raises)"
+lentra,Lentra,lentra.ai,,,"""Lentra"" (startup OR founder OR funding OR raises)"
+decentro,Decentro,decentro.tech,,,"""Decentro"" (startup OR founder OR funding OR raises)"
+fintso,Fintso,fintso.com,,,"""Fintso"" (startup OR founder OR funding OR raises)"
+idfy,IDfy,idfy.com,,,"""IDfy"" (startup OR founder OR funding OR raises)"
+hyperverge,HyperVerge,hyperverge.co,,,"""HyperVerge"" (startup OR founder OR funding OR raises)"
+bureau,Bureau,bureau.id,,,"""Bureau"" (startup OR founder OR funding OR raises)"
+karbon-card,Karbon Card,karboncard.com,,,
+enkash,EnKash,enkash.com,,,"""EnKash"" (startup OR founder OR funding OR raises)"
+volopay,Volopay,volopay.com,,,"""Volopay"" (startup OR founder OR funding OR raises)"
+happay,Happay,happay.com,,,"""Happay"" (startup OR founder OR funding OR raises)"
+credgenics,Credgenics,credgenics.com,,,"""Credgenics"" (startup OR founder OR funding OR raises)"
+spocto,Spocto,spocto.com,,,"""Spocto"" (startup OR founder OR funding OR raises)"
+clear,Clear,clear.in,,,"""Clear"" (startup OR founder OR funding OR raises)"
+kissflow,Kissflow,kissflow.com,,,"""Kissflow"" (startup OR founder OR funding OR raises)"
+facilio,Facilio,facilio.com,,,"""Facilio"" (startup OR founder OR funding OR raises)"
+leadsquared,LeadSquared,leadsquared.com,,,"""LeadSquared"" (startup OR founder OR funding OR raises)"
+capillary,Capillary Technologies,capillarytech.com,,,
+unbxd,Unbxd,unbxd.com,,,"""Unbxd"" (startup OR founder OR funding OR raises)"
+netcore-cloud,Netcore Cloud,netcorecloud.com,,,
+interakt,Interakt,interakt.shop,,,"""Interakt"" (startup OR founder OR funding OR raises)"
+wati,Wati,wati.io,,,"""Wati"" (startup OR founder OR funding OR raises)"
+aisensy,AiSensy,aisensy.com,,,"""AiSensy"" (startup OR founder OR funding OR raises)"
+limechat,Limechat,limechat.ai,,,"""Limechat"" (startup OR founder OR funding OR raises)"
+verloop,Verloop,verloop.io,,,"""Verloop"" (startup OR founder OR funding OR raises)"
+gnani-ai,Gnani.ai,gnani.ai,,,"""Gnani.ai"" (startup OR founder OR funding OR raises)"
+rephrase-ai,Rephrase.ai,rephrase.ai,,,"""Rephrase.ai"" (startup OR founder OR funding OR raises)"
+wysa,Wysa,wysa.com,,,"""Wysa"" (startup OR founder OR funding OR raises)"
+mad-street-den,Mad Street Den,madstreetden.com,,,
+vue-ai,Vue.ai,vue.ai,,,"""Vue.ai"" (startup OR founder OR funding OR raises)"
+sigtuple,SigTuple,sigtuple.com,,,"""SigTuple"" (startup OR founder OR funding OR raises)"
+qure-ai,Qure.ai,qure.ai,,,"""Qure.ai"" (startup OR founder OR funding OR raises)"
+niramai,Niramai,niramai.com,,,"""Niramai"" (startup OR founder OR funding OR raises)"
+tricog,Tricog,tricog.com,,,"""Tricog"" (startup OR founder OR funding OR raises)"
+tiger-analytics,Tiger Analytics,tigeranalytics.com,,,
+tredence,Tredence,tredence.com,,,"""Tredence"" (startup OR founder OR funding OR raises)"
+mathco,MathCo,mathco.com,,,"""MathCo"" (startup OR founder OR funding OR raises)"
+gramener,Gramener,gramener.com,,,"""Gramener"" (startup OR founder OR funding OR raises)"
+saama,Saama,saama.com,,,"""Saama"" (startup OR founder OR funding OR raises)"
+arya-ai,Arya.ai,arya.ai,,,"""Arya.ai"" (startup OR founder OR funding OR raises)"
+mihup,Mihup,mihup.com,,,"""Mihup"" (startup OR founder OR funding OR raises)"
+reverie-language,Reverie Language,reverieinc.com,,,
+corover,Corover,corover.ai,,,"""Corover"" (startup OR founder OR funding OR raises)"
+ema,Ema,ema.co,,,"""Ema"" (startup OR founder OR funding OR raises)"
+neysa,Neysa,neysa.ai,,,"""Neysa"" (startup OR founder OR funding OR raises)"
+e2e-networks,E2E Networks,e2enetworks.com,,,
+yotta,Yotta,yotta.com,,,"""Yotta"" (startup OR founder OR funding OR raises)"
+sequretek,Sequretek,sequretek.com,,,"""Sequretek"" (startup OR founder OR funding OR raises)"
+appknox,Appknox,appknox.com,,,"""Appknox"" (startup OR founder OR funding OR raises)"
+securden,Securden,securden.com,,,"""Securden"" (startup OR founder OR funding OR raises)"
+instasafe,Instasafe,instasafe.com,,,"""Instasafe"" (startup OR founder OR funding OR raises)"
+cyble,Cyble,cyble.com,,,"""Cyble"" (startup OR founder OR funding OR raises)"
+scrut-automation,Scrut Automation,scrut.io,,,
+sprinto,Sprinto,sprinto.com,,,"""Sprinto"" (startup OR founder OR funding OR raises)"
+akto,Akto,akto.io,,,"""Akto"" (startup OR founder OR funding OR raises)"
+levo-ai,Levo.ai,levo.ai,,,"""Levo.ai"" (startup OR founder OR funding OR raises)"
+innefu,Innefu Labs,innefu.com,,,
+zluri,Zluri,zluri.com,,,"""Zluri"" (startup OR founder OR funding OR raises)"
+fyle,Fyle,fylehq.com,,,"""Fyle"" (startup OR founder OR funding OR raises)"
+keka,Keka,keka.com,,,"""Keka"" (startup OR founder OR funding OR raises)"
+greythr,greytHR,greythr.com,,,"""greytHR"" (startup OR founder OR funding OR raises)"
+zimyo,Zimyo,zimyo.com,,,"""Zimyo"" (startup OR founder OR funding OR raises)"
+hrone,HROne,hrone.cloud,,,"""HROne"" (startup OR founder OR funding OR raises)"
+sumhr,sumHR,sumhr.com,,,"""sumHR"" (startup OR founder OR funding OR raises)"
+springworks,Springworks,springworks.in,,,"""Springworks"" (startup OR founder OR funding OR raises)"
+vantage-circle,Vantage Circle,vantagecircle.com,,,
+xoxoday,Xoxoday,xoxoday.com,,,"""Xoxoday"" (startup OR founder OR funding OR raises)"
+sprouts-ai,Sprouts.ai,sprouts.ai,,,"""Sprouts.ai"" (startup OR founder OR funding OR raises)"
+mesh,Mesh,mesh.ai,,,"""Mesh"" (startup OR founder OR funding OR raises)"
+vwo,VWO,vwo.com,,,"""VWO"" (startup OR founder OR funding OR raises)"
+lambdatest,LambdaTest,lambdatest.com,,,"""LambdaTest"" (startup OR founder OR funding OR raises)"
+testsigma,Testsigma,testsigma.com,,,"""Testsigma"" (startup OR founder OR funding OR raises)"
+devrev,DevRev,devrev.ai,,,"""DevRev"" (startup OR founder OR funding OR raises)"
+appsmith,Appsmith,appsmith.com,,,"""Appsmith"" (startup OR founder OR funding OR raises)"
+tooljet,ToolJet,tooljet.com,,,"""ToolJet"" (startup OR founder OR funding OR raises)"
+hoppscotch,Hoppscotch,hoppscotch.com,,,"""Hoppscotch"" (startup OR founder OR funding OR raises)"
+gluestack,Gluestack,gluestack.io,,,"""Gluestack"" (startup OR founder OR funding OR raises)"
+geekyants,GeekyAnts,geekyants.com,,,"""GeekyAnts"" (startup OR founder OR funding OR raises)"
+middleware,Middleware,middleware.io,,,"""Middleware"" (startup OR founder OR funding OR raises)"
+last9,Last9,last9.io,,,"""Last9"" (startup OR founder OR funding OR raises)"
+icertis,Icertis,icertis.com,,,"""Icertis"" (startup OR founder OR funding OR raises)"
+amagi,Amagi,amagi.com,,,"""Amagi"" (startup OR founder OR funding OR raises)"
+ozonetel,Ozonetel,ozonetel.com,,,"""Ozonetel"" (startup OR founder OR funding OR raises)"
+knowlarity,Knowlarity,knowlarity.com,,,"""Knowlarity"" (startup OR founder OR funding OR raises)"
+myoperator,MyOperator,myoperator.com,,,"""MyOperator"" (startup OR founder OR funding OR raises)"
+marg-erp,Marg ERP,margcompusoft.com,,,
+busy-infotech,Busy Infotech,busy.in,,,
+shipway,Shipway,shipway.com,,,"""Shipway"" (startup OR founder OR funding OR raises)"
+clickpost,ClickPost,clickpost.ai,,,"""ClickPost"" (startup OR founder OR funding OR raises)"
+locus,Locus,locus.sh,,,"""Locus"" (startup OR founder OR funding OR raises)"
+fareye,FarEye,getfareye.com,,,"""FarEye"" (startup OR founder OR funding OR raises)"
+loginext,LogiNext,loginextsolutions.com,,,"""LogiNext"" (startup OR founder OR funding OR raises)"
+shadowfax,Shadowfax,shadowfax.in,,,"""Shadowfax"" (startup OR founder OR funding OR raises)"
+porter,Porter,porter.in,,,"""Porter"" (startup OR founder OR funding OR raises)"
+xpressbees,Xpressbees,xpressbees.com,,,"""Xpressbees"" (startup OR founder OR funding OR raises)"
+blackbuck,Blackbuck,blackbuck.com,,,"""Blackbuck"" (startup OR founder OR funding OR raises)"
+rivigo,Rivigo,rivigo.com,,,"""Rivigo"" (startup OR founder OR funding OR raises)"
+letstransport,LetsTransport,letstransport.in,,,"""LetsTransport"" (startup OR founder OR funding OR raises)"
+pickrr,Pickrr,pickrr.com,,,"""Pickrr"" (startup OR founder OR funding OR raises)"
+holisol,Holisol,holisollogistics.com,,,"""Holisol"" (startup OR founder OR funding OR raises)"
+zippee,Zippee,zippee.delivery,,,"""Zippee"" (startup OR founder OR funding OR raises)"
+elasticrun,ElasticRun,elastic.run,,,"""ElasticRun"" (startup OR founder OR funding OR raises)"
+zetwerk,Zetwerk,zetwerk.com,,,"""Zetwerk"" (startup OR founder OR funding OR raises)"
+ofbusiness,OfBusiness,ofbusiness.com,,,"""OfBusiness"" (startup OR founder OR funding OR raises)"
+moglix,Moglix,moglix.com,,,"""Moglix"" (startup OR founder OR funding OR raises)"
+infra-market,Infra.Market,infra.market,,,"""Infra.Market"" (startup OR founder OR funding OR raises)"
+bizongo,Bizongo,bizongo.com,,,"""Bizongo"" (startup OR founder OR funding OR raises)"
+vegrow,Vegrow,vegrow.in,,,"""Vegrow"" (startup OR founder OR funding OR raises)"
+dehaat,DeHaat,agrevolution.in,,,"""DeHaat"" (startup OR founder OR funding OR raises)"
+agrostar,AgroStar,agrostar.in,,,"""AgroStar"" (startup OR founder OR funding OR raises)"
+arya-ag,Arya.ag,arya.ag,,,"""Arya.ag"" (startup OR founder OR funding OR raises)"
+bharatagri,BharatAgri,bharatagri.com,,,"""BharatAgri"" (startup OR founder OR funding OR raises)"
+cropin,CropIn,cropin.com,,,"""CropIn"" (startup OR founder OR funding OR raises)"
+fasal,Fasal,fasal.co,,,"""Fasal"" (startup OR founder OR funding OR raises)"
+gramophone,Gramophone,gramophone.in,,,"""Gramophone"" (startup OR founder OR funding OR raises)"
+waycool,Waycool,waycool.in,,,"""Waycool"" (startup OR founder OR funding OR raises)"
+kisan-network,Kisan Network,kisannetwork.com,,,
+absolute,Absolute,absolute.ag,,,"""Absolute"" (startup OR founder OR funding OR raises)"
+stellapps,Stellapps,stellapps.com,,,"""Stellapps"" (startup OR founder OR funding OR raises)"
+freshtohome,FreshToHome,freshtohome.com,,,"""FreshToHome"" (startup OR founder OR funding OR raises)"
+firstclub,FirstClub,firstclub.in,,,"""FirstClub"" (startup OR founder OR funding OR raises)"
+slikk,Slikk,slikk.club,,,"""Slikk"" (startup OR founder OR funding OR raises)"
+knot,KNOT,knot.club,,,"""KNOT"" (startup OR founder OR funding OR raises)"
+snabbit,Snabbit,snabbit.co,,,"""Snabbit"" (startup OR founder OR funding OR raises)"
+pronto,Pronto,pronto.in,,,"""Pronto"" (startup OR founder OR funding OR raises)"
+rebel-foods,Rebel Foods,rebelfoods.com,,,
+eatclub,EatClub,eatclub.in,,,"""EatClub"" (startup OR founder OR funding OR raises)"
+curefoods,Curefoods,curefoods.in,,,"""Curefoods"" (startup OR founder OR funding OR raises)"
+wow-momo,Wow! Momo,wowmomo.com,,,
+chaayos,Chaayos,chaayos.com,,,"""Chaayos"" (startup OR founder OR funding OR raises)"
+chai-point,Chai Point,chaipoint.com,,,
+third-wave-coffee,Third Wave Coffee,thirdwavecoffee.in,,,
+blue-tokai,Blue Tokai,bluetokaicoffee.com,,,
+sleepy-owl,Sleepy Owl,sleepyowl.co,,,
+the-whole-truth,The Whole Truth,thewholetruthfoods.com,,,
+yoga-bar,Yoga Bar,yogabars.in,,,
+epigamia,Epigamia,epigamia.com,,,"""Epigamia"" (startup OR founder OR funding OR raises)"
+id-fresh-food,iD Fresh Food,idfreshfood.com,,,
+boat,Boat,boat-lifestyle.com,,,"""Boat"" (startup OR founder OR funding OR raises)"
+noise,Noise,gonoise.com,,,"""Noise"" (startup OR founder OR funding OR raises)"
+fire-boltt,Fire-Boltt,fireboltt.com,,,"""Fire-Boltt"" (startup OR founder OR funding OR raises)"
+mamaearth,Mamaearth,mamaearth.in,,,"""Mamaearth"" (startup OR founder OR funding OR raises)"
+sugar-cosmetics,Sugar Cosmetics,sugarcosmetics.com,,,
+plum-goodness,Plum Goodness,plumgoodness.com,,,
+minimalist,Minimalist,beminimalist.co,,,"""Minimalist"" (startup OR founder OR funding OR raises)"
+mcaffeine,Mcaffeine,mcaffeine.com,,,"""Mcaffeine"" (startup OR founder OR funding OR raises)"
+bombay-shaving,Bombay Shaving Company,bombayshavingcompany.com,,,
+wakefit,Wakefit,wakefit.co,,,"""Wakefit"" (startup OR founder OR funding OR raises)"
+sleepyhead,Sleepyhead,sleepyhead.com,,,"""Sleepyhead"" (startup OR founder OR funding OR raises)"
+the-sleep,The Sleep Company,thesleepcompany.in,,,
+pepperfry,Pepperfry,pepperfry.com,,,"""Pepperfry"" (startup OR founder OR funding OR raises)"
+urban-ladder,Urban Ladder,urbanladder.com,,,
+bewakoof,Bewakoof,bewakoof.com,,,"""Bewakoof"" (startup OR founder OR funding OR raises)"
+the-souled-store,The Souled Store,thesouledstore.com,,,
+snitch,Snitch,snitch.co.in,,,"""Snitch"" (startup OR founder OR funding OR raises)"
+rare-rabbit,Rare Rabbit,thehouseofrare.com,,,
+bluestone,Bluestone,bluestone.com,,,"""Bluestone"" (startup OR founder OR funding OR raises)"
+caratlane,CaratLane,caratlane.com,,,"""CaratLane"" (startup OR founder OR funding OR raises)"
+giva,Giva,giva.co,,,"""Giva"" (startup OR founder OR funding OR raises)"
+libas,Libas,libas.in,,,"""Libas"" (startup OR founder OR funding OR raises)"
+purplle,Purplle,purplle.com,,,"""Purplle"" (startup OR founder OR funding OR raises)"
+firstcry,FirstCry,firstcry.com,,,"""FirstCry"" (startup OR founder OR funding OR raises)"
+hopscotch,Hopscotch,hopscotch.in,,,"""Hopscotch"" (startup OR founder OR funding OR raises)"
+mensa-brands,Mensa Brands,mensabrands.com,,,
+globalbees,GlobalBees,globalbees.com,,,"""GlobalBees"" (startup OR founder OR funding OR raises)"
+good-glamm,Good Glamm Group,goodglamm.com,,,
+lahori-zeera,Lahori Zeera,lahorizeera.com,,,
+country-bean,Country Bean,countrybean.in,,,
+bira-91,Bira 91,bira91.com,,,
+rage-coffee,Rage Coffee,ragecoffee.com,,,
+ultrahuman,Ultrahuman,ultrahuman.com,,,"""Ultrahuman"" (startup OR founder OR funding OR raises)"
+fitterfly,Fitterfly,fitterfly.com,,,"""Fitterfly"" (startup OR founder OR funding OR raises)"
+sugar-fit,Sugar.fit,sugarfit.com,,,"""Sugar.fit"" (startup OR founder OR funding OR raises)"
+even-healthcare,Even Healthcare,even.in,,,
+loop-health,Loop Health,loophealth.com,,,
+medikabazaar,Medikabazaar,medikabazaar.com,,,"""Medikabazaar"" (startup OR founder OR funding OR raises)"
+pharmeasy,PharmEasy,pharmeasy.in,,,"""PharmEasy"" (startup OR founder OR funding OR raises)"
+tata-1mg,Tata 1mg,1mg.com,,,
+truemeds,Truemeds,truemeds.in,,,"""Truemeds"" (startup OR founder OR funding OR raises)"
+medibuddy,MediBuddy,medibuddy.in,,,"""MediBuddy"" (startup OR founder OR funding OR raises)"
+healthians,Healthians,healthians.com,,,"""Healthians"" (startup OR founder OR funding OR raises)"
+redcliffe,Redcliffe Labs,redcliffelabs.com,,,
+orange-health,Orange Health,orangehealth.in,,,
+eka-care,Eka Care,eka.care,,,
+healthplix,HealthPlix,healthplix.com,,,"""HealthPlix"" (startup OR founder OR funding OR raises)"
+mfine,Mfine,mfine.co,,,"""Mfine"" (startup OR founder OR funding OR raises)"
+cloudnine,Cloudnine,cloudninecare.com,,,"""Cloudnine"" (startup OR founder OR funding OR raises)"
+allo-health,Allo Health,allohealth.care,,,
+amaha,Amaha,amahahealth.com,,,"""Amaha"" (startup OR founder OR funding OR raises)"
+mindpeers,MindPeers,mindpeers.co,,,"""MindPeers"" (startup OR founder OR funding OR raises)"
+ultraviolette,Ultraviolette,ultraviolette.com,,,"""Ultraviolette"" (startup OR founder OR funding OR raises)"
+simple-energy,Simple Energy,simpleenergy.in,,,
+river,River,rideriver.com,,,"""River"" (startup OR founder OR funding OR raises)"
+euler-motors,Euler Motors,eulermotors.com,,,
+log9-materials,Log9 Materials,log9materials.com,,,
+battery-smart,Battery Smart,batterysmart.in,,,
+sun-mobility,Sun Mobility,sunmobility.com,,,
+exponent-energy,Exponent Energy,exponent.energy,,,
+statiq,Statiq,statiq.in,,,"""Statiq"" (startup OR founder OR funding OR raises)"
+chargezone,ChargeZone,chargezone.co.in,,,"""ChargeZone"" (startup OR founder OR funding OR raises)"
+zoomcar,Zoomcar,zoomcar.com,,,"""Zoomcar"" (startup OR founder OR funding OR raises)"
+revv,Revv,revv.co.in,,,"""Revv"" (startup OR founder OR funding OR raises)"
+chalo,Chalo,chalo.com,,,"""Chalo"" (startup OR founder OR funding OR raises)"
+park,Park+,parkplus.io,,,"""Park+"" (startup OR founder OR funding OR raises)"
+vahan,Vahan,vahan.co,,,"""Vahan"" (startup OR founder OR funding OR raises)"
+apna,Apna,apna.co,,,"""Apna"" (startup OR founder OR funding OR raises)"
+workindia,WorkIndia,workindia.in,,,"""WorkIndia"" (startup OR founder OR funding OR raises)"
+hirect,Hirect,hirect.in,,,"""Hirect"" (startup OR founder OR funding OR raises)"
+unstop,Unstop,unstop.com,,,"""Unstop"" (startup OR founder OR funding OR raises)"
+internshala,Internshala,internshala.com,,,"""Internshala"" (startup OR founder OR funding OR raises)"
+superset,Superset,joinsuperset.com,,,"""Superset"" (startup OR founder OR funding OR raises)"
+hackerearth,HackerEarth,hackerearth.com,,,"""HackerEarth"" (startup OR founder OR funding OR raises)"
+mettl,Mettl,mettl.com,,,"""Mettl"" (startup OR founder OR funding OR raises)"
+imocha,iMocha,imocha.io,,,"""iMocha"" (startup OR founder OR funding OR raises)"
+talview,Talview,talview.com,,,"""Talview"" (startup OR founder OR funding OR raises)"
+betterplace,Betterplace,betterplace.co.in,,,"""Betterplace"" (startup OR founder OR funding OR raises)"
+refyne,Refyne,refyne.co.in,,,"""Refyne"" (startup OR founder OR funding OR raises)"
+smartstaff,Smartstaff,smartstaff.ai,,,"""Smartstaff"" (startup OR founder OR funding OR raises)"
+byju-s,BYJU'S,byjus.com,,,"""BYJU'S"" (startup OR founder OR funding OR raises)"
+physicswallah,PhysicsWallah,pw.live,,,"""PhysicsWallah"" (startup OR founder OR funding OR raises)"
+eruditus,Eruditus,eruditus.com,,,"""Eruditus"" (startup OR founder OR funding OR raises)"
+great-learning,Great Learning,mygreatlearning.com,,,
+leap-scholar,Leap Scholar,leapscholar.com,,,
+leverageedu,LeverageEdu,leverageedu.com,,,"""LeverageEdu"" (startup OR founder OR funding OR raises)"
+cuemath,Cuemath,cuemath.com,,,"""Cuemath"" (startup OR founder OR funding OR raises)"
+testbook,Testbook,testbook.com,,,"""Testbook"" (startup OR founder OR funding OR raises)"
+adda247,Adda247,adda247.com,,,"""Adda247"" (startup OR founder OR funding OR raises)"
+doubtnut,Doubtnut,doubtnut.com,,,"""Doubtnut"" (startup OR founder OR funding OR raises)"
+seekho,Seekho,seekho.ai,,,"""Seekho"" (startup OR founder OR funding OR raises)"
+masai-school,Masai School,masaischool.com,,,
+nxtwave,NxtWave,ccbp.in,,,"""NxtWave"" (startup OR founder OR funding OR raises)"
+newton-school,Newton School,newtonschool.co,,,
+almabetter,AlmaBetter,almabetter.com,,,"""AlmaBetter"" (startup OR founder OR funding OR raises)"
+coding-ninjas,Coding Ninjas,codingninjas.com,,,
+geeksforgeeks,GeeksforGeeks,geeksforgeeks.org,,,"""GeeksforGeeks"" (startup OR founder OR funding OR raises)"
+teachmint,Teachmint,teachmint.com,,,"""Teachmint"" (startup OR founder OR funding OR raises)"
+lead-school,LEAD School,leadschool.in,,,
+filo,Filo,askfilo.com,,,"""Filo"" (startup OR founder OR funding OR raises)"
+suraasa,Suraasa,suraasa.com,,,"""Suraasa"" (startup OR founder OR funding OR raises)"
+stoa-school,Stoa School,stoa.school,,,
+hero-vired,Hero Vired,herovired.com,,,
+board-infinity,Board Infinity,boardinfinity.com,,,
+sunstone,Sunstone,sunstone.in,,,"""Sunstone"" (startup OR founder OR funding OR raises)"
+jaro-education,Jaro Education,jaroeducation.com,,,
+edureka,Edureka,edureka.co,,,"""Edureka"" (startup OR founder OR funding OR raises)"
+intellipaat,Intellipaat,intellipaat.com,,,"""Intellipaat"" (startup OR founder OR funding OR raises)"
+practically,Practically,practically.com,,,"""Practically"" (startup OR founder OR funding OR raises)"
+embibe,Embibe,embibe.com,,,"""Embibe"" (startup OR founder OR funding OR raises)"
+planetspark,PlanetSpark,planetspark.in,,,"""PlanetSpark"" (startup OR founder OR funding OR raises)"
+codeyoung,Codeyoung,codeyoung.com,,,"""Codeyoung"" (startup OR founder OR funding OR raises)"
+brightchamps,Brightchamps,brightchamps.com,,,"""Brightchamps"" (startup OR founder OR funding OR raises)"
+kutumb,Kutumb,kutumbapp.com,,,"""Kutumb"" (startup OR founder OR funding OR raises)"
+moj,Moj,mojapp.in,,,"""Moj"" (startup OR founder OR funding OR raises)"
+josh,Josh,myjosh.in,,,"""Josh"" (startup OR founder OR funding OR raises)"
+pratilipi,Pratilipi,pratilipi.com,,,"""Pratilipi"" (startup OR founder OR funding OR raises)"
+stage,STAGE,stage.in,,,"""STAGE"" (startup OR founder OR funding OR raises)"
+eloelo,Eloelo,eloelo.in,,,"""Eloelo"" (startup OR founder OR funding OR raises)"
+frnd,FRND,frnd.app,,,"""FRND"" (startup OR founder OR funding OR raises)"
+winzo,WinZO,winzogames.com,,,"""WinZO"" (startup OR founder OR funding OR raises)"
+zupee,Zupee,zupee.com,,,"""Zupee"" (startup OR founder OR funding OR raises)"
+rooter,Rooter,rooter.gg,,,"""Rooter"" (startup OR founder OR funding OR raises)"
+loco,Loco,loco.gg,,,"""Loco"" (startup OR founder OR funding OR raises)"
+supergaming,SuperGaming,supergaming.com,,,"""SuperGaming"" (startup OR founder OR funding OR raises)"
+head-digital-works,Head Digital Works,headdigitalworks.com,,,
+junglee-games,Junglee Games,jungleegames.com,,,
+gameberry,Gameberry Labs,gameberry.games,,,
+moonfrog,Moonfrog Labs,moonfroglabs.com,,,
+octro,Octro,octro.com,,,"""Octro"" (startup OR founder OR funding OR raises)"
+pocket-aces,Pocket Aces,pocketaces.in,,,
+inshorts,InShorts,inshorts.com,,,"""InShorts"" (startup OR founder OR funding OR raises)"
+public,Public,public.app,,,"""Public"" (startup OR founder OR funding OR raises)"
+way2news,Way2News,way2news.com,,,"""Way2News"" (startup OR founder OR funding OR raises)"
+lokal,Lokal,getlokalapp.com,,,"""Lokal"" (startup OR founder OR funding OR raises)"
+jiosaavn,JioSaavn,jiosaavn.com,,,"""JioSaavn"" (startup OR founder OR funding OR raises)"
+aha,Aha,aha.video,,,"""Aha"" (startup OR founder OR funding OR raises)"
+district,District,district.in,,,"""District"" (startup OR founder OR funding OR raises)"
+skillmatics,Skillmatics,skillmatics.com,,,"""Skillmatics"" (startup OR founder OR funding OR raises)"
+magicpin,Magicpin,magicpin.in,,,"""Magicpin"" (startup OR founder OR funding OR raises)"
+nearbuy,Nearbuy,nearbuy.com,,,"""Nearbuy"" (startup OR founder OR funding OR raises)"
+square-yards,Square Yards,squareyards.com,,,
+nestaway,NestAway,nestaway.com,,,"""NestAway"" (startup OR founder OR funding OR raises)"
+colive,Colive,colive.com,,,"""Colive"" (startup OR founder OR funding OR raises)"
+your-space,Your-Space,your-space.in,,,"""Your-Space"" (startup OR founder OR funding OR raises)"
+settl,Settl,settl.in,,,"""Settl"" (startup OR founder OR funding OR raises)"
+smartworks,Smartworks,smartworksoffice.com,,,"""Smartworks"" (startup OR founder OR funding OR raises)"
+awfis,Awfis,awfis.com,,,"""Awfis"" (startup OR founder OR funding OR raises)"
+91springboard,91springboard,91springboard.com,,,"""91springboard"" (startup OR founder OR funding OR raises)"
+bhive,BHIVE,bhiveworkspace.com,,,"""BHIVE"" (startup OR founder OR funding OR raises)"
+table-space,Table Space,tablespace.com,,,
+brick-bolt,Brick&Bolt,bricknbolt.com,,,"""Brick&Bolt"" (startup OR founder OR funding OR raises)"
+powerplay,Powerplay,getpowerplay.in,,,"""Powerplay"" (startup OR founder OR funding OR raises)"
+arzooo,Arzooo,arzooo.com,,,"""Arzooo"" (startup OR founder OR funding OR raises)"
+shopkirana,Shopkirana,shopkirana.com,,,"""Shopkirana"" (startup OR founder OR funding OR raises)"
+fynd,Fynd,fynd.com,,,"""Fynd"" (startup OR founder OR funding OR raises)"
+shopflo,Shopflo,shopflo.com,,,"""Shopflo"" (startup OR founder OR funding OR raises)"
+gokwik,GoKwik,gokwik.co,,,"""GoKwik"" (startup OR founder OR funding OR raises)"
+simpl,Simpl,getsimpl.com,,,"""Simpl"" (startup OR founder OR funding OR raises)"
+snapmint,Snapmint,snapmint.com,,,"""Snapmint"" (startup OR founder OR funding OR raises)"
+zestmoney,ZestMoney,zestmoney.in,,,"""ZestMoney"" (startup OR founder OR funding OR raises)"
+dukaan,Dukaan,mydukaan.io,,,"""Dukaan"" (startup OR founder OR funding OR raises)"
+bikayi,Bikayi,bikayi.com,,,"""Bikayi"" (startup OR founder OR funding OR raises)"
+unicommerce,Unicommerce,unicommerce.com,,,"""Unicommerce"" (startup OR founder OR funding OR raises)"
+easyecom,EasyEcom,easyecom.io,,,"""EasyEcom"" (startup OR founder OR funding OR raises)"
+increff,Increff,increff.com,,,"""Increff"" (startup OR founder OR funding OR raises)"
+vinculum,Vinculum,vinculumgroup.com,,,"""Vinculum"" (startup OR founder OR funding OR raises)"
+omuni,Omuni,omuni.com,,,"""Omuni"" (startup OR founder OR funding OR raises)"
+atomberg,Atomberg,atomberg.com,,,"""Atomberg"" (startup OR founder OR funding OR raises)"
+agnikul-cosmos,Agnikul Cosmos,agnikul.in,,,
+skyroot-aerospace,Skyroot Aerospace,skyroot.in,,,
+pixxel,Pixxel,pixxel.space,,,"""Pixxel"" (startup OR founder OR funding OR raises)"
+digantara,Digantara,digantara.co.in,,,"""Digantara"" (startup OR founder OR funding OR raises)"
+bellatrix-aerospace,Bellatrix Aerospace,bellatrixaerospace.com,,,
+dhruva-space,Dhruva Space,dhruvaspace.com,,,
+galaxeye,GalaxEye,galaxeye.space,,,"""GalaxEye"" (startup OR founder OR funding OR raises)"
+ideaforge,ideaForge,ideaforgetech.com,,,"""ideaForge"" (startup OR founder OR funding OR raises)"
+garuda-aerospace,Garuda Aerospace,garudaaerospace.com,,,
+skye-air,Skye Air,skyeair.tech,,,
+tonbo-imaging,Tonbo Imaging,tonboimaging.com,,,
+tessolve,Tessolve,tessolve.com,,,"""Tessolve"" (startup OR founder OR funding OR raises)"
+mindgrove,Mindgrove,mindgrove.in,,,"""Mindgrove"" (startup OR founder OR funding OR raises)"
+incore-semiconductors,InCore Semiconductors,incoresemi.com,,,
+saankhya,Saankhya Labs,saankhyalabs.com,,,
+cleartrip,Cleartrip,cleartrip.com,,,"""Cleartrip"" (startup OR founder OR funding OR raises)"
+thrillophilia,Thrillophilia,thrillophilia.com,,,"""Thrillophilia"" (startup OR founder OR funding OR raises)"
+zostel,Zostel,zostel.com,,,"""Zostel"" (startup OR founder OR funding OR raises)"
+treebo,Treebo,treebo.com,,,"""Treebo"" (startup OR founder OR funding OR raises)"
+fabhotels,FabHotels,fabhotels.com,,,"""FabHotels"" (startup OR founder OR funding OR raises)"
+pickyourtrail,Pickyourtrail,pickyourtrail.com,,,"""Pickyourtrail"" (startup OR founder OR funding OR raises)"
+scapia,Scapia,scapia.cards,,,"""Scapia"" (startup OR founder OR funding OR raises)"
+bookmyforex,BookMyForex,bookmyforex.com,,,"""BookMyForex"" (startup OR founder OR funding OR raises)"
+juno-school,Juno School,junoschool.org,,,
+toddle,Toddle,toddleapp.com,,,"""Toddle"" (startup OR founder OR funding OR raises)"
+namma-yatri,Namma Yatri,nammayatri.in,,,
+quick-ride,Quick Ride,quickride.in,,,
+vogo,Vogo,vogo.in,,,"""Vogo"" (startup OR founder OR funding OR raises)"
+turtlemint,Turtlemint,turtlemint.com,,,"""Turtlemint"" (startup OR founder OR funding OR raises)"
+insurancedekho,InsuranceDekho,insurancedekho.com,,,"""InsuranceDekho"" (startup OR founder OR funding OR raises)"
+renewbuy,RenewBuy,renewbuy.com,,,"""RenewBuy"" (startup OR founder OR funding OR raises)"
+coverfox,Coverfox,coverfox.com,,,"""Coverfox"" (startup OR founder OR funding OR raises)"
+riskcovry,Riskcovry,riskcovry.com,,,"""Riskcovry"" (startup OR founder OR funding OR raises)"
+kenko-health,Kenko Health,kenkohealth.in,,,
+nova-benefits,Nova Benefits,novabenefits.com,,,
+pazcare,Pazcare,pazcare.com,,,"""Pazcare"" (startup OR founder OR funding OR raises)"
+zopper,Zopper,zopper.com,,,"""Zopper"" (startup OR founder OR funding OR raises)"
+paisabazaar,Paisabazaar,paisabazaar.com,,,"""Paisabazaar"" (startup OR founder OR funding OR raises)"
+bankbazaar,BankBazaar,bankbazaar.com,,,"""BankBazaar"" (startup OR founder OR funding OR raises)"
+freo,Freo,freo.money,,,"""Freo"" (startup OR founder OR funding OR raises)"
+progcap,Progcap,progcap.com,,,"""Progcap"" (startup OR founder OR funding OR raises)"
+vayana,Vayana,vayana.com,,,"""Vayana"" (startup OR founder OR funding OR raises)"
+credable,CredAble,credable.in,,,"""CredAble"" (startup OR founder OR funding OR raises)"
+kredx,KredX,kredx.com,,,"""KredX"" (startup OR founder OR funding OR raises)"
+m1xchange,M1xchange,m1xchange.com,,,"""M1xchange"" (startup OR founder OR funding OR raises)"
+yubi,Yubi,go-yubi.com,,,"""Yubi"" (startup OR founder OR funding OR raises)"
+northern-arc,Northern Arc,northernarc.com,,,
+aye-finance,Aye Finance,ayefin.com,,,
+ummeed-housing,Ummeed Housing,ummeedhfc.com,,,
+easy-home-finance,Easy Home Finance,easyhomefinance.in,,,
+varthana,Varthana,varthana.com,,,"""Varthana"" (startup OR founder OR funding OR raises)"
+propelld,Propelld,propelld.com,,,"""Propelld"" (startup OR founder OR funding OR raises)"
+gyandhan,GyanDhan,gyandhan.com,,,"""GyanDhan"" (startup OR founder OR funding OR raises)"
+citymall,CityMall,citymall.live,,,"""CityMall"" (startup OR founder OR funding OR raises)"
+kirana-club,Kirana Club,kiranaclub.com,,,
+kapiva,Kapiva,kapiva.in,,,"""Kapiva"" (startup OR founder OR funding OR raises)"
+wellbeing-nutrition,Wellbeing Nutrition,wellbeingnutrition.com,,,
+supertails,Supertails,supertails.com,,,"""Supertails"" (startup OR founder OR funding OR raises)"
+heads-up-for-tails,Heads Up For Tails,headsupfortails.com,,,
+wiggles,Wiggles,wiggles.in,,,"""Wiggles"" (startup OR founder OR funding OR raises)"
+zigly,Zigly,zigly.com,,,"""Zigly"" (startup OR founder OR funding OR raises)"
+drools,Drools,drools.com,,,"""Drools"" (startup OR founder OR funding OR raises)"
+furlenco,Furlenco,furlenco.com,,,"""Furlenco"" (startup OR founder OR funding OR raises)"
+rentomojo,RentoMojo,rentomojo.com,,,"""RentoMojo"" (startup OR founder OR funding OR raises)"
+cashify,Cashify,cashify.in,,,"""Cashify"" (startup OR founder OR funding OR raises)"
+yaantra,Yaantra,yaantra.com,,,"""Yaantra"" (startup OR founder OR funding OR raises)"
+servify,Servify,servify.in,,,"""Servify"" (startup OR founder OR funding OR raises)"
+onsitego,Onsitego,onsitego.com,,,"""Onsitego"" (startup OR founder OR funding OR raises)"
+housejoy,Housejoy,housejoy.in,,,"""Housejoy"" (startup OR founder OR funding OR raises)"
+pagarbook,Pagarbook,pagarbook.com,,,"""Pagarbook"" (startup OR founder OR funding OR raises)"
+sarvagram,Sarvagram,sarvagram.com,,,"""Sarvagram"" (startup OR founder OR funding OR raises)"
+jai-kisan,Jai Kisan,jai-kisan.com,,,
+samunnati,Samunnati,samunnati.com,,,"""Samunnati"" (startup OR founder OR funding OR raises)"
+kaleidofin,Kaleidofin,kaleidofin.com,,,"""Kaleidofin"" (startup OR founder OR funding OR raises)"
+vastu-housing,Vastu Housing,vastuhfc.com,,,
+ola-maps,Ola Maps,olamaps.io,,,
+genie-maps,Genie Maps,geniemaps.in,,,
+corover-bharatgpt,CoRover BharatGPT,bharatgpt.ai,,,
+sarvagya,Sarvagya,sarvagya.ai,,,"""Sarvagya"" (startup OR founder OR funding OR raises)"
+dubverse,Dubverse,dubverse.ai,,,"""Dubverse"" (startup OR founder OR funding OR raises)"
+pepper-content,Pepper Content,peppercontent.io,,,
+writesonic,Writesonic,writesonic.com,,,"""Writesonic"" (startup OR founder OR funding OR raises)"
+rocket-new,Rocket.new,rocket.new,,,"""Rocket.new"" (startup OR founder OR funding OR raises)"
+emergent,Emergent,emergent.sh,,,"""Emergent"" (startup OR founder OR funding OR raises)"
+nurix-ai,Nurix AI,nurix.ai,,,
+atomicwork,Atomicwork,atomicwork.com,,,"""Atomicwork"" (startup OR founder OR funding OR raises)"
+spry,Spry,spry.so,,,"""Spry"" (startup OR founder OR funding OR raises)"
+floworks,Floworks,floworks.ai,,,"""Floworks"" (startup OR founder OR funding OR raises)"
+kalvium,Kalvium,kalvium.com,,,"""Kalvium"" (startup OR founder OR funding OR raises)"
+entri,Entri,entri.app,,,"""Entri"" (startup OR founder OR funding OR raises)"
+fold,Fold,fold.money,,,"""Fold"" (startup OR founder OR funding OR raises)"
+kiwi,Kiwi,gokiwi.in,,,"""Kiwi"" (startup OR founder OR funding OR raises)"
+super-money,Super.money,super.money,,,"""Super.money"" (startup OR founder OR funding OR raises)"
+pop,Pop,popclub.co.in,,,"""Pop"" (startup OR founder OR funding OR raises)"
+onecard,OneCard,getonecard.app,,,"""OneCard"" (startup OR founder OR funding OR raises)"
+payworld,Payworld,payworldindia.com,,,"""Payworld"" (startup OR founder OR funding OR raises)"
+spice-money,Spice Money,spicemoney.com,,,
+paynearby,PayNearby,paynearby.in,,,"""PayNearby"" (startup OR founder OR funding OR raises)"
+eko,Eko,eko.in,,,"""Eko"" (startup OR founder OR funding OR raises)"
+airpay,Airpay,airpay.co.in,,,"""Airpay"" (startup OR founder OR funding OR raises)"
+paysharp,Paysharp,paysharp.in,,,"""Paysharp"" (startup OR founder OR funding OR raises)"
+payglocal,PayGlocal,payglocal.in,,,"""PayGlocal"" (startup OR founder OR funding OR raises)"
+xflow,Xflow,xflowpay.com,,,"""Xflow"" (startup OR founder OR funding OR raises)"
+skydo,Skydo,skydo.com,,,"""Skydo"" (startup OR founder OR funding OR raises)"
+briskpe,Briskpe,briskpe.com,,,"""Briskpe"" (startup OR founder OR funding OR raises)"
+aspora,Aspora,aspora.com,,,"""Aspora"" (startup OR founder OR funding OR raises)"
+vance,Vance,vance.club,,,"""Vance"" (startup OR founder OR funding OR raises)"
+mintoak,Mintoak,mintoak.com,,,"""Mintoak"" (startup OR founder OR funding OR raises)"
+zwitch,Zwitch,zwitch.io,,,"""Zwitch"" (startup OR founder OR funding OR raises)"
+finvu,Finvu,finvu.in,,,"""Finvu"" (startup OR founder OR funding OR raises)"
+onemoney,OneMoney,onemoney.in,,,"""OneMoney"" (startup OR founder OR funding OR raises)"
+digio,Digio,digio.in,,,"""Digio"" (startup OR founder OR funding OR raises)"
+leegality,Leegality,leegality.com,,,"""Leegality"" (startup OR founder OR funding OR raises)"
+vakilsearch,Vakilsearch,vakilsearch.com,,,"""Vakilsearch"" (startup OR founder OR funding OR raises)"
+legalwiz,LegalWiz,legalwiz.in,,,"""LegalWiz"" (startup OR founder OR funding OR raises)"
+indiafilings,IndiaFilings,indiafilings.com,,,"""IndiaFilings"" (startup OR founder OR funding OR raises)"
+quicko,Quicko,quicko.com,,,"""Quicko"" (startup OR founder OR funding OR raises)"
+taxbuddy,TaxBuddy,taxbuddy.com,,,"""TaxBuddy"" (startup OR founder OR funding OR raises)"
+eztax,EZTax,eztax.in,,,"""EZTax"" (startup OR founder OR funding OR raises)"
+tax2win,Tax2win,tax2win.in,,,"""Tax2win"" (startup OR founder OR funding OR raises)"
+suvidha-saathi,Suvidha Saathi,suvidhasaathi.com,,,
+zype,Zype,getzype.com,,,"""Zype"" (startup OR founder OR funding OR raises)"
+truebalance,TrueBalance,truebalance.io,,,"""TrueBalance"" (startup OR founder OR funding OR raises)"
+moneyfront,Moneyfront,moneyfront.in,,,"""Moneyfront"" (startup OR founder OR funding OR raises)"
+fyers,Fyers,fyers.in,,,"""Fyers"" (startup OR founder OR funding OR raises)"
+alice-blue,Alice Blue,aliceblueonline.com,,,
+mstock,mStock,mstock.com,,,"""mStock"" (startup OR founder OR funding OR raises)"
+sahi,Sahi,sahi.com,,,"""Sahi"" (startup OR founder OR funding OR raises)"
+liquide,Liquide,liquide.life,,,"""Liquide"" (startup OR founder OR funding OR raises)"
+stockgro,StockGro,stockgro.club,,,"""StockGro"" (startup OR founder OR funding OR raises)"
+univest,Univest,univest.in,,,"""Univest"" (startup OR founder OR funding OR raises)"
+pi42,Pi42,pi42.com,,,"""Pi42"" (startup OR founder OR funding OR raises)"
+giottus,Giottus,giottus.com,,,"""Giottus"" (startup OR founder OR funding OR raises)"
+zebpay,ZebPay,zebpay.com,,,"""ZebPay"" (startup OR founder OR funding OR raises)"
+biconomy,Biconomy,biconomy.io,,,"""Biconomy"" (startup OR founder OR funding OR raises)"
+router-protocol,Router Protocol,routerprotocol.com,,,
+push-protocol,Push Protocol,push.org,,,
+instadapp,Instadapp,instadapp.io,,,"""Instadapp"" (startup OR founder OR funding OR raises)"
+quillhash,Quillhash,quillaudits.com,,,"""Quillhash"" (startup OR founder OR funding OR raises)"
+shardeum,Shardeum,shardeum.org,,,"""Shardeum"" (startup OR founder OR funding OR raises)"
+drip-capital,Drip Capital,dripcapital.com,,,
+golorry,GoLorry,golorry.com,,,"""GoLorry"" (startup OR founder OR funding OR raises)"
+bulk-mro-industrial-supply,Bulk MRO Industrial Supply,bulkmro.com,,,
+wifi-dabba,Wifi Dabba,dabba.com,,,
+onefin,OneFin,onefin.in,,,"""OneFin"" (startup OR founder OR funding OR raises)"
+algosurg,AlgoSurg,algosurg.ai,,,"""AlgoSurg"" (startup OR founder OR funding OR raises)"
+ziffyhomes,ZiffyHomes,ziffyhomes.com,,,"""ZiffyHomes"" (startup OR founder OR funding OR raises)"
+swadesh,Swadesh,swadesh.co,,,"""Swadesh"" (startup OR founder OR funding OR raises)"
+skill-lync,Skill-lync,skill-lync.com,,,"""Skill-lync"" (startup OR founder OR funding OR raises)"
+acciojob,AccioJob,acciojob.com,,,"""AccioJob"" (startup OR founder OR funding OR raises)"
+edyst,Edyst,edyst.com,,,"""Edyst"" (startup OR founder OR funding OR raises)"
+exly,Exly,exlyapp.com,,,"""Exly"" (startup OR founder OR funding OR raises)"
+cityfurnish,Cityfurnish,cityfurnish.com,,,"""Cityfurnish"" (startup OR founder OR funding OR raises)"
+dockup,Dockup,getdockup.com,,,"""Dockup"" (startup OR founder OR funding OR raises)"
+inito,Inito,inito.com,,,"""Inito"" (startup OR founder OR funding OR raises)"
+binks,Binks,getbinks.com,,,"""Binks"" (startup OR founder OR funding OR raises)"
+docvita,DocVita,docvita.com,,,"""DocVita"" (startup OR founder OR funding OR raises)"
+digi-prex,Digi-Prex,digi-prex.com,,,"""Digi-Prex"" (startup OR founder OR funding OR raises)"
+kosh,Kosh,getkosh.com,,,"""Kosh"" (startup OR founder OR funding OR raises)"
+stayqrious,StayQrious,stayqrious.com,,,"""StayQrious"" (startup OR founder OR funding OR raises)"
+urbankisaan,UrbanKisaan,urbankisaan.com,,,"""UrbanKisaan"" (startup OR founder OR funding OR raises)"
+farmtheory,Farmtheory,farmtheory.in,,,"""Farmtheory"" (startup OR founder OR funding OR raises)"
+tagmango,TagMango,tagmango.com,,,"""TagMango"" (startup OR founder OR funding OR raises)"
+morphle,Morphle Labs,morphlelabs.com,,,
+zeo-route-planner,Zeo Route Planner,zeorouteplanner.com,,,
+hiration,Hiration,hiration.com,,,"""Hiration"" (startup OR founder OR funding OR raises)"
+anatomic,Anatomic,askanatomic.com,,,"""Anatomic"" (startup OR founder OR funding OR raises)"
+edurev,EduRev,edurev.in,,,"""EduRev"" (startup OR founder OR funding OR raises)"
+spenny,Spenny,spennyapp.com,,,"""Spenny"" (startup OR founder OR funding OR raises)"
+explorex,Explorex,explorex.co,,,"""Explorex"" (startup OR founder OR funding OR raises)"
+farmako-healthcare,Farmako Healthcare,farmako.ai,,,
+wareiq,WareIQ,wareiq.com,,,"""WareIQ"" (startup OR founder OR funding OR raises)"
+medpiper,MedPiper Technologies,medpiper.com,,,
+zuddl,Zuddl,zuddl.com,,,"""Zuddl"" (startup OR founder OR funding OR raises)"
+rocketsdr,RocketSDR,rocketsdr.ai,,,"""RocketSDR"" (startup OR founder OR funding OR raises)"
+gromo,GroMo,gromo.in,,,"""GroMo"" (startup OR founder OR funding OR raises)"
+flux-auto,Flux Auto,fluxauto.ai,,,
+cashbook,CashBook,cashbook.in,,,"""CashBook"" (startup OR founder OR funding OR raises)"
+bimaplan,Bimaplan,bimaplan.co,,,"""Bimaplan"" (startup OR founder OR funding OR raises)"
+kodo,Kodo,kodo.com,,,"""Kodo"" (startup OR founder OR funding OR raises)"
+gimbooks,GimBooks,gimbooks.com,,,"""GimBooks"" (startup OR founder OR funding OR raises)"
+zingbus,zingbus,zingbus.com,,,"""zingbus"" (startup OR founder OR funding OR raises)"
+veera-health,Veera Health,veerahealth.com,,,
+codingal,Codingal,codingal.com,,,"""Codingal"" (startup OR founder OR funding OR raises)"
+tilt,Tilt,tilt.bike,,,"""Tilt"" (startup OR founder OR funding OR raises)"
+unschool,Unschool,unschool.in,,,"""Unschool"" (startup OR founder OR funding OR raises)"
+zoko,ZOKO,zoko.io,,,"""ZOKO"" (startup OR founder OR funding OR raises)"
+reclaim-protocol,Reclaim Protocol,reclaimprotocol.org,,,
+zealth,Zealth,zealth-ai.com,,,"""Zealth"" (startup OR founder OR funding OR raises)"
+swadesi-way,Swadesi Way,swadesiway.com,,,
+businessonbot,BusinessOnBot,businessonbot.com,,,"""BusinessOnBot"" (startup OR founder OR funding OR raises)"
+voosh,Voosh,voosh.ai,,,"""Voosh"" (startup OR founder OR funding OR raises)"
+marketfeed,marketfeed,marketfeed.com,,,"""marketfeed"" (startup OR founder OR funding OR raises)"
+frontpage,FrontPage,front.page,,,"""FrontPage"" (startup OR founder OR funding OR raises)"
+kalam,Kalam Labs,kalamlabs.in,,,
+koshex,Koshex,koshex.com,,,"""Koshex"" (startup OR founder OR funding OR raises)"
+coulomb-ai,Coulomb AI,coulomb.ai,,,
+odwen,ODWEN,odwen.co.in,,,"""ODWEN"" (startup OR founder OR funding OR raises)"
+salarybook,SalaryBook,salarybook.co.in,,,"""SalaryBook"" (startup OR founder OR funding OR raises)"
+swipe,Swipe,getswipe.in,,,"""Swipe"" (startup OR founder OR funding OR raises)"
+algouniversity,AlgoUniversity,algouniversity.com,,,"""AlgoUniversity"" (startup OR founder OR funding OR raises)"
+neodocs,Neodocs,neodocs.in,,,"""Neodocs"" (startup OR founder OR funding OR raises)"
+appx,AppX,appx.co.in,,,"""AppX"" (startup OR founder OR funding OR raises)"
+ivy-homes,Ivy Homes,ivy.homes,,,
+salarybox,SalaryBox,salarybox.in,,,"""SalaryBox"" (startup OR founder OR funding OR raises)"
+enerjazz,Enerjazz,enerjazz.tech,,,"""Enerjazz"" (startup OR founder OR funding OR raises)"
+spark-studio,Spark Studio,sparkstudio.co,,,
+infer,Infer,infer.so,,,"""Infer"" (startup OR founder OR funding OR raises)"
+stownest,Stownest,stownest.com,,,"""Stownest"" (startup OR founder OR funding OR raises)"
+novatr,Novatr,novatr.com,,,"""Novatr"" (startup OR founder OR funding OR raises)"
+apollo,Apollo,apollofirst.xyz,,,"""Apollo"" (startup OR founder OR funding OR raises)"
+inferedge,InferEdge,inferedge.com,,,"""InferEdge"" (startup OR founder OR funding OR raises)"
+mysivi,MySivi,mysivi.ai,,,"""MySivi"" (startup OR founder OR funding OR raises)"
+fieldproxy,Fieldproxy,fieldproxy.ai,,,"""Fieldproxy"" (startup OR founder OR funding OR raises)"
+national-finance-olympiad,National Finance Olympiad,nationalfinanceolympiad.com,,,
+redbrick-ai,RedBrick AI,redbrickai.com,,,
+salt,SALT,salt.pe,,,"""SALT"" (startup OR founder OR funding OR raises)"
+imt-care,IMT Care,imt.care,,,
+kaagaz,Kaagaz,kaagaz.app,,,"""Kaagaz"" (startup OR founder OR funding OR raises)"
+material-depot,Material Depot,materialdepot.com,,,
+gosats,GoSats,gosats.io,,,"""GoSats"" (startup OR founder OR funding OR raises)"
+clinikally,Clinikally,clinikally.com,,,"""Clinikally"" (startup OR founder OR funding OR raises)"
+coupl,Coupl,coupl.money,,,"""Coupl"" (startup OR founder OR funding OR raises)"
+ethosx,EthosX,ethosx.finance,,,"""EthosX"" (startup OR founder OR funding OR raises)"
+raven,Raven,startraven.com,,,"""Raven"" (startup OR founder OR funding OR raises)"
+gullak-money,Gullak Money,gullak.money,,,
+slidely-ai,Slidely AI,slidely.ai,,,
+100x,100x,100x.bot,,,"""100x"" (startup OR founder OR funding OR raises)"
+peoplebox,Peoplebox,peoplebox.ai,,,"""Peoplebox"" (startup OR founder OR funding OR raises)"
+maya,Maya Labs,mayalabs.io,,,
+compup,CompUp,compup.io,,,"""CompUp"" (startup OR founder OR funding OR raises)"
+primevault,PrimeVault,primevault.com,,,"""PrimeVault"" (startup OR founder OR funding OR raises)"
+algotest,AlgoTest,algotest.in,,,"""AlgoTest"" (startup OR founder OR funding OR raises)"
+flatx,FlatX,flatx.co,,,"""FlatX"" (startup OR founder OR funding OR raises)"
+landeed,Landeed,landeed.com,,,"""Landeed"" (startup OR founder OR funding OR raises)"
+cone,Cone,getcone.io,,,"""Cone"" (startup OR founder OR funding OR raises)"
+drdroid,DrDroid,drdroid.io,,,"""DrDroid"" (startup OR founder OR funding OR raises)"
+clickpe,ClickPe,clickpe.ai,,,"""ClickPe"" (startup OR founder OR funding OR raises)"
+superkalam,SuperKalam,superkalam.com,,,"""SuperKalam"" (startup OR founder OR funding OR raises)"
+retape,Retape,retape.ai,,,"""Retape"" (startup OR founder OR funding OR raises)"
+superapi,SuperAPI,trysuperapi.com,,,"""SuperAPI"" (startup OR founder OR funding OR raises)"
+core,CORE,getcore.me,,,"""CORE"" (startup OR founder OR funding OR raises)"
+yenmo,Yenmo,yenmo.in,,,"""Yenmo"" (startup OR founder OR funding OR raises)"
+infinity,Infinity,infinityapp.in,,,"""Infinity"" (startup OR founder OR funding OR raises)"
+xpay,xPay,xpaycheckout.com,,,"""xPay"" (startup OR founder OR funding OR raises)"
+paasa,Paasa,paasa.com,,,"""Paasa"" (startup OR founder OR funding OR raises)"
+surebright,SureBright,surebright.com,,,"""SureBright"" (startup OR founder OR funding OR raises)"
+rowboat,Rowboat Labs,rowboatlabs.com,,,
+optifye,Optifye,optifye.ai,,,"""Optifye"" (startup OR founder OR funding OR raises)"
+aravolta,Aravolta,aravolta.com,,,"""Aravolta"" (startup OR founder OR funding OR raises)"
+redapto,Redapto,redapto.com,,,"""Redapto"" (startup OR founder OR funding OR raises)"
+efficient-computation,Efficient Computation,ecomp.so,,,
+ressl-ai,Ressl AI,ressl.ai,,,
+lab0,Lab0,lab0.ai,,,"""Lab0"" (startup OR founder OR funding OR raises)"
+result,Result,result.dev,,,"""Result"" (startup OR founder OR funding OR raises)"
+waybill,Waybill,waybill.to,,,"""Waybill"" (startup OR founder OR funding OR raises)"
+adalat-ai,Adalat AI,adalat.ai,,,
+kailash,Kailash Labs,kailashlabs.com,,,
+routerplus,RouterPlus,routerplus.com,,,"""RouterPlus"" (startup OR founder OR funding OR raises)"
+adaptive,Adaptive,adaptive.live,,,"""Adaptive"" (startup OR founder OR funding OR raises)"
+aignosis,Aignosis,aignosis.in,,,"""Aignosis"" (startup OR founder OR funding OR raises)"
+alt-fashion,Alt Fashion,myalt.shop,,,
+apm-medichem,APM Medichem,apmmedichem.co.in,,,
+apnibus,ApniBus,apnibus.com,,,"""ApniBus"" (startup OR founder OR funding OR raises)"
+armory,Armory,armory.in,,,"""Armory"" (startup OR founder OR funding OR raises)"
+aspera-industries,Aspera Industries,asperaindustries.com,,,
+autodraft,Autodraft,autodraft.in,,,"""Autodraft"" (startup OR founder OR funding OR raises)"
+bazaar,Bazaar,bazaarnow.in,,,"""Bazaar"" (startup OR founder OR funding OR raises)"
+blink-money,Blink Money,blinkmoney.in,,,
+chainrisk,Chainrisk,chainrisk.io,,,"""Chainrisk"" (startup OR founder OR funding OR raises)"
+codedamn,codedamn,codedamn.com,,,"""codedamn"" (startup OR founder OR funding OR raises)"
+cravv,Cravv,cravv.in,,,"""Cravv"" (startup OR founder OR funding OR raises)"
+dimension,Dimension,dimension.dev,,,"""Dimension"" (startup OR founder OR funding OR raises)"
+dispatch,Dispatch,dispatchnetwork.co,,,"""Dispatch"" (startup OR founder OR funding OR raises)"
+dodge-ai,Dodge AI,getdodge.ai,,,
+dodo-payments,Dodo Payments,dodopayments.com,,,
+figr,Figr,figr.design,,,"""Figr"" (startup OR founder OR funding OR raises)"
+freshcon,Freshcon,freshconindia.com,,,"""Freshcon"" (startup OR founder OR funding OR raises)"
+gladful,Gladful,gladful.in,,,"""Gladful"" (startup OR founder OR funding OR raises)"
+green-aero-propulsion,Green Aero Propulsion,greenaero.in,,,
+healthcred,HealthCred,healthcred.co.in,,,"""HealthCred"" (startup OR founder OR funding OR raises)"
+heltar,Heltar,heltar.com,,,"""Heltar"" (startup OR founder OR funding OR raises)"
+hexo,Hexo,hexolabs.com,,,"""Hexo"" (startup OR founder OR funding OR raises)"
+hify,HiFy,hify.club,,,"""HiFy"" (startup OR founder OR funding OR raises)"
+hirebound,Hirebound,hirebound.io,,,"""Hirebound"" (startup OR founder OR funding OR raises)"
+houseeazy,HouseEazy,houseeazy.com,,,"""HouseEazy"" (startup OR founder OR funding OR raises)"
+inamo,Inamo,inamo.in,,,"""Inamo"" (startup OR founder OR funding OR raises)"
+indiap2p,IndiaP2P,indiap2p.com,,,"""IndiaP2P"" (startup OR founder OR funding OR raises)"
+inka-insurance,Inka Insurance,inkasure.com,,,
+innergize,InnerGize,getinnergize.com,,,"""InnerGize"" (startup OR founder OR funding OR raises)"
+inspecity,Inspecity,inspecity.com,,,"""Inspecity"" (startup OR founder OR funding OR raises)"
+introbot,Introbot,introbot.co,,,"""Introbot"" (startup OR founder OR funding OR raises)"
+jb-air,JB Air,jbair.com,,,
+keeper,Keeper,keeper.co.in,,,"""Keeper"" (startup OR founder OR funding OR raises)"
+kubo-care,Kubo Care,kubocare.com,,,
+kusho,Kusho,kusho.ai,,,"""Kusho"" (startup OR founder OR funding OR raises)"
+logx,LogX,logx.network,,,"""LogX"" (startup OR founder OR funding OR raises)"
+meine-electric,Meine Electric,meineelectric.com,,,
+milo-drive,Milo Drive,milodrive.com,,,
+mysa,Mysa,mysa.io,,,"""Mysa"" (startup OR founder OR funding OR raises)"
+mywonder,MyWonder,mywonder.in,,,"""MyWonder"" (startup OR founder OR funding OR raises)"
+navana,Navana,navana.ai,,,"""Navana"" (startup OR founder OR funding OR raises)"
+navo-formerly-bizup,Navo (formerly Bizup),bizup.app,,,
+neurofin,Neurofin,neurofin.ai,,,"""Neurofin"" (startup OR founder OR funding OR raises)"
+nudge,Nudge,nudgenow.com,,,"""Nudge"" (startup OR founder OR funding OR raises)"
+nugen-intelligence,Nugen Intelligence,nugen.in,,,
+october,October,october.dev,,,"""October"" (startup OR founder OR funding OR raises)"
+onecap,OneCap,onecap.in,,,"""OneCap"" (startup OR founder OR funding OR raises)"
+pascal,Pascal,pascalailabs.com,,,"""Pascal"" (startup OR founder OR funding OR raises)"
+plotch,Plotch,plotch.ai,,,"""Plotch"" (startup OR founder OR funding OR raises)"
+proof-of-skill,Proof Of Skill,proofofskill.org,,,
+pulse-energy,Pulse Energy,pulseenergy.io,,,
+pyor,PYOR,pyor.xyz,,,"""PYOR"" (startup OR founder OR funding OR raises)"
+replyall,ReplyAll,replyall.in,,,"""ReplyAll"" (startup OR founder OR funding OR raises)"
+rovia,Rovia,rovia.one,,,"""Rovia"" (startup OR founder OR funding OR raises)"
+segwise,Segwise,segwise.ai,,,"""Segwise"" (startup OR founder OR funding OR raises)"
+signalshq,SignalsHQ,signalshq.io,,,"""SignalsHQ"" (startup OR founder OR funding OR raises)"
+sonar,Sonar Labs,sonarlabs.ai,,,
+stance-health,Stance Health,stance.health,,,
+stepchange,StepChange,stepchange.earth,,,"""StepChange"" (startup OR founder OR funding OR raises)"
+storefox,Storefox,storefox.ai,,,"""Storefox"" (startup OR founder OR funding OR raises)"
+sustvest,Sustvest,sustvest.com,,,"""Sustvest"" (startup OR founder OR funding OR raises)"
+tradecredit,TradeCredit,tradecredit.in,,,"""TradeCredit"" (startup OR founder OR funding OR raises)"
+tradeface,Tradeface,tradeface.in,,,"""Tradeface"" (startup OR founder OR funding OR raises)"
+tradomate,Tradomate,tradomate.one,,,"""Tradomate"" (startup OR founder OR funding OR raises)"
+uncharted-ai,Uncharted AI,uncharted-ai.com,,,
+wavelength,Wavelength,heywavelength.com,,,"""Wavelength"" (startup OR founder OR funding OR raises)"
+convin,Convin,convin.ai,,,"""Convin"" (startup OR founder OR funding OR raises)"
+flabs,Flabs,flabslis.com,,,"""Flabs"" (startup OR founder OR funding OR raises)"
+away-ai,Away AI,heyaway.ai,,,
+openhouse,Openhouse,openhouse.in,,,"""Openhouse"" (startup OR founder OR funding OR raises)"
+gocomet,Gocomet,gocomet.com,,,"""Gocomet"" (startup OR founder OR funding OR raises)"
+dpdzero,DPDzero,dpdzero.com,,,"""DPDzero"" (startup OR founder OR funding OR raises)"
+blitz,Blitz,blitznow.in,,,"""Blitz"" (startup OR founder OR funding OR raises)"
+maino-ai,Maino AI,maino.ai,,,
+gomarble,GoMarble,gomarble.ai,,,"""GoMarble"" (startup OR founder OR funding OR raises)"
+kim,Kim,kim.cc,,,"""Kim"" (startup OR founder OR funding OR raises)"
+zipteams,Zipteams,zipteams.com,,,"""Zipteams"" (startup OR founder OR funding OR raises)"
+llumo-ai,LLUMO AI,llumo.ai,,,
+topmate,Topmate,topmate.io,,,"""Topmate"" (startup OR founder OR funding OR raises)"
+brands,Brands,brands.live,,,"""Brands"" (startup OR founder OR funding OR raises)"
+intoglo,InToGlo,intoglo.com,,,"""InToGlo"" (startup OR founder OR funding OR raises)"
+agrim,Agrim,agrim.app,,,"""Agrim"" (startup OR founder OR funding OR raises)"
+distil,Distil,distil.market,,,"""Distil"" (startup OR founder OR funding OR raises)"
+fyllo,Fyllo,fyllo.in,,,"""Fyllo"" (startup OR founder OR funding OR raises)"
+myglobalfair,Myglobalfair,myglobalfair.com,,,"""Myglobalfair"" (startup OR founder OR funding OR raises)"
+kyzo,Kyzo,kyzo.in,,,"""Kyzo"" (startup OR founder OR funding OR raises)"
+saveo,Saveo,saveo.in,,,"""Saveo"" (startup OR founder OR funding OR raises)"
+curie-money,Curie Money,curie.money,,,
+novelty-wealth,Novelty Wealth,noveltywealth.in,,,
+supermileage,SuperMileage,supermileage.in,,,"""SuperMileage"" (startup OR founder OR funding OR raises)"
+home-essentials,Home Essentials,homeessentials.in,,,
+helium,Helium,heliumair.in,,,"""Helium"" (startup OR founder OR funding OR raises)"
+omli,Omli,omli.in,,,"""Omli"" (startup OR founder OR funding OR raises)"
+hirobin,hiRobin,hirobin.ai,,,"""hiRobin"" (startup OR founder OR funding OR raises)"
+alaro,Alaro,alaroworld.com,,,"""Alaro"" (startup OR founder OR funding OR raises)"
+badho,Badho,badho.ai,,,"""Badho"" (startup OR founder OR funding OR raises)"
+clarity-app,Clarity App,clarityapp.in,,,
+cosma-fertility,Cosma Fertility,cosmafertility.com,,,
+eluno,ELUNO,eluno.co,,,"""ELUNO"" (startup OR founder OR funding OR raises)"
+cityflo,Cityflo,cityflo.com,,,"""Cityflo"" (startup OR founder OR funding OR raises)"
+fix-my-curls,Fix My Curls,fixmycurls.com,,,
+flynote,Flynote,flynote.com,,,"""Flynote"" (startup OR founder OR funding OR raises)"
+furnishka,Furnishka,furnishka.com,,,"""Furnishka"" (startup OR founder OR funding OR raises)"
+gimi-michi,Gimi Michi,gimimichi.com,,,
+khare-classes,Khare Classes,khareclasses.com,,,
+oakter,Oakter,oakter.com,,,"""Oakter"" (startup OR founder OR funding OR raises)"
+platinumrx,Platinumrx,platinumrx.in,,,"""Platinumrx"" (startup OR founder OR funding OR raises)"
+speakx,SpeakX,speakx.ai,,,"""SpeakX"" (startup OR founder OR funding OR raises)"
+true-diamond-in,True Diamond IN,truediamond.in,,,
+vingo,Vingo,justvingo.com,,,"""Vingo"" (startup OR founder OR funding OR raises)"
+zapp-chess,Zapp Chess,zappchess.com,,,
+8club,8club,8club.co,,,"""8club"" (startup OR founder OR funding OR raises)"
+fanztar-collabs,Fanztar Collabs,fanztar.com,,,
+biddano,Biddano,biddano.com,,,"""Biddano"" (startup OR founder OR funding OR raises)"
+fashinza,Fashinza,fashinza.com,,,"""Fashinza"" (startup OR founder OR funding OR raises)"
+freshok,Freshok,freshok.in,,,"""Freshok"" (startup OR founder OR funding OR raises)"
+fair,Global Fair,globalfair.in,,,
+refrens,Refrens,refrens.com,,,"""Refrens"" (startup OR founder OR funding OR raises)"
+30-sundays,30 Sundays,30sundays.club,,,
+drinkprime,Drinkprime,drinkprime.in,,,"""Drinkprime"" (startup OR founder OR funding OR raises)"
+leap-club,Leap Club,leap.club,,,
+rigi,Rigi,rigi.club,,,"""Rigi"" (startup OR founder OR funding OR raises)"
+adorzy,Adorzy,adorzy.com,,,"""Adorzy"" (startup OR founder OR funding OR raises)"
+brb-chips,BRB Chips,brbchips.com,,,
+lafoli,Lafoli,wearlafoli.com,,,"""Lafoli"" (startup OR founder OR funding OR raises)"
+lorazzo,Lorazzo,lorazzo.com,,,"""Lorazzo"" (startup OR founder OR funding OR raises)"
+brysk,Brysk,brysk.com,,,"""Brysk"" (startup OR founder OR funding OR raises)"
+dubpro,Dubpro,dubpro.ai,,,"""Dubpro"" (startup OR founder OR funding OR raises)"
+inspekt,Inspekt Labs,inspektlabs.com,,,
+zipy,Zipy,zipy.ai,,,"""Zipy"" (startup OR founder OR funding OR raises)"
+able-jobs,Able Jobs,ablejobs.co,,,
+kutuki,Kutuki,kutuki.in,,,"""Kutuki"" (startup OR founder OR funding OR raises)"
+questt,Questt,questt.com,,,"""Questt"" (startup OR founder OR funding OR raises)"
+claimbuddy,Claimbuddy,claimbuddy.in,,,"""Claimbuddy"" (startup OR founder OR funding OR raises)"
+junio,Junio,junio.in,,,"""Junio"" (startup OR founder OR funding OR raises)"
+onebanc,Onebanc,onebanc.ai,,,"""Onebanc"" (startup OR founder OR funding OR raises)"
+onpoint,Onpoint,on-points.com,,,"""Onpoint"" (startup OR founder OR funding OR raises)"
+yellow-metal,Yellow Metal,yellowmetal.co,,,
+tamasha,Tamasha,tamasha.live,,,"""Tamasha"" (startup OR founder OR funding OR raises)"
+vimobin,Vimobin Labs,vimobin.com,,,
+getcrux,GetCrux,getcrux.ai,,,"""GetCrux"" (startup OR founder OR funding OR raises)"
+predis,Predis,predis.ai,,,"""Predis"" (startup OR founder OR funding OR raises)"
+connectedh,ConnectedH,connectedh.com,,,"""ConnectedH"" (startup OR founder OR funding OR raises)"
+diagna-ai,Diagna AI,diagna.ai,,,
+interview-vector,Interview Vector,interviewvector.com,,,
+wherehouse,Wherehouse,wherehouse.io,,,"""Wherehouse"" (startup OR founder OR funding OR raises)"
+customfit,Customfit,customfit.ai,,,"""Customfit"" (startup OR founder OR funding OR raises)"
+datazip,Datazip,olake.io,,,"""Datazip"" (startup OR founder OR funding OR raises)"
+good-meetings,Good Meetings,goodmeetings.ai,,,
+looppanel,Looppanel,looppanel.com,,,"""Looppanel"" (startup OR founder OR funding OR raises)"
+mailmodo,Mailmodo,mailmodo.com,,,"""Mailmodo"" (startup OR founder OR funding OR raises)"
+revenue-hero,Revenue Hero,revenuehero.io,,,
+typoapp,TypoApp,typoapp.io,,,"""TypoApp"" (startup OR founder OR funding OR raises)"
+zeda,Zeda,zeda.io,,,"""Zeda"" (startup OR founder OR funding OR raises)"
+bitespeed,Bitespeed,bitespeed.co,,,"""Bitespeed"" (startup OR founder OR funding OR raises)"
+delight-chat,Delight Chat,delightchat.io,,,
+eazybe,Eazybe,eazybe.com,,,"""Eazybe"" (startup OR founder OR funding OR raises)"
+maplemonk,Maplemonk,maplemonk.com,,,"""Maplemonk"" (startup OR founder OR funding OR raises)"
+rentok,Rentok,rentok.com,,,"""Rentok"" (startup OR founder OR funding OR raises)"
+astrogate,Astrogate Labs,astrogatelabs.com,,,
+the-eplane,The Eplane Company,eplane.ai,,,
+crux,Crux,cruxlabs.xyz,,,"""Crux"" (startup OR founder OR funding OR raises)"
+juno,Juno,juno.finance,,,"""Juno"" (startup OR founder OR funding OR raises)"
+wiz,Wiz,wizfreight.com,,,"""Wiz"" (startup OR founder OR funding OR raises)"
+brands-of-bharat,Brands of Bharat,brandsofbharat.in,,,
+locofast,Locofast,locofast.com,,,"""Locofast"" (startup OR founder OR funding OR raises)"
+quickshift,Quickshift,quickshift.in,,,"""Quickshift"" (startup OR founder OR funding OR raises)"
+prolance,Prolance,prolance.co.in,,,"""Prolance"" (startup OR founder OR funding OR raises)"
+solar-ladder,Solar Ladder,solarladder.com,,,
+switchon,SwitchOn,switchon.io,,,"""SwitchOn"" (startup OR founder OR funding OR raises)"
+leucine,Leucine,leucine.io,,,"""Leucine"" (startup OR founder OR funding OR raises)"
+maximl,Maximl,maximl.com,,,"""Maximl"" (startup OR founder OR funding OR raises)"
+detect,Detect,detecttechnologies.com,,,"""Detect"" (startup OR founder OR funding OR raises)"
+fluxgen,Fluxgen,fluxgen.com,,,"""Fluxgen"" (startup OR founder OR funding OR raises)"
+peer,Peer,peerrobotics.ai,,,"""Peer"" (startup OR founder OR funding OR raises)"
+urbanpiper,UrbanPiper,urbanpiper.com,,,"""UrbanPiper"" (startup OR founder OR funding OR raises)"
+emitrr,Emitrr,emitrr.com,,,"""Emitrr"" (startup OR founder OR funding OR raises)"
+delightree,Delightree,delightree.com,,,"""Delightree"" (startup OR founder OR funding OR raises)"
+eshipz,eShipz,eshipz.com,,,"""eShipz"" (startup OR founder OR funding OR raises)"
+knit,Knit,getknit.dev,,,"""Knit"" (startup OR founder OR funding OR raises)"
+securtime,Securtime,securtime.com,,,"""Securtime"" (startup OR founder OR funding OR raises)"
+boxpay,BoxPay,boxpay.tech,,,"""BoxPay"" (startup OR founder OR funding OR raises)"
+5cn,5CN,5cnetwork.com,,,"""5CN"" (startup OR founder OR funding OR raises)"
+alyve,Alyve,alyve.health,,,"""Alyve"" (startup OR founder OR funding OR raises)"
+algorithmic-biologics,Algorithmic Biologics,algorithmicbiologics.com,,,
+e-dairy,E-DAIRY,dvaraedairy.com,,,"""E-DAIRY"" (startup OR founder OR funding OR raises)"
+kbcols-sciences,KBCols Sciences,kbcolssciences.com,,,
+headfone,Headfone,headfone.co.in,,,"""Headfone"" (startup OR founder OR funding OR raises)"
+newtrace,Newtrace,newtrace.io,,,"""Newtrace"" (startup OR founder OR funding OR raises)"
+etrl-energy,Etrl Energy,e-trnl.energy,,,
+electric-pe,Electric Pe,electricpe.com,,,
+finagg,Finagg,finagg.in,,,"""Finagg"" (startup OR founder OR funding OR raises)"
+hitwicket,Hitwicket,hitwicket.com,,,"""Hitwicket"" (startup OR founder OR funding OR raises)"
+poshn,Poshn,poshn.co,,,"""Poshn"" (startup OR founder OR funding OR raises)"
+digii,Digii,digiicampus.com,,,"""Digii"" (startup OR founder OR funding OR raises)"
+bolt,Bolt,bolt.earth,,,"""Bolt"" (startup OR founder OR funding OR raises)"
+oto,OTO,otocapital.in,,,"""OTO"" (startup OR founder OR funding OR raises)"
+zuper,Zuper,zuper.co,,,"""Zuper"" (startup OR founder OR funding OR raises)"
+waggle,Waggle,mywaggle.com,,,"""Waggle"" (startup OR founder OR funding OR raises)"
+mygate,MyGate,mygate.com,,,"""MyGate"" (startup OR founder OR funding OR raises)"
+wheelseye,Wheelseye,wheelseye.com,,,"""Wheelseye"" (startup OR founder OR funding OR raises)"
+wisdomcircle,WisdomCircle,wisdomcircle.com,,,"""WisdomCircle"" (startup OR founder OR funding OR raises)"
+strainx,StrainX,strainx.in,,,"""StrainX"" (startup OR founder OR funding OR raises)"
+glip,Glip,glip.gg,,,"""Glip"" (startup OR founder OR funding OR raises)"
+styldod,Styldod,styldod.com,,,"""Styldod"" (startup OR founder OR funding OR raises)"
+desibleai,Desibleai,desible.ai,,,"""Desibleai"" (startup OR founder OR funding OR raises)"
+gallabox,Gallabox,gallabox.com,,,"""Gallabox"" (startup OR founder OR funding OR raises)"
+oyela,Oyela,oyela.in,,,"""Oyela"" (startup OR founder OR funding OR raises)"
+punch,Punch,punch.trade,,,"""Punch"" (startup OR founder OR funding OR raises)"
+knightfintech,KnightFintech,knightfintech.com,,,"""KnightFintech"" (startup OR founder OR funding OR raises)"
+metafin,Metafin,metafin.in,,,"""Metafin"" (startup OR founder OR funding OR raises)"
+empirical,Empirical,empirical.run,,,"""Empirical"" (startup OR founder OR funding OR raises)"
+edify,Edify,edify.club,,,"""Edify"" (startup OR founder OR funding OR raises)"
+klaar,Klaar,klaarhq.com,,,"""Klaar"" (startup OR founder OR funding OR raises)"
+frinksai,FrinksAI,frinks.ai,,,"""FrinksAI"" (startup OR founder OR funding OR raises)"
+aurm,Aurm,aurm.in,,,"""Aurm"" (startup OR founder OR funding OR raises)"
+illumine,Illumine,illumine.app,,,"""Illumine"" (startup OR founder OR funding OR raises)"
+elchemy,Elchemy,elchemy.com,,,"""Elchemy"" (startup OR founder OR funding OR raises)"
+nivasafinance,NivasaFinance,nivasafinance.com,,,"""NivasaFinance"" (startup OR founder OR funding OR raises)"
+basil,Basil,yourbasil.com,,,"""Basil"" (startup OR founder OR funding OR raises)"
+navadhan,Navadhan,navadhan.com,,,"""Navadhan"" (startup OR founder OR funding OR raises)"
+zomint,Zomint,zomint.com,,,"""Zomint"" (startup OR founder OR funding OR raises)"
+vidgyor,Vidgyor,vidgyor.com,,,"""Vidgyor"" (startup OR founder OR funding OR raises)"
+synup,Synup,synup.com,,,"""Synup"" (startup OR founder OR funding OR raises)"
+surveysparrow,SurveySparrow,surveysparrow.com,,,"""SurveySparrow"" (startup OR founder OR funding OR raises)"
+zu,Zu,zuai.co,,,"""Zu"" (startup OR founder OR funding OR raises)"
+cureskin,Cureskin,cureskin.com,,,"""Cureskin"" (startup OR founder OR funding OR raises)"
+botlab-dynamics,BotLab Dynamics,botlabdynamics.com,,,
+alt-mobility,Alt Mobility,alt-mobility.com,,,
+planys,Planys Technologies,planystech.com,,,
+samosa-party,Samosa Party,samosaparty.in,,,
+burger-singh,Burger Singh,burgersinghonline.com,,,
+zypp-electric,Zypp Electric,zypp.app,,,
+farmdidi,Farmdidi,farmdidi.com,,,"""Farmdidi"" (startup OR founder OR funding OR raises)"
+the-wedding,The Wedding Company,theweddingcompany.com,,,
+mynvax,Mynvax,mynvax.com,,,"""Mynvax"" (startup OR founder OR funding OR raises)"
+assembly,Assembly,assemblytravel.com,,,"""Assembly"" (startup OR founder OR funding OR raises)"
+kritsnam,Kritsnam,kritsnam.com,,,"""Kritsnam"" (startup OR founder OR funding OR raises)"
+zappfresh,Zappfresh,zappfresh.com,,,"""Zappfresh"" (startup OR founder OR funding OR raises)"
+batx-energies,BatX Energies,batxenergies.com,,,
+biggies-burger,Biggies Burger,biggiesburger.com,,,
+driffle,Driffle,driffle.com,,,"""Driffle"" (startup OR founder OR funding OR raises)"
+rusk-media,Rusk Media,ruskmedia.com,,,
+epigeneres,Epigeneres,epigeneres.com,,,"""Epigeneres"" (startup OR founder OR funding OR raises)"
+basichomeloan,Basichomeloan,basichomeloan.com,,,"""Basichomeloan"" (startup OR founder OR funding OR raises)"
+manastu-space,Manastu Space,manastuspace.com,,,
+sunfox,Sunfox Technologies,sunfox.in,,,
+astrek-innovations,Astrek Innovations,astrekinnovations.com,,,
+bold-care,Bold Care,boldcare.in,,,
+brainwired,Brainwired,brainwired.in,,,"""Brainwired"" (startup OR founder OR funding OR raises)"
+cell-propulsion,Cell Propulsion,cellpropulsion.com,,,
+evenflow-brands,Evenflow Brands,evenflowbrands.com,,,
+gosocial,Gosocial,gosocial.io,,,"""Gosocial"" (startup OR founder OR funding OR raises)"
+jade-forest,Jade Forest,jadeforest.in,,,
+lqi,LQI,lqibev.com,,,"""LQI"" (startup OR founder OR funding OR raises)"
+money-planned,Money Planned,moneyplanned.com,,,
+mykare,MyKare,mykarehealth.com,,,"""MyKare"" (startup OR founder OR funding OR raises)"
+neuropixel,NeuroPixel,neuropixel.ai,,,"""NeuroPixel"" (startup OR founder OR funding OR raises)"
+nirmalaya,Nirmalaya,nirmalaya.com,,,"""Nirmalaya"" (startup OR founder OR funding OR raises)"
+perfora,Perfora,perforacare.com,,,"""Perfora"" (startup OR founder OR funding OR raises)"
+qlan,Qlan,qlan.gg,,,"""Qlan"" (startup OR founder OR funding OR raises)"
+racenergy,RACEnergy,racenergy.in,,,"""RACEnergy"" (startup OR founder OR funding OR raises)"
+rupyo,Rupyo,rupyo.in,,,"""Rupyo"" (startup OR founder OR funding OR raises)"
+stepsetgo,StepSetGo,stepsetgo.com,,,"""StepSetGo"" (startup OR founder OR funding OR raises)"
+swageazy,Swageazy,swageazy.com,,,"""Swageazy"" (startup OR founder OR funding OR raises)"
+the-gaming-project,The Gaming Project,thegamingproject.co,,,
+trillbit,Trillbit,trillbit.com,,,"""Trillbit"" (startup OR founder OR funding OR raises)"
+wakao-foods,Wakao Foods,wakaofoods.com,,,
+wellversed,Wellversed,wellversed.in,,,"""Wellversed"" (startup OR founder OR funding OR raises)"
+yobee-research,Yobee Research,yobee.co.in,,,
+multipl,Multipl,multipl.in,,,"""Multipl"" (startup OR founder OR funding OR raises)"
+fundfina,Fundfina,fundfina.com,,,"""Fundfina"" (startup OR founder OR funding OR raises)"
+boharr-fintech,Boharr Fintech,boharr.com,,,
+rang-de-p2p,Rang De P2P,rangde.in,,,
+wealthy-nivesh,Wealthy Nivesh,wealthynivesh.in,,,
+dhiway,Dhiway,dhiway.com,,,"""Dhiway"" (startup OR founder OR funding OR raises)"
+komplai,Komplai,letskomplai.com,,,"""Komplai"" (startup OR founder OR funding OR raises)"
+saventh,Saventh India,saventh.com,,,
+butter-money,Butter Money,butter.money,,,
+signalz,Signalz,signalz.in,,,"""Signalz"" (startup OR founder OR funding OR raises)"
+castler,Castler,castler.com,,,"""Castler"" (startup OR founder OR funding OR raises)"
+ablecredit,AbleCredit,ablecredit.com,,,"""AbleCredit"" (startup OR founder OR funding OR raises)"
+lark,Lark,larkfinserv.com,,,"""Lark"" (startup OR founder OR funding OR raises)"
+pensionbox,Pensionbox,pensionbox.in,,,"""Pensionbox"" (startup OR founder OR funding OR raises)"
+clevernav,CleverNav,clevernav.ai,,,"""CleverNav"" (startup OR founder OR funding OR raises)"
+xaults,Xaults,xaults.com,,,"""Xaults"" (startup OR founder OR funding OR raises)"
+bimakavach,BimaKavach,bimakavach.com,,,"""BimaKavach"" (startup OR founder OR funding OR raises)"
+finsall,Finsall,finsall.com,,,"""Finsall"" (startup OR founder OR funding OR raises)"
+nullpointer,Nullpointer,nullpointer.in,,,"""Nullpointer"" (startup OR founder OR funding OR raises)"

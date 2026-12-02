@@ -16,4 +16,5 @@ jobs:
       - name: Pull headlines from Google News RSS
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BUDGET_MINUTES: "6"      # ~150 companies a day, stalest first: each refreshed every ~week
         run: python fetchers/fetch_news.py

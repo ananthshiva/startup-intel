@@ -2,6 +2,11 @@
 
 Usage: SUPABASE_DB_URL=... GEMINI_API_KEY=... python fetchers/build_funding.py
 Re-run safe: previous funding claims for a company are superseded.
+
+Covers every tracked company with funding headlines, but only re-reads a
+company when it has a headline newer than its last check, so ~1,000 companies
+fit the Gemini free tier. Stops after MAX_COMPANIES (default 10) Gemini calls,
+at BUDGET_MINUTES (default 5), or when the free tier's quota is used up.
 """
 
 from __future__ import annotations
@@ -16,14 +21,34 @@ import psycopg
 sys.path.insert(0, str(Path(__file__).parent))
 from intel import gemini  # noqa: E402
 from intel.funding import SCHEMA, build_prompt, check_item, round_text  # noqa: E402
+from intel.refresh import Budget, mark  # noqa: E402
 
 FIELD = "funding_round"
 
 
 def main() -> int:
+    budget = Budget(float(os.environ.get("BUDGET_MINUTES") or 5))
+    cap = int(os.environ.get("MAX_COMPANIES") or 10)
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
-        companies = db.execute("select id, name from companies order by name").fetchall()
-        for company_id, name in companies:
+        try:
+            # Companies whose newest funding headline arrived after their last check.
+            companies = db.execute(
+                """select c.id, c.name from companies c
+                   join news_items n on n.company_id = c.id and not n.hidden
+                        and n.category in ('funding', 'financials', 'acquisition')
+                   left join refresh_log r on r.company_id = c.id and r.task = 'funding'
+                   group by c.id, c.name, r.checked_at
+                   having r.checked_at is null or max(n.retrieved_at) > r.checked_at
+                   order by r.checked_at nulls first, c.name""").fetchall()
+        except Exception as e:  # noqa: BLE001  (migration 0010 not applied yet)
+            db.rollback()
+            print(f"refresh_log unavailable, checking every company: {e}")
+            companies = db.execute("select id, name from companies order by name").fetchall()
+        print(f"{len(companies)} companies with new funding headlines")
+        for company_id, name in companies[:cap]:
+            if not budget.left():
+                print("time budget used; the next run carries on from here")
+                break
             news = db.execute(
                 """select title, url, outlet, published_at from news_items
                    where company_id = %s and not hidden and category in ('funding', 'financials', 'acquisition')
@@ -35,6 +60,9 @@ def main() -> int:
                 result = gemini.generate_json(build_prompt(name, [n[0] for n in news]), SCHEMA)
             except Exception as e:  # noqa: BLE001
                 print(f"FAIL {name}: {e}")
+                if gemini.quota_exhausted(e):
+                    print("Gemini quota used up for now; stopping")
+                    break
                 continue
             kept, rejected = [], []
             for item in result.get("items") or []:
@@ -61,6 +89,7 @@ def main() -> int:
                     """update claims set superseded_by = id
                        where company_id = %s and field = %s and superseded_by is null and not (id = any(%s))""",
                     (company_id, FIELD, new_ids))
+            mark(db, company_id, "funding", f"{len(kept)} rounds")
             print(f"ok   {name}: {len(news)} headlines, {len(kept)} rounds kept, {len(rejected)} rejected")
             for r in rejected[:5]:
                 print(f"       - {r}")
