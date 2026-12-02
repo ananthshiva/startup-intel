@@ -46,3 +46,12 @@ these scripts on a `claude/**` branch). It commits the CSVs to the branch it ran
 To add a source: write a parser in `sources.py` that returns rows of
 `name, website, city, sector, source, source_url`, add it to `collect()`, and add a test
 with a small HTML or JSON sample in `tests/test_discovery.py`.
+
+## On the site
+
+The site lists the companies in `data/companies.csv` (their jobs are synced daily and
+their briefs built weekly). `to_site.py` adds every startup in the list whose jobs the
+site can sync: a Greenhouse, Lever or Ashby board linked from its own site, or a guessed
+board whose postings name the company's domain (`verify_boards.py`, results in
+`data/board_checks.csv`). Everything else is written to `web/lib/directory.json` and
+shown on the `/startups` page with a link to the company's own careers page.

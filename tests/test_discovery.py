@@ -149,3 +149,32 @@ def test_tidy_name():
     assert finalize.tidy_name("biggies_burger", "biggiesburger.com", "") == "Biggies Burger"
     assert finalize.tidy_name("Boharr Fintech Pvt. Ltd", "boharr.com", "") == "Boharr Fintech"
     assert finalize.tidy_name("Zypp Electric", "zypp.app", "Zypp") == "Zypp Electric"
+
+
+import to_site  # noqa: E402
+
+
+def _listed(**kw):
+    base = {"name": "Acme", "website": "acme.in", "city": "Pune", "sector": "saas", "careers_url": "https://acme.in/careers",
+            "ats": "ashby", "slug": "acme", "board_url": "https://jobs.ashbyhq.com/acme", "api_confirmed": "yes",
+            "notes": "", "source": "Antler portfolio (India)"}
+    return {**base, **kw}
+
+
+def test_to_site_adds_only_trusted_boards():
+    site = [{"slug": "razorpay", "name": "Razorpay", "website": "razorpay.com", "ats": "greenhouse", "board": "razorpay"}]
+    listed = [
+        _listed(),                                                                         # linked from its site
+        _listed(name="Razorpay", website="razorpay.com", ats="greenhouse", slug="razorpay"),   # already on the site
+        _listed(name="Juno", website="juno.finance", slug="juno", notes="slug guess; board name 'Juno'"),
+        _listed(name="Clueso", website="clueso.io", slug="clueso", notes="slug guess; India"),
+        _listed(name="Butter", website="butter.money", slug="butter", notes="slug guess; India"),
+        _listed(name="Tiny", website="tiny.in", ats="keka", slug="tiny"),                   # board the site can't sync
+    ]
+    checks = {"juno.finance": "rejected", "clueso.io": "likely", "butter.money": "likely"}
+    got = to_site.new_rows(listed, site, checks)
+    assert [(r["slug"], r["board"]) for r in got] == [("acme", "acme"), ("clueso", "clueso")]
+    rest = to_site.directory(listed, site + got, checks)
+    assert [x["n"] for x in rest] == ["Butter", "Juno", "Tiny"]
+    juno = next(x for x in rest if x["n"] == "Juno")
+    assert juno["b"] == "" and juno["j"] == "https://acme.in/careers"   # its own careers page, not the other company's board
