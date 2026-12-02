@@ -2,7 +2,9 @@
 
 `data/startups_india.csv` lists 602 Indian startups (301 in Bengaluru), each with its
 website, city, sector, careers page and detected job board. It is a separate file so the
-fetchers that read `data/companies.csv` are unaffected.
+fetchers that read `data/companies.csv` are unaffected. Lesser-known startups found by
+[`discovery/`](../discovery/README.md) are added to the same file (their `source` column
+names where they were found); `finalize.py` keeps those rows when it is re-run.
 
 How it was built:
 

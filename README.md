@@ -20,6 +20,11 @@ Week 1: data coverage test. `coverage/probe_ats.py` checks how many of 100 Benga
 startups publish jobs on a public ATS board (Greenhouse, Lever, Ashby and others).
 Run it locally with `cd coverage && python probe_ats.py`, or from the Actions tab.
 
+`data/startups_india.csv` lists about 1,000 Indian startups with their website, careers page
+and job board: ~600 from public knowledge ([expansion/](expansion/README.md)) and ~400
+lesser-known ones found through Y Combinator's directory, Antler and early-stage fund
+portfolios ([discovery/](discovery/README.md)).
+
 ## Planned stack
 
 | Layer | Choice |
