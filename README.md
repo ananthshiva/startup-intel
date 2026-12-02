@@ -27,7 +27,7 @@ portfolios ([discovery/](discovery/README.md)).
 
 Every one of them has a company brief on the site, whether or not we can read its jobs.
 `discovery/to_site.py` puts them all in `data/companies.csv` (with a job board only where
-we can sync it). The daily fetchers work through them stalest first within small time
+we can sync it). A daily Vercel Cron ([web/app/api/cron/daily](web/app/api/cron/daily/route.ts)) starts the fetchers on GitHub Actions, since GitHub never ran this repository's own schedules. They work through them stalest first within small time
 budgets, recorded in the `refresh_log` table, so they fit GitHub Actions' and Gemini's free
 tiers: news, Wikidata and Wikipedia, and each homepage's own description need no AI; the
 fuller AI profile and funding rounds take about 15 and 10 Gemini calls a day.
