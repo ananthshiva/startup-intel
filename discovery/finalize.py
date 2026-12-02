@@ -29,8 +29,12 @@ FIELDS = ["name", "website", "city", "sector", "careers_url", "ats", "slug", "bo
           "api_confirmed", "open_jobs", "bengaluru_jobs", "schema_jobposting", "confidence",
           "source", "source_url", "notes"]
 
-# Manual review: website -> reason. Filled in after reading the probe results.
-DROP: dict[str, str] = {}
+# Manual review: website -> reason (public reporting).
+DROP: dict[str, str] = {
+    "zipdial.io": "acquired by Twitter in 2015",
+    "recko.io": "acquired by Stripe in 2021",
+    "perpule.com": "acquired by Amazon in 2021",
+}
 
 
 def decide(r: dict) -> tuple[dict | None, str]:
@@ -50,6 +54,9 @@ def decide(r: dict) -> tuple[dict | None, str]:
         else:
             return None, f"website did not answer the probe (HTTP {code or 'none'})"
     name = r["name"] or r.get("site_name") or ""
+    # 'zypp' or 'www.farmdidi.com' on the portfolio page, 'Zypp Electric' on the homepage.
+    if name and (name.islower() or name.startswith("www.")) and r.get("site_name"):
+        name = r["site_name"]
     if not name:
         name = site.split(".")[0].capitalize()
         notes = "; ".join(x for x in (notes, "name taken from the domain; check it") if x)
@@ -61,6 +68,10 @@ def decide(r: dict) -> tuple[dict | None, str]:
         notes = "; ".join(x for x in (notes, "city from the company's homepage") if x)
     if notes.startswith("slug guess;"):
         notes += "; check the board is this company's"
+    if not r.get("ats") and r.get("yc_jobs"):
+        r = {**r, "ats": "ycombinator", "board_url": r["yc_jobs"], "careers_url": r.get("careers_url") or r["yc_jobs"]}
+        notes = "; ".join(x for x in (notes.replace("site reachable; no careers page or job board found", "").strip("; "),
+                                       "hiring on Y Combinator's job board") if x)
     row = {**r, "name": name, "city": city, "notes": notes,
            "careers_url": re.sub(r":443(?=/|$)", "", r.get("careers_url") or "")}
     return {k: row.get(k, "") for k in FIELDS}, ""

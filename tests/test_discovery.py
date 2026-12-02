@@ -73,12 +73,15 @@ def test_merge_dedupes_and_skips_known():
     ]
     got = discover.merge(rows, sites={"known.in"}, names={"razorpay"})
     assert got == [{"name": "Convin", "website": "convin.ai", "city": "Bengaluru", "sector": "saas",
-                    "source": "A portfolio; B portfolio", "source_url": "u1 u2"}]
+                    "source": "A portfolio; B portfolio", "source_url": "u1 u2", "yc_jobs": ""}]
 
 
 def test_site_name():
     assert site_name('<meta property="og:site_name" content="Heyaway"><title>x</title>') == "Heyaway"
-    assert site_name("<title>Convin | Conversation intelligence</title>") == "Convin"
+    assert site_name("<title>Conversation intelligence | Convin</title>", "convin.ai") == "Convin"
+    assert site_name("<title>Online Bus Ticket Booking</title>", "yolobus.in") == ""
+    assert site_name("<title>Redirecting to Tzar Labs</title>", "epigeneres.com") == ""
+    assert site_name("<title>Home</title>", "fundfina.com") == ""
 
 
 def _probed(**kw):
@@ -99,3 +102,42 @@ def test_finalize_rules():
     assert yc and "not verified" in yc["notes"]
     named, _ = finalize.decide(_probed(name=""))
     assert named["name"] == "Acme Inc"
+    assert finalize.decide(_probed(name="acme"))[0]["name"] == "Acme Inc"
+    assert finalize.decide(_probed(website="recko.io"))[1] == "acquired by Stripe in 2021"
+    yc, _ = finalize.decide(_probed(yc_jobs="https://www.ycombinator.com/companies/acme/jobs", careers_url="", ats=""))
+    assert yc["ats"] == "ycombinator" and yc["careers_url"].endswith("/acme/jobs")
+
+
+FIRST_CHEQUE = """
+<div role="listitem" class="portfolio-item w-dyn-item"><a href="https://zipy.ai" target="_blank" class="portfolio-link w-inline-block">
+<div class="portfolio-wrapper"><img src="z.png" alt="" class="portfolio-logo"/><div class="portfolio-name">Zipy</div><div class="portfolio-tags">
+<div class="tag"><div class="tag-text">Fund 2</div></div><div class="tag white w-condition-invisible"><div class="tag-text">Acquired</div></div>
+<div class="tag white w-condition-invisible"><div class="tag-text">Exited</div></div><div class="tag white w-condition-invisible"><div class="tag-text">Closed</div></div></div></div></a></div>
+<div role="listitem" class="portfolio-item w-dyn-item"><a href="https://mauna.in" class="portfolio-link w-inline-block"><div class="portfolio-wrapper">
+<div class="portfolio-name">Mauna</div><div class="portfolio-tags"><div class="tag"><div class="tag-text">Fund 2</div></div>
+<div class="tag white w-condition-invisible"><div class="tag-text">Acquired</div></div><div class="tag white"><div class="tag-text">Closed</div></div></div></div></a></div>
+"""
+
+AXILOR = """<li> <a href="https://locofast.com/" target="new" class="box-link" data-tooltip="B2B cloud factory"> <div class="portbox"> <figure>
+<img src="locofast.jpg" class="img-fluid" alt="Locofast logo"> </figure> </div> <figcaption> <h3 class="h4">LOCOFAST*</h3> <h4 class="h5">Apparels</h4>
+</figcaption> </a> </li>"""
+
+HUDDLE = """<a href="https://boldcare.in/" class="single-portfolio-content-wrapper" target="_blank"> <div class="single-portfolio-name"> <h4>Bold Care</h4>
+<p class="portfolio-category">Consumer/D2C</p> <p class="portfolio-description">Men's health brand</p></div></a>"""
+
+
+def test_portfolio_names_and_closed_companies():
+    got = sources.parse_portfolio(FIRST_CHEQUE, "First Cheque", "https://www.firstcheque.vc/portfolio")
+    assert [(r["name"], r["website"]) for r in got] == [("Zipy", "zipy.ai")]   # Mauna is tagged Closed
+    got = sources.parse_portfolio(AXILOR, "Axilor", "https://www.axilor.com/portfolio")
+    assert got[0]["name"] == "Locofast"
+    got = sources.parse_portfolio(HUDDLE, "Huddle", "https://www.huddle.work/portfolio")
+    assert got[0]["name"] == "Bold Care"
+
+
+def test_yc_skips_nonprofits_and_strips_tracking():
+    yc = [{"name": "100x", "website": "https://100x.bot?utm_source=yc", "all_locations": "Bengaluru, KA, India",
+           "regions": ["India"], "status": "Active"},
+          {"name": "Charity", "website": "https://charity.org", "all_locations": "Pune, MH, India", "regions": ["India"],
+           "status": "Active", "nonprofit": True}]
+    assert [(r["name"], r["website"]) for r in sources.parse_yc(yc)] == [("100x", "100x.bot")]

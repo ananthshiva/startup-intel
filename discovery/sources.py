@@ -106,15 +106,17 @@ def parse_yc(companies: list[dict]) -> list[dict]:
     out = []
     for c in companies:
         india = "India" in (c.get("regions") or []) or "India" in (c.get("all_locations") or "")
-        site = usable_website(c.get("website") or "")
-        if not india or (c.get("status") or "").lower() != "active" or not site:
+        site = usable_website(urllib.parse.urlparse(c.get("website") or "").netloc or c.get("website") or "")
+        if not india or (c.get("status") or "").lower() != "active" or not site or c.get("nonprofit"):
             continue
         locs = [x.strip() for x in (c.get("all_locations") or "").split(";")]
         india_locs = [x for x in locs if "India" in x] or locs
         out.append({"name": c["name"].strip(), "website": site, "city": city_of(india_locs[0]),
                     "sector": YC_SECTOR.get(c.get("industry") or "", ""),
                     "source": f"Y Combinator ({c.get('batch') or 'batch unknown'})",
-                    "source_url": c.get("url") or "https://www.ycombinator.com/companies"})
+                    "source_url": c.get("url") or "https://www.ycombinator.com/companies",
+                    # YC's own job board, where the company posts its openings (when it says it's hiring).
+                    "yc_jobs": f"{c['url']}/jobs" if c.get("isHiring") and c.get("url") else ""})
     return out
 
 
@@ -147,43 +149,92 @@ def parse_antler(page: str) -> list[dict]:
 LINK = re.compile(r"<a\b([^>]*?\bhref\s*=\s*[\"'](https?://[^\"'\s>]+)[\"'][^>]*)>(.*?)</a>", re.S | re.I)
 
 
+INVISIBLE = re.compile(r'<(div|span|p)\b[^>]*class="[^"]*w-condition-invisible[^"]*"[^>]*>', re.I)
+EXITED = re.compile(r'class="[^"]*(?:exit|tag|status)[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*(acquired|exited|closed|shut ?down)\b', re.I)
+HEADING = re.compile(r'<(h[1-6])\b[^>]*>(.*?)</\1>|class="[^"]*\bname\b[^"]*"[^>]*>([^<]+)(?=<)', re.S | re.I)
+
+
+def _drop_invisible(page: str) -> str:
+    """Remove elements Webflow hides (class w-condition-invisible), nested tags included."""
+    out, pos = [], 0
+    for m in INVISIBLE.finditer(page):
+        if m.start() < pos:
+            continue
+        tag, depth, i = m.group(1), 1, m.end()
+        tags = re.compile(rf"<(/?){tag}\b[^>]*>", re.I)
+        while depth:
+            t = tags.search(page, i)
+            if not t:
+                i = len(page)
+                break
+            depth += -1 if t.group(1) else 1
+            i = t.end()
+        out.append(page[pos:m.start()])
+        pos = i
+    out.append(page[pos:])
+    return " ".join(out)
+
+
+def _clean(name: str) -> str:
+    return " ".join(htmllib.unescape(name).replace("*", " ").split()).strip(" -|")
+
+
+def _usable(name: str) -> bool:
+    return bool(name) and not GENERIC.match(name) and len(name) <= 40
+
+
 def _anchor_name(attrs: str, inner: str) -> str:
-    for pat in (r'aria-label\s*=\s*"([^"]+)"', r'title\s*=\s*"([^"]+)"'):
+    """Company name from a portfolio link: aria-label, title, a heading or name element, logo alt, or its text."""
+    for pat in (r'aria-label\s*=\s*"([^"]+)"', r'\btitle\s*=\s*"([^"]+)"'):
         m = re.search(pat, attrs, re.I)
-        if m and not GENERIC.match(m.group(1).strip()):
-            return htmllib.unescape(m.group(1)).strip()
-    t = _text(inner)
-    if t and not GENERIC.match(t) and len(t) <= 40:
-        return t
-    m = re.search(r'alt\s*=\s*"([^"]+)"', inner, re.I)
-    if m:
-        alt = re.sub(r"[\s_-]*(logo|image|icon)\s*$", "", htmllib.unescape(m.group(1)), flags=re.I).strip()
-        if alt and not GENERIC.match(alt) and len(alt) <= 40:
-            return alt
-    return ""
+        if m and _usable(_clean(m.group(1))):
+            return _clean(m.group(1))
+    alts = [re.sub(r"[\s_-]*(logo|image|icon)\s*$", "", _clean(a), flags=re.I)
+            for a in re.findall(r'alt\s*=\s*"([^"]*)"', inner, re.I)]
+    alts = [a for a in alts if _usable(a)]
+    for m in HEADING.finditer(inner):
+        h = _clean(_text(m.group(2) or m.group(3) or ""))
+        if _usable(h):
+            # 'LOCOFAST' in the heading, 'Locofast logo' on the image: prefer the image's casing.
+            same = [a for a in alts if a.lower() == h.lower()]
+            return same[0] if same and h.isupper() else h
+    if alts:
+        return alts[0]
+    t = _clean(_text(inner))
+    return t if _usable(t) else ""
 
 
 def parse_portfolio(page: str, fund: str, page_url: str) -> list[dict]:
     """Company homepages linked from a fund's portfolio page.
 
     Keeps only links to a site's homepage (no path), on another domain than the
-    fund's, and not a social, news or tooling site. The name comes from the link
-    (aria-label, title, text or logo alt); when the page gives none the probe
-    reads it from the company's own homepage."""
+    fund's, and not a social, news or tooling site. Skips companies the page tags
+    as acquired, exited or closed (Webflow hides the tags that don't apply, so
+    hidden elements are removed first). The name comes from the link; when the
+    page gives none the probe reads it from the company's own homepage."""
     own = base_domain(page_url)
+    page = _drop_invisible(page)
+    links = list(LINK.finditer(page))
     seen: dict[str, dict] = {}
-    for attrs, href, inner in LINK.findall(page):
+    exited: set[str] = set()
+    for i, m in enumerate(links):
+        attrs, href, inner = m.groups()
         u = urllib.parse.urlparse(htmllib.unescape(href))
         if u.path not in ("", "/") or "@" in u.netloc:
             continue
         site = usable_website(u.netloc)
         if not site or site == own or NOISE.search(site) or NOISE.search(u.netloc.lower()):
             continue
+        # The company's card: the link plus what follows it, up to the next link (bounded).
+        end = links[i + 1].start() if i + 1 < len(links) else len(page)
+        card = inner + page[m.end(): min(end, m.end() + 3000)]
+        if EXITED.search(card):
+            exited.add(site)
         name = _anchor_name(attrs, inner)
         row = seen.setdefault(site, {"name": "", "website": site, "city": "", "sector": "",
                                      "source": f"{fund} portfolio", "source_url": page_url})
         row["name"] = row["name"] or name
-    return list(seen.values())
+    return [r for s, r in seen.items() if s not in exited]
 
 
 def collect(log=print) -> list[dict]:

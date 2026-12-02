@@ -19,7 +19,7 @@ sys.path.insert(0, str(HERE))
 import sources  # noqa: E402
 from intel.requests import norm_name, usable_website  # noqa: E402
 
-FIELDS = ["name", "website", "city", "sector", "source", "source_url"]
+FIELDS = ["name", "website", "city", "sector", "source", "source_url", "yc_jobs"]
 
 
 def known() -> tuple[set[str], set[str]]:
@@ -47,8 +47,8 @@ def merge(rows: list[dict], sites: set[str], names: set[str]) -> list[dict]:
         if not cur:
             out[site] = dict(r)
             continue
-        for k in ("name", "city", "sector"):
-            cur[k] = cur[k] or r[k]
+        for k in ("name", "city", "sector", "yc_jobs"):
+            cur[k] = cur.get(k) or r.get(k, "")
         if r["source"] not in cur["source"].split("; "):
             cur["source"] += "; " + r["source"]
             cur["source_url"] += " " + r["source_url"]
