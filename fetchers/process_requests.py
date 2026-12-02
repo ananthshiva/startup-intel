@@ -41,6 +41,7 @@ from intel.requests import (FETCHABLE, base_domain, best_role, clean_name, fit_c
                             usable_website, yc_fit, yc_match)
 
 CSV = ROOT / "data/companies.csv"
+EXCLUDED = ROOT / "data/excluded.csv"   # companies reviewed by hand and turned away
 UA = "startup-intel/0.1 (open-source research project)"
 # Y Combinator's public company directory, as an open dataset (github.com/yc-oss/api).
 YC_URL = "https://yc-oss.github.io/api/companies/all.json"
@@ -121,6 +122,10 @@ def process(db, req) -> None:
             site = wikidata_website(name)
         except Exception as e:  # noqa: BLE001
             print(f"wikidata lookup failed for {name}: {e}")
+    # Reviewed by hand and turned away before?
+    for x in csv.DictReader(open(EXCLUDED, encoding="utf-8")):
+        if (site and base_domain(x["website"]) == site) or norm_name(x["name"]) == norm_name(name):
+            return finish(db, rid, "not_a_fit", note=x["reason"])
     # Already covered, by website or by name?
     for c in rows:
         if (site and base_domain(c["website"]) == site) or norm_name(c["name"]) == norm_name(name):
