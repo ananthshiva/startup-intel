@@ -26,16 +26,18 @@ export default async function Home() {
       {!problem && (
         <div className="stats">
           <div className="stat">
-            <strong>{items.length}</strong>
-            <span>companies</span>
+            <a href="/startups">
+              <strong>{(items.length + directory.length).toLocaleString("en-IN")}</strong>
+            </a>
+            <span>startups tracked</span>
+          </div>
+          <div className="stat">
+            <strong>{items.length.toLocaleString("en-IN")}</strong>
+            <span>with jobs synced daily</span>
           </div>
           <div className="stat">
             <strong>{roles.toLocaleString("en-IN")}</strong>
             <span>open roles</span>
-          </div>
-          <div className="stat">
-            <strong>Daily</strong>
-            <span>job boards re-checked</span>
           </div>
         </div>
       )}
