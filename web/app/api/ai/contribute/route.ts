@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "Missing result." }, { status: 400 });
   const id = crypto.randomUUID();
   try {
-    if (kind === "profile" && typeof slug === "string" && /^[a-z0-9-]{1,120}$/.test(slug))
+    if ((kind === "profile" || kind === "funding") && typeof slug === "string" && /^[a-z0-9-]{1,120}$/.test(slug))
       await fileContribution({ id, kind, company_slug: slug, job_id: null, model, result });
     else if (kind === "job_analysis" && Number.isSafeInteger(job_id) && (job_id as number) > 0)
       await fileContribution({ id, kind, company_slug: null, job_id: job_id as number, model, result });

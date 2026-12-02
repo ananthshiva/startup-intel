@@ -91,3 +91,48 @@ Rules:
 === JOB: ${title} ===
 ${description.slice(0, 12000)}`;
 }
+
+// Funding rounds from headlines: mirrors fetchers/intel/funding.py. The answer
+// has no free text to check (round, amount and investors must be in the
+// headline, and the shown value is built from a fixed template).
+const ROUNDS = ["Pre-seed", "Seed", "Pre-Series A", "Series A", "Series B", "Series C", "Series D", "Series E",
+  "Series F", "Series G", "Series H", "Debt", "Bridge", "Secondary", "Pre-IPO", "IPO", "Unspecified"];
+
+export const FUNDING_SCHEMA = {
+  type: "object",
+  properties: {
+    items: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          headline: { type: "integer" },
+          status: {
+            type: "string",
+            enum: ["raised", "in_talks", "ipo", "not_a_raise"],
+            description:
+              "raised = the company raised or announced a round; in_talks = reportedly in talks or planning; ipo = IPO filing, approval or listing; not_a_raise = anything else.",
+          },
+          round: { type: "string", enum: ROUNDS },
+          amount: { type: "string", description: "The amount exactly as written in the headline, or empty." },
+          investors: { type: "array", items: { type: "string" }, description: "Investor names exactly as written in the headline." },
+        },
+        required: ["headline", "status", "round", "amount", "investors"],
+      },
+    },
+  },
+  required: ["items"],
+};
+
+export function fundingPrompt(company: string, headlines: string[]): string {
+  const lines = headlines.map((h, i) => `${i}. ${h}`).join("\n");
+  return `Below are news headlines about ${company}. For each headline, classify it and
+extract only what the headline itself says. Do not use outside knowledge.
+
+- round: the round named in the headline; "Unspecified" if the headline doesn't name one.
+- amount: copy the money amount exactly as written, or "" if none.
+- investors: copy investor names exactly as written; [] if none. Do not include ${company} itself.
+- Only describe ${company}'s own fundraising. A headline about ${company} investing in someone else is not_a_raise.
+
+${lines}`;
+}

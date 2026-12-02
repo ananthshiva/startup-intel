@@ -57,6 +57,15 @@ export default async function RequestPage({ params }: Props) {
                 task={{ kind: "profile", slug: r.company_slug }}
                 label="Build the full profile"
                 autoStart={r.status === "added"}
+                reload={false}
+              />
+            )}
+            {r.company_slug && (
+              <BuildWithMyKey
+                task={{ kind: "funding", slug: r.company_slug }}
+                label="Read its funding news"
+                autoStart={r.status === "added"}
+                reload={false}
               />
             )}
             <p style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>

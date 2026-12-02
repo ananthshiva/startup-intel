@@ -115,3 +115,27 @@ def job_analysis(result: object, description: str) -> tuple[dict, int]:
         clean["experience"] = None
         rejected += 1
     return clean, rejected
+
+
+# A headline the visitor's model calls a raise must at least read like one.
+FUNDING_WORDS = re.compile(r"\b(rais\w*|fund\w*|round|series|seed|invest\w*|backed|secur\w*|bags?|nets?|closes?|"
+                           r"ipo|listing|valuation|in talks|capital|debt|crore|million|billion|\$|₹|rs\.?|inr|usd)",
+                           re.IGNORECASE)
+
+
+def funding_rows(result: object, news: list[tuple]) -> tuple[dict, list[tuple | None]]:
+    """Line up a visitor's funding result with our own headlines.
+
+    The browser numbered headlines from the list it was shown and sends their
+    URLs; each number is mapped back to the headline we hold for that URL (the
+    headline text, outlet and date always come from our database). Unknown
+    URLs map to nothing, so their items are dropped."""
+    if not isinstance(result, dict):
+        raise ClaimRejected("result is not an object")
+    by_url = {row[1]: row for row in news}
+    urls = result.get("urls") if isinstance(result.get("urls"), list) else []
+    rows = [by_url.get(u) if isinstance(u, str) else None for u in urls[:60]]
+    items = [i for i in _items(result.get("items"))[:60]
+             if isinstance(i.get("headline"), int) and 0 <= i["headline"] < len(rows)
+             and rows[i["headline"]] is not None and FUNDING_WORDS.search(rows[i["headline"]][0])]
+    return {"items": items}, rows

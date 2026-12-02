@@ -13,7 +13,7 @@ export default function OwnKeyField() {
     <>
       <input type="hidden" name="own_key" value="1" />
       <p className="muted small">
-        Your Gemini key will build the full profile from the next page, in this browser. <a href="/ai-key">Change</a>
+        Your Gemini key will build the full profile and read its funding news from the next page, in this browser. <a href="/ai-key">Change</a>
       </p>
     </>
   );

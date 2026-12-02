@@ -299,6 +299,11 @@ export default async function CompanyPage({ params }: Props) {
       </section>
 
       <FundingAndFounders claims={claims} openRoles={jobs.length} />
+      {company.id !== 0 &&
+        news.some((n) => ["funding", "financials", "acquisition"].includes(n.category)) &&
+        !claims.some((c) => c.field === "funding_round") && (
+          <BuildWithMyKey task={{ kind: "funding", slug: company.slug }} label="Read its funding news" />
+        )}
 
       <section id="news">
         <h2>Recent news</h2>
