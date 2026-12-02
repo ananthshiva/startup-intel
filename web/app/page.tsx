@@ -1,6 +1,7 @@
 import { listCompanies } from "@/lib/db";
 import { Legend } from "./Label";
 import { CompanyList } from "./CompanyList";
+import directory from "@/lib/directory.json";
 
 export const revalidate = 600;
 
@@ -41,6 +42,11 @@ export default async function Home() {
       <Legend />
       {problem && <p className="warn">Couldn&apos;t load companies from the database. {problem}</p>}
       <CompanyList companies={items} />
+      <p className="dir-link">
+        Looking for smaller or earlier-stage startups?{" "}
+        <a href="/startups">Browse {directory.length.toLocaleString("en-IN")} more Indian startups</a> with links to their
+        own careers pages.
+      </p>
     </>
   );
 }

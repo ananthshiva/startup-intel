@@ -1,7 +1,8 @@
 name: Discover startups
 # Finds Indian startups the list doesn't cover yet (Y Combinator's directory, Antler and
 # early-stage fund portfolios; see discovery/README.md), probes their own websites for a
-# careers page and job board, and commits the result to the branch it ran on.
+# careers page and job board, puts those with a job board the site can sync on the site
+# (data/companies.csv), lists the rest on /startups, and commits the result to the branch it ran on.
 on:
   workflow_dispatch:
   push:
@@ -73,8 +74,11 @@ jobs:
           print(len(rows), "rows")
           PY
           python discovery/finalize.py
+          python discovery/verify_boards.py
+          python discovery/to_site.py
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add discovery/candidates.csv discovery/results.csv discovery/rejected.csv data/startups_india.csv
+          git add discovery/candidates.csv discovery/results.csv discovery/rejected.csv data/startups_india.csv \
+            data/board_checks.csv data/companies.csv web/lib/directory.json
           git commit -m "Discovery: probe results and new startups" || echo "no changes"
           git push

@@ -6,7 +6,7 @@ belong to another company, so a guessed board is only trusted when its own
 postings mention the company's website (e.g. 'cruxlabs.xyz' or 'cruxlabs').
 
 Reads data/startups_india.csv, writes data/board_checks.csv:
-  website, ats, slug, verdict (confirmed | rejected | unreachable), evidence
+  website, ats, slug, verdict (confirmed | likely | rejected | unreachable), evidence
 
 Usage: python discovery/verify_boards.py
 """
@@ -59,7 +59,8 @@ def main() -> int:
             verdict, ev = "unreachable", ""
         else:
             ev = evidence(text, r["website"])
-            verdict = "confirmed" if ev else "rejected"
+            # The full domain is proof; the stem alone ('clueso') is only likely, as it may be a plain word.
+            verdict = "confirmed" if ev == r["website"].lower() else "likely" if ev else "rejected"
         out.append({"website": r["website"], "ats": r["ats"], "slug": r["slug"], "verdict": verdict, "evidence": ev})
         print(f"{r['name']:24} {r['ats']:10} {r['slug']:20} {verdict} {ev}", flush=True)
     with open(ROOT / "data/board_checks.csv", "w", newline="", encoding="utf-8") as f:

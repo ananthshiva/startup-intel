@@ -19,17 +19,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="site">
           <div className="wrap">
-            <a href="/" className="brand">
+            <a href="/" className="brand" aria-label="startup-intel home">
               <span className="brand-mark" aria-hidden>
                 si
               </span>
-              startup-intel
+              <span className="brand-text">startup-intel</span>
             </a>
             <span className="tag">Know the startup before you apply</span>
             <nav className="nav">
               <a href="/">Companies</a>
+              <a href="/startups">More startups</a>
               <a href="/resume">Your resume</a>
-              <a href="https://github.com/ananthshiva/startup-intel">GitHub</a>
+              <a className="nav-gh" href="https://github.com/ananthshiva/startup-intel">GitHub</a>
             </nav>
           </div>
         </header>
