@@ -101,8 +101,8 @@ def test_finalize_rules():
     yc, _ = finalize.decide(_probed(reachable="", notes="homepage not reachable (HTTP 403)", source="Y Combinator (Summer 2023)"))
     assert yc and "not verified" in yc["notes"]
     named, _ = finalize.decide(_probed(name=""))
-    assert named["name"] == "Acme Inc"
-    assert finalize.decide(_probed(name="acme"))[0]["name"] == "Acme Inc"
+    assert named["name"] == "Acme"
+    assert finalize.decide(_probed(name="acme", site_name="Acme Labs"))[0]["name"] == "Acme Labs"
     assert finalize.decide(_probed(website="recko.io"))[1] == "acquired by Stripe in 2021"
     yc, _ = finalize.decide(_probed(yc_jobs="https://www.ycombinator.com/companies/acme/jobs", careers_url="", ats=""))
     assert yc["ats"] == "ycombinator" and yc["careers_url"].endswith("/acme/jobs")
@@ -141,3 +141,11 @@ def test_yc_skips_nonprofits_and_strips_tracking():
           {"name": "Charity", "website": "https://charity.org", "all_locations": "Pune, MH, India", "regions": ["India"],
            "status": "Active", "nonprofit": True}]
     assert [(r["name"], r["website"]) for r in sources.parse_yc(yc)] == [("100x", "100x.bot")]
+
+
+def test_tidy_name():
+    assert finalize.tidy_name("www.farmdidi.com", "farmdidi.com", "www.farmdidi.com") == "Farmdidi"
+    assert finalize.tidy_name("www.farmdidi.com", "farmdidi.com", "FarmDidi") == "FarmDidi"
+    assert finalize.tidy_name("biggies_burger", "biggiesburger.com", "") == "Biggies Burger"
+    assert finalize.tidy_name("Boharr Fintech Pvt. Ltd", "boharr.com", "") == "Boharr Fintech"
+    assert finalize.tidy_name("Zypp Electric", "zypp.app", "Zypp") == "Zypp Electric"

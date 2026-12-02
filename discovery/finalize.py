@@ -36,6 +36,31 @@ DROP: dict[str, str] = {
     "perpule.com": "acquired by Amazon in 2021",
 }
 
+# Names the source page spells oddly (website -> name the company uses).
+RENAME = {
+    "digiicampus.com": "Digii",
+    "glip.gg": "Glip",
+    "urbanpiper.com": "UrbanPiper",
+    "trillbit.com": "Trillbit",
+    "llumo.ai": "LLUMO AI",
+    "biggiesburger.com": "Biggies Burger",
+}
+LEGAL = re.compile(r"[\s,]+(pvt\.?|private)\s*(ltd\.?|limited)\.?$|[\s,]+(inc|llp|ltd)\.?$", re.I)
+
+
+def tidy_name(name: str, site: str, site_name: str) -> str:
+    if site in RENAME:
+        return RENAME[site]
+    def domainish(n: str) -> bool:
+        return n.lower().removeprefix("www.") == site or "_" in n
+
+    if name and (name.islower() or domainish(name)) and site_name and not domainish(site_name):
+        name = site_name     # 'zypp' on the portfolio page, 'Zypp Electric' on the homepage
+    elif domainish(name):
+        stem = site.split(".")[0] if name.lower().removeprefix("www.") == site else name
+        name = stem.replace("_", " ").title()   # 'www.farmdidi.com' -> 'Farmdidi'
+    return LEGAL.sub("", name).strip()
+
 
 def decide(r: dict) -> tuple[dict | None, str]:
     """(row for startups_india.csv, '') or (None, why it was turned away)."""
@@ -53,10 +78,7 @@ def decide(r: dict) -> tuple[dict | None, str]:
             notes = "site blocks automated checks; website from Y Combinator's directory, not verified"
         else:
             return None, f"website did not answer the probe (HTTP {code or 'none'})"
-    name = r["name"] or r.get("site_name") or ""
-    # 'zypp' or 'www.farmdidi.com' on the portfolio page, 'Zypp Electric' on the homepage.
-    if name and (name.islower() or name.startswith("www.")) and r.get("site_name"):
-        name = r["site_name"]
+    name = tidy_name(r["name"] or r.get("site_name") or "", site, r.get("site_name") or "")
     if not name:
         name = site.split(".")[0].capitalize()
         notes = "; ".join(x for x in (notes, "name taken from the domain; check it") if x)
