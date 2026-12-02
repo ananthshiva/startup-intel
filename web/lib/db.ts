@@ -202,7 +202,7 @@ async function dispatch(workflow: string): Promise<boolean> {
 // fetchers/accept_contributions.py checks it before anything is published.
 
 export type ContributionStatus = {
-  kind: "profile" | "job_analysis";
+  kind: "profile" | "job_analysis" | "funding";
   company_slug: string | null;
   job_id: number | null;
   status: "pending" | "accepted" | "rejected" | "skipped";
@@ -213,7 +213,7 @@ export type ContributionStatus = {
 
 export async function fileContribution(c: {
   id: string;
-  kind: "profile" | "job_analysis";
+  kind: "profile" | "job_analysis" | "funding";
   company_slug: string | null;
   job_id: number | null;
   model: string;

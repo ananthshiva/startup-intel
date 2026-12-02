@@ -9,6 +9,9 @@ For each pending contribution, oldest first:
                 Skipped if the company already got an AI profile in the last week.
   job_analysis  check against the posting text in our database, the same way.
                 Skipped if the posting's current text is already analysed.
+  funding       check against the funding headlines in our database, with
+                the same amount, round and investor checks as our own run.
+                Skipped if no headline is newer than the last funding check.
 Only the newest pending contribution per company or job is used; older ones
 are skipped, so a flood of submissions for one target costs one check.
 """
@@ -23,6 +26,7 @@ import psycopg
 
 sys.path.insert(0, str(Path(__file__).parent))
 from analyse_jobs import store_analysis  # noqa: E402
+from build_funding import check_items, funding_news, store_funding  # noqa: E402
 from build_profiles import store_profile  # noqa: E402
 from intel import contributions  # noqa: E402
 from intel.claims import ClaimRejected  # noqa: E402
@@ -81,6 +85,34 @@ def do_job(db, cid, job_id: int, model: str, result) -> None:
     finish(db, cid, "accepted", len(clean["skills"]) + len(clean["responsibilities"]), rejected)
 
 
+def do_funding(db, cid, slug: str, model: str, result) -> None:
+    row = db.execute("select id from companies where slug = %s", (slug,)).fetchone()
+    if not row:
+        return finish(db, cid, "rejected", note="Not a company we cover.")
+    company_id = row[0]
+    news = funding_news(db, company_id)
+    if not news:
+        return finish(db, cid, "rejected", note="We hold no funding headlines for this company.")
+    last = db.execute("select checked_at from refresh_log where company_id = %s and task = 'funding'",
+                      (company_id,)).fetchone()
+    newest = db.execute("""select max(retrieved_at) from news_items where company_id = %s and not hidden
+                           and category in ('funding', 'financials', 'acquisition')""", (company_id,)).fetchone()[0]
+    if last and newest and last[0] >= newest:
+        return finish(db, cid, "skipped", note="Its funding headlines were already read.")
+    try:
+        lined_up, rows = contributions.funding_rows(result, news)
+    except ClaimRejected as e:
+        return finish(db, cid, "rejected", note=str(e))
+    kept, rejected = check_items(lined_up, rows)
+    store_funding(db, company_id, kept, f"llm:{model}:{contributions.VISITOR}+headline")
+    finish(db, cid, "accepted", len(kept), len(rejected) + len(_items(result)) - len(lined_up["items"]))
+
+
+def _items(result) -> list:
+    items = result.get("items") if isinstance(result, dict) else None
+    return items if isinstance(items, list) else []
+
+
 def main(limit: int = 30) -> int:
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
         # Older duplicates for the same target are superseded by the newest one.
@@ -101,6 +133,8 @@ def main(limit: int = 30) -> int:
                     finish(db, cid, "rejected", note="Unknown model name.")
                 elif kind == "profile":
                     do_profile(db, cid, slug, model, result)
+                elif kind == "funding":
+                    do_funding(db, cid, slug, model, result)
                 else:
                     do_job(db, cid, job_id, model, result)
             except Exception as e:  # noqa: BLE001

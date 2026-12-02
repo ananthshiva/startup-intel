@@ -13,6 +13,6 @@ export function hasRecentAiProfile(claims: Claim[], days = 7): boolean {
 
 /** "gemini-2.5-flash", and whether a visitor's own key ran it, from an extraction method or model name. */
 export function describeModel(method: string): { model: string; visitor: boolean } {
-  const visitor = method.endsWith(":visitor-key");
-  return { model: method.replace(/^llm:/, "").replace(/:visitor-key$/, ""), visitor };
+  const m = method.replace(/\+headline$/, "");
+  return { model: m.replace(/^llm:/, "").replace(/:visitor-key$/, ""), visitor: m.endsWith(":visitor-key") };
 }

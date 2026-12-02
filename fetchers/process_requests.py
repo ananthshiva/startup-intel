@@ -166,11 +166,12 @@ def process(db, req) -> None:
 
     # The brief first, so the request page can link to it as soon as possible.
     # When the requester brought their own Gemini key, their browser builds the
-    # AI profile from the request page (see accept_contributions.py), so ours
-    # only adds the homepage's own description and spends no Gemini quota on it.
+    # AI profile and funding rounds from the request page (see
+    # accept_contributions.py), so ours only adds the homepage's own
+    # description and spends no Gemini quota on this company.
     ai = bool(os.environ.get("GEMINI_API_KEY"))
     profile = (lambda slugs: build_profiles.main(slugs, ai=False)) if own_key or not ai else build_profiles.main
-    for step in (fetch_wikidata.main, fetch_news.main, profile, *((build_funding.main,) if ai else ())):
+    for step in (fetch_wikidata.main, fetch_news.main, profile, *((build_funding.main,) if ai and not own_key else ())):
         try:
             step([slug])
         except Exception as e:  # noqa: BLE001  one missing section shouldn't stop the rest

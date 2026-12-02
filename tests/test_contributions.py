@@ -63,3 +63,20 @@ def test_job_analysis_text_must_use_posting_words():
 def test_model_names():
     assert valid_model("gemini-2.5-flash-lite")
     assert not valid_model("gpt-4o") and not valid_model("gemini-2.5'; drop table") and not valid_model(None)
+
+
+def test_funding_rows_use_our_headlines_only():
+    import sys as _s
+    _s.path.insert(0, str(Path(__file__).resolve().parents[1] / "fetchers"))
+    from intel.contributions import funding_rows
+    from intel.funding import check_item
+    news = [("Acme raises $5 million in Series A led by Accel", "https://n/1", "ET", None),
+            ("Acme opens new office in Pune", "https://n/2", "Mint", None)]
+    result = {"urls": ["https://n/2", "https://n/1", "https://evil/3"],
+              "items": [{"headline": 1, "status": "raised", "round": "Series A", "amount": "$5 million", "investors": ["Accel"]},
+                        {"headline": 0, "status": "raised", "round": "Unspecified", "amount": "", "investors": []},   # office news
+                        {"headline": 2, "status": "raised", "round": "Seed", "amount": "", "investors": []}]}       # unknown URL
+    lined, rows = funding_rows(result, news)
+    assert [i["headline"] for i in lined["items"]] == [1]
+    clean, _ = check_item(lined["items"][0], rows[1][0])
+    assert clean["amount"] == "$5 million" and clean["investors"] == ["Accel"]

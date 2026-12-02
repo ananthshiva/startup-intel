@@ -4,6 +4,7 @@
 
 import type { Claim } from "@/lib/db";
 import { Label } from "../../Label";
+import { describeModel } from "@/lib/ai-profile";
 
 const fmt = (s: string | null | undefined) =>
   s ? new Date(s).toLocaleDateString("en-IN", { month: "short", year: "numeric" }) : null;
@@ -22,6 +23,9 @@ function Src({ c }: { c: Claim }) {
       <a href={c.sources.url} rel="nofollow noopener" target="_blank">
         {c.sources.url}
       </a>
+      {describeModel(c.extraction_method).visitor && (
+        <div className="small">Read with a visitor&apos;s own Gemini key; checked against the headline.</div>
+      )}
     </details>
   );
 }
