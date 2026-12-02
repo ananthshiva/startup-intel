@@ -139,12 +139,20 @@ export type RequestStatus = {
   processed_at: string | null;
 };
 
-export async function fileRequest(r: { id: string; company_name: string; website: string | null; role_title: string | null; posting_url: string | null }) {
+export async function fileRequest(r: {
+  id: string;
+  company_name: string;
+  website: string | null;
+  role_title: string | null;
+  posting_url: string | null;
+  own_key: boolean;
+}) {
   if (configProblem) throw new Error(configProblem);
   const res = await fetch(`${URL}/rest/v1/company_requests`, {
     method: "POST",
     headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify(r),
+    // own_key is sent only when true, so filing works before migration 0011 is applied.
+    body: JSON.stringify(r.own_key ? r : { ...r, own_key: undefined }),
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
@@ -168,12 +176,14 @@ export async function getRequest(id: string): Promise<RequestStatus | null> {
 // waiting for its hourly run. Needs GITHUB_DISPATCH_TOKEN on the server: a
 // fine-grained token for this repository with "Actions: read and write".
 // Without it, requests are still picked up by the hourly run.
-export async function startProcessing(): Promise<boolean> {
+export const startProcessing = () => dispatch("process-requests.yml");
+
+async function dispatch(workflow: string): Promise<boolean> {
   const token = process.env.GITHUB_DISPATCH_TOKEN?.trim();
   const repo = process.env.GITHUB_REPOSITORY?.trim() || "ananthshiva/startup-intel";
   if (!token) return false;
   try {
-    const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/process-requests.yml/dispatches`, {
+    const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
       body: JSON.stringify({ ref: "main" }),
@@ -185,4 +195,51 @@ export async function startProcessing(): Promise<boolean> {
     console.error("Workflow dispatch failed", e);
     return false;
   }
+}
+
+// ---- AI results made with a visitor's own Gemini key ---------------------
+// The anon key may insert one and read its status back by id, nothing else.
+// fetchers/accept_contributions.py checks it before anything is published.
+
+export type ContributionStatus = {
+  kind: "profile" | "job_analysis" | "funding";
+  company_slug: string | null;
+  job_id: number | null;
+  status: "pending" | "accepted" | "rejected" | "skipped";
+  kept: number | null;
+  rejected: number | null;
+  note: string | null;
+};
+
+export async function fileContribution(c: {
+  id: string;
+  kind: "profile" | "job_analysis" | "funding";
+  company_slug: string | null;
+  job_id: number | null;
+  model: string;
+  result: unknown;
+}) {
+  if (configProblem) throw new Error(configProblem);
+  const res = await fetch(`${URL}/rest/v1/ai_contributions`, {
+    method: "POST",
+    headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(c),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  await dispatch("accept-contributions.yml");
+}
+
+export async function getContribution(id: string): Promise<ContributionStatus | null> {
+  if (configProblem) throw new Error(configProblem);
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  const res = await fetch(`${URL}/rest/v1/rpc/contribution_status`, {
+    method: "POST",
+    headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ contribution_id: id }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const rows: ContributionStatus[] = await res.json();
+  return rows[0] ?? null;
 }

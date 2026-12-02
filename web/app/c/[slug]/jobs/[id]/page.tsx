@@ -4,6 +4,8 @@ import { getJob } from "@/lib/db";
 import { Label } from "../../../../Label";
 import { highlights, resumeTips } from "./advice";
 import ResumeMatch from "./ResumeMatch";
+import BuildWithMyKey from "../../../../BuildWithMyKey";
+import { describeModel } from "@/lib/ai-profile";
 
 export const revalidate = 600;
 
@@ -48,7 +50,21 @@ export default async function JobPage({ params }: Props) {
       )}
 
       {!a ? (
-        <p className="muted">This posting hasn&apos;t been analysed yet. New postings are analysed each morning.</p>
+        <section>
+          <p className="muted">This posting hasn&apos;t been analysed yet. New postings are analysed each morning.</p>
+          {!job.closed_at && job.description_text && (
+            <BuildWithMyKey
+              task={{
+                kind: "job_analysis",
+                jobId: job.id,
+                title: job.title,
+                description: job.description_text,
+                page: `/c/${company.slug}/jobs/${job.id}`,
+              }}
+              label="Analyse it"
+            />
+          )}
+        </section>
       ) : (
         <>
           <section>
@@ -98,7 +114,9 @@ export default async function JobPage({ params }: Props) {
               </>
             )}
             <p className="muted small">
-              <Label label="verified" /> Taken from the posting. Tap a skill to see the exact words it came from.
+              <Label label="verified" /> Taken from the posting by {describeModel(a.model).model}
+              {describeModel(a.model).visitor ? ", run with a visitor's own Gemini key" : ""}. Tap a skill to see the
+              exact words it came from.
             </p>
           </section>
 

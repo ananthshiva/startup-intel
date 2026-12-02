@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { fileRequest, getCompany, listCompanies, startProcessing } from "@/lib/db";
 import { baseDomain, findCompany, titleScore } from "@/lib/lookup";
 import { clientIp, hit } from "@/lib/ratelimit";
+import OwnKeyField from "./OwnKeyField";
 
 export const metadata: Metadata = { title: "Add a company" };
 export const dynamic = "force-dynamic";
@@ -33,9 +34,10 @@ async function submit(form: FormData) {
       website: website || null,
       role_title: title || null,
       posting_url: /^https?:\/\//.test(url) ? url : null,
+      own_key: form.get("own_key") === "1",
     });
   } catch (e) {
-    // The database caps new requests per hour (migration 0011).
+    // The database caps new requests per hour (migration 0013).
     if (e instanceof Error && e.message.includes("Too many company requests")) redirect("/add?error=busy");
     throw e;
   }
@@ -88,6 +90,7 @@ export default async function AddPage({ searchParams }: Props) {
             <input name="title" defaultValue={title} maxLength={200} />
           </label>
           <input type="hidden" name="url" value={url} />
+          <OwnKeyField />
           <button type="submit" className="button">Add to startup-intel</button>
         </form>
       </section>

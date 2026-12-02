@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import KeySettings from "./KeySettings";
+
+export const metadata: Metadata = { title: "Your Gemini key" };
+
+export default function AiKeyPage() {
+  return (
+    <article>
+      <h1>Use your own Gemini key</h1>
+      <p className="lead">
+        startup-intel runs on Gemini&apos;s free tier, which covers only about 15 full company profiles a day. With your
+        own free key, companies you add and roles you open get their AI work done straight away, on your quota.
+      </p>
+      <section>
+        <h2>Your key stays in this browser</h2>
+        <ul className="bullets">
+          <li>It is kept in this browser only, like your resume, and you can remove it at any time.</li>
+          <li>It is sent only to Google&apos;s Gemini API, directly from this page. It never reaches our server or logs.</li>
+          <li>
+            We receive only Gemini&apos;s answer. Before anything is published, we fetch the source ourselves and keep
+            only items whose quote is in it and whose words are the source&apos;s own. Results show they came from a
+            visitor&apos;s key.
+          </li>
+          <li>It is used only when you press a &ldquo;with your Gemini key&rdquo; button, or when you add a company.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Your key</h2>
+        <p className="muted small">
+          Get one free at{" "}
+          <a href="https://aistudio.google.com/apikey" rel="noopener" target="_blank">
+            Google AI Studio ↗
+          </a>
+          . A key from a Google project without billing turned on can&apos;t be charged: when its free quota runs out,
+          requests simply stop until the next day. On the free tier Google may use what you send to improve its models;
+          here that is only public company pages and job postings, never your resume.
+        </p>
+        <KeySettings />
+      </section>
+    </article>
+  );
+}

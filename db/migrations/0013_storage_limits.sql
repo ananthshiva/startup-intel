@@ -6,17 +6,21 @@
 --    analysis stay, so old links and the job page keep working. If the role
 --    reappears on the board, the next sync writes the text back.
 --    fetchers/fetch_jobs.py calls it at the end of each daily run.
--- 2. Finished "add a company" requests are deleted after 90 days.
--- 3. The anon key is public, so anyone can insert company requests straight
---    into Supabase, past the website's own limit. A trigger caps new requests
---    at 100 an hour across everyone; more than that is a flood, not readers.
+-- 2. Finished "add a company" requests are deleted after 90 days, and
+--    processed AI contributions (up to 100 KB each) after 30 days: what passed
+--    the checks already lives in claims or job_analyses.
+-- 3. The anon key is public, so anyone can insert company requests and AI
+--    contributions straight into Supabase, past the website's own limits.
+--    Triggers cap each at 100 new rows an hour across everyone; more than
+--    that is a flood, not readers.
 
 create or replace function prune_closed_jobs(keep_days integer default 30)
-returns table (descriptions_cleared bigint, requests_deleted bigint)
+returns table (descriptions_cleared bigint, requests_deleted bigint, contributions_deleted bigint)
 language plpgsql security definer set search_path = public as $$
 declare
   cleared bigint;
   deleted bigint;
+  contribs bigint;
 begin
   update jobs set description_text = null
    where closed_at < now() - make_interval(days => keep_days)
@@ -27,7 +31,11 @@ begin
    where status <> 'pending' and processed_at < now() - interval '90 days';
   get diagnostics deleted = row_count;
 
-  return query select cleared, deleted;
+  delete from ai_contributions
+   where status <> 'pending' and processed_at < now() - interval '30 days';
+  get diagnostics contribs = row_count;
+
+  return query select cleared, deleted, contribs;
 end
 $$;
 revoke all on function prune_closed_jobs(integer) from public, anon, authenticated;
@@ -50,3 +58,22 @@ drop trigger if exists company_requests_rate_limit on company_requests;
 create trigger company_requests_rate_limit
   before insert on company_requests
   for each row execute function limit_company_requests();
+
+create index if not exists ai_contributions_created on ai_contributions (created_at);
+
+create or replace function limit_ai_contributions()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if (select count(*) from ai_contributions where created_at > now() - interval '1 hour') >= 100 then
+    raise exception 'Too many AI results in the last hour. Please try again later.'
+      using errcode = 'P0001';
+  end if;
+  return new;
+end
+$$;
+
+drop trigger if exists ai_contributions_rate_limit on ai_contributions;
+create trigger ai_contributions_rate_limit
+  before insert on ai_contributions
+  for each row execute function limit_ai_contributions();

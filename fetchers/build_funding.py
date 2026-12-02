@@ -26,6 +26,49 @@ from intel.refresh import Budget, mark  # noqa: E402
 FIELD = "funding_round"
 
 
+def funding_news(db, company_id: int) -> list[tuple]:
+    """(title, url, outlet, published_at) of the company's funding-related headlines, newest first."""
+    return db.execute(
+        """select title, url, outlet, published_at from news_items
+           where company_id = %s and not hidden and category in ('funding', 'financials', 'acquisition')
+           order by published_at desc nulls last limit 60""", (company_id,)).fetchall()
+
+
+def check_items(result, news: list[tuple]) -> tuple[list, list[str]]:
+    """Checked rounds as (round, news row), and the reasons others were dropped."""
+    kept, rejected = [], []
+    for item in (result.get("items") if isinstance(result, dict) else None) or []:
+        i = item.get("headline") if isinstance(item, dict) else None
+        if not isinstance(i, int) or not 0 <= i < len(news):
+            continue
+        clean, why = check_item(item, news[i][0])
+        if clean:
+            kept.append((clean, news[i]))
+        elif why:
+            rejected.append(f"{news[i][0][:70]!r}: {why}")
+    return kept, rejected
+
+
+def store_funding(db, company_id: int, kept: list, method: str) -> None:
+    """Save checked rounds as Reported claims, superseding the company's earlier ones, and note the check."""
+    with db.transaction():
+        new_ids = []
+        for r, (title, url, outlet, published) in kept:
+            sid = db.execute(
+                """insert into sources (url, source_name, published_at, retrieved_at) values (%s, %s, %s, now())
+                   on conflict (url) do update set retrieved_at = now(), published_at = excluded.published_at
+                   returning id""", (url, outlet or "News", published.date() if published else None)).fetchone()[0]
+            new_ids.append(db.execute(
+                """insert into claims (company_id, field, value, label, source_id, quote, extraction_method, stale_after)
+                   values (%s, %s, %s, 'reported', %s, %s, %s, now() + interval '183 days') returning id""",
+                (company_id, FIELD, round_text(r), sid, title, method)).fetchone()[0])
+        db.execute(
+            """update claims set superseded_by = id
+               where company_id = %s and field = %s and superseded_by is null and not (id = any(%s))""",
+            (company_id, FIELD, new_ids))
+    mark(db, company_id, "funding", f"{len(kept)} rounds")
+
+
 def due_companies(db) -> list[tuple[int, str]]:
     """Companies whose newest funding headline arrived after their last check."""
     try:
@@ -55,10 +98,7 @@ def main(only: list[str] | None = None) -> int:
             if not budget.left():
                 print("time budget used; the next run carries on from here")
                 break
-            news = db.execute(
-                """select title, url, outlet, published_at from news_items
-                   where company_id = %s and not hidden and category in ('funding', 'financials', 'acquisition')
-                   order by published_at desc nulls last limit 60""", (company_id,)).fetchall()
+            news = funding_news(db, company_id)
             if not news:
                 print(f"skip {name}: no funding headlines")
                 continue
@@ -70,32 +110,8 @@ def main(only: list[str] | None = None) -> int:
                     print("Gemini quota used up for now; stopping")
                     break
                 continue
-            kept, rejected = [], []
-            for item in result.get("items") or []:
-                i = item.get("headline")
-                if not isinstance(i, int) or not 0 <= i < len(news):
-                    continue
-                clean, why = check_item(item, news[i][0])
-                if clean:
-                    kept.append((clean, news[i]))
-                elif why:
-                    rejected.append(f"{news[i][0][:70]!r}: {why}")
-            with db.transaction():
-                new_ids = []
-                for r, (title, url, outlet, published) in kept:
-                    sid = db.execute(
-                        """insert into sources (url, source_name, published_at, retrieved_at) values (%s, %s, %s, now())
-                           on conflict (url) do update set retrieved_at = now(), published_at = excluded.published_at
-                           returning id""", (url, outlet or "News", published.date() if published else None)).fetchone()[0]
-                    new_ids.append(db.execute(
-                        """insert into claims (company_id, field, value, label, source_id, quote, extraction_method, stale_after)
-                           values (%s, %s, %s, 'reported', %s, %s, %s, now() + interval '183 days') returning id""",
-                        (company_id, FIELD, round_text(r), sid, title, f"llm:{gemini.MODEL}+headline")).fetchone()[0])
-                db.execute(
-                    """update claims set superseded_by = id
-                       where company_id = %s and field = %s and superseded_by is null and not (id = any(%s))""",
-                    (company_id, FIELD, new_ids))
-            mark(db, company_id, "funding", f"{len(kept)} rounds")
+            kept, rejected = check_items(result, news)
+            store_funding(db, company_id, kept, f"llm:{gemini.MODEL}+headline")
             print(f"ok   {name}: {len(news)} headlines, {len(kept)} rounds kept, {len(rejected)} rejected")
             for r in rejected[:5]:
                 print(f"       - {r}")

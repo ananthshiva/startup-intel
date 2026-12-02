@@ -77,11 +77,12 @@ def main(only: list[str] | None = None) -> int:
                     (board_id, [j.external_id for j in jobs])).rowcount
             print(f"ok   {c['name']}: {len(jobs)} open, {closed} closed since last run")
         try:
-            cleared, deleted = db.execute("select * from prune_closed_jobs(%s)", (KEEP_CLOSED_DAYS,)).fetchone()
+            cleared, deleted, contribs = db.execute(
+                "select * from prune_closed_jobs(%s)", (KEEP_CLOSED_DAYS,)).fetchone()
             db.commit()
             print(f"cleanup: cleared the posting text of {cleared} jobs closed over {KEEP_CLOSED_DAYS} days ago; "
-                  f"deleted {deleted} old company requests")
-        except psycopg.Error as e:  # e.g. migration 0011 not applied yet; the job sync above still counts
+                  f"deleted {deleted} old company requests and {contribs} processed AI results")
+        except psycopg.Error as e:  # e.g. migration 0013 not applied yet; the job sync above still counts
             db.rollback()
             print(f"cleanup skipped: {e}")
     return 1 if companies and failures == len(companies) else 0
