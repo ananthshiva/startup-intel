@@ -30,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/">Startups</a>
               <a href="/startups">By city</a>
               <a href="/resume">Your resume</a>
+              <a href="/ai-key">AI key</a>
               <a className="nav-gh" href="https://github.com/ananthshiva/startup-intel">GitHub</a>
             </nav>
           </div>

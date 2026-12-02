@@ -1,0 +1,20 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { loadKey } from "@/lib/gemini";
+
+// Tells the processor that this browser will build the AI profile with its own
+// Gemini key, so ours isn't spent on it. Only the fact is sent, never the key.
+export default function OwnKeyField() {
+  const [has, setHas] = useState(false);
+  useEffect(() => setHas(Boolean(loadKey())), []);
+  if (!has) return null;
+  return (
+    <>
+      <input type="hidden" name="own_key" value="1" />
+      <p className="muted small">
+        Your Gemini key will build the full profile from the next page, in this browser. <a href="/ai-key">Change</a>
+      </p>
+    </>
+  );
+}

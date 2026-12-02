@@ -21,6 +21,19 @@ from intel.jobmatch import SCHEMA, build_prompt, check_analysis, description_has
 BATCH = 5
 
 
+def store_analysis(db, job_id: int, desc: str, clean: dict, rejected: int, model: str) -> None:
+    db.execute(
+        """insert into job_analyses (job_id, description_hash, skills, experience, responsibilities, rejected, model)
+           values (%s,%s,%s,%s,%s,%s,%s)
+           on conflict (job_id) do update set description_hash = excluded.description_hash,
+             skills = excluded.skills, experience = excluded.experience,
+             responsibilities = excluded.responsibilities, rejected = excluded.rejected,
+             model = excluded.model, analysed_at = now()""",
+        (job_id, description_hash(desc), Jsonb(clean["skills"]),
+         Jsonb(clean["experience"]) if clean["experience"] else None,
+         Jsonb(clean["responsibilities"]), rejected, model))
+
+
 def main(max_jobs: int) -> int:
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
         rows = db.execute(
@@ -49,16 +62,7 @@ def main(max_jobs: int) -> int:
                         print(f"  missing analysis for {title!r}")
                         continue
                     clean, rejected = check_analysis(raw, desc)
-                    db.execute(
-                        """insert into job_analyses (job_id, description_hash, skills, experience, responsibilities, rejected, model)
-                           values (%s,%s,%s,%s,%s,%s,%s)
-                           on conflict (job_id) do update set description_hash = excluded.description_hash,
-                             skills = excluded.skills, experience = excluded.experience,
-                             responsibilities = excluded.responsibilities, rejected = excluded.rejected,
-                             model = excluded.model, analysed_at = now()""",
-                        (job_id, description_hash(desc), Jsonb(clean["skills"]),
-                         Jsonb(clean["experience"]) if clean["experience"] else None,
-                         Jsonb(clean["responsibilities"]), rejected, gemini.MODEL))
+                    store_analysis(db, job_id, desc, clean, rejected, gemini.MODEL)
                     done += 1
                     print(f"  ok {title[:60]!r}: {len(clean['skills'])} skills, {rejected} rejected")
             time.sleep(6)

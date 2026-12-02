@@ -51,6 +51,17 @@ def save(db, company_id: int, claims, pages_by_url: dict[str, str]) -> None:
             (new_ids, company_id, list(FIELDS), new_ids))
 
 
+def store_profile(db, company_id: int, kept, pages: list[tuple[str, str]]) -> int:
+    """Save checked profile claims and note the run. Returns the number of facts kept."""
+    # Keep the homepage's own description rather than replace it with "unavailable".
+    if db.execute("""select 1 from claims where company_id = %s and field = 'what_it_sells' and superseded_by is null
+                     and extraction_method = 'meta-description'""", (company_id,)).fetchone():
+        kept = [k for k in kept if not (k.field == "what_it_sells" and k.label == "unavailable")]
+    save(db, company_id, kept, dict(pages))
+    mark(db, company_id, "profile", "ok")
+    return sum(1 for k in kept if k.label != "unavailable")
+
+
 def ai_profile(db, c: dict, company_id: int) -> str:
     """Full profile from the company's pages via Gemini. Returns 'quota' when the free tier is used up."""
     try:
@@ -74,13 +85,7 @@ def ai_profile(db, c: dict, company_id: int) -> str:
     kept, rejected = [], []
     for claim, reason in to_claims(c["slug"], pages, result, gemini.MODEL, c["name"]):
         (kept.append(claim) if claim else rejected.append(reason))
-    # Keep the homepage's own description rather than replace it with "unavailable".
-    if db.execute("""select 1 from claims where company_id = %s and field = 'what_it_sells' and superseded_by is null
-                     and extraction_method = 'meta-description'""", (company_id,)).fetchone():
-        kept = [k for k in kept if not (k.field == "what_it_sells" and k.label == "unavailable")]
-    save(db, company_id, kept, dict(pages))
-    mark(db, company_id, "profile", "ok")
-    facts = sum(1 for k in kept if k.label != "unavailable")
+    facts = store_profile(db, company_id, kept, pages)
     print(f"ok   {c['name']}: {len(pages)} pages, {facts} facts kept, {len(rejected)} rejected")
     for r in rejected:
         print(f"       - {r}")
@@ -127,8 +132,10 @@ def basic_profile(db, c: dict, company_id: int) -> None:
     print(f"ok   {c['name']}: homepage description")
 
 
-def main(only: list[str]) -> int:
-    """Named companies get a full AI profile. With none named, two passes:
+def main(only: list[str], ai: bool = True) -> int:
+    """Named companies get a full AI profile (or, with ai=False, the homepage's
+    description, leaving the AI profile to the visitor's own Gemini key).
+    With none named, two passes:
     1. AI profiles for up to MAX_COMPANIES (default 15) companies that are due:
        never profiled first, then the oldest, each at most weekly. The Gemini
        free tier allows only a few dozen requests a day across all workflows.
@@ -140,7 +147,7 @@ def main(only: list[str]) -> int:
         ids = upsert_companies(db, list(rows.values()))
         if only:
             for slug in rows:
-                ai_profile(db, rows[slug], ids[slug])
+                (ai_profile if ai else basic_profile)(db, rows[slug], ids[slug])
             return 0
         budget = Budget(float(os.environ.get("BUDGET_MINUTES") or 8))
         cap = int(os.environ.get("MAX_COMPANIES") or 15)

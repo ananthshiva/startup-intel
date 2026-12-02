@@ -111,7 +111,7 @@ def find_role(db, slug: str, title: str | None) -> int | None:
 
 
 def process(db, req) -> None:
-    rid, raw_name, website, title = req
+    rid, raw_name, website, title, own_key = req
     name, batch = clean_name(raw_name)          # "Weekday AI (YC W21)" -> "Weekday AI", "Winter 2021"
     fields, rows = read_csv()
 
@@ -165,8 +165,12 @@ def process(db, req) -> None:
     db.commit()
 
     # The brief first, so the request page can link to it as soon as possible.
-    for step in (fetch_wikidata.main, fetch_news.main, *((build_profiles.main, build_funding.main)
-                                                          if os.environ.get("GEMINI_API_KEY") else ())):
+    # When the requester brought their own Gemini key, their browser builds the
+    # AI profile from the request page (see accept_contributions.py), so ours
+    # only adds the homepage's own description and spends no Gemini quota on it.
+    ai = bool(os.environ.get("GEMINI_API_KEY"))
+    profile = (lambda slugs: build_profiles.main(slugs, ai=False)) if own_key or not ai else build_profiles.main
+    for step in (fetch_wikidata.main, fetch_news.main, profile, *((build_funding.main,) if ai else ())):
         try:
             step([slug])
         except Exception as e:  # noqa: BLE001  one missing section shouldn't stop the rest
@@ -187,7 +191,7 @@ def process(db, req) -> None:
 
 def main(limit: int = 10) -> int:
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
-        pending = db.execute("""select id, company_name, website, role_title from company_requests
+        pending = db.execute("""select id, company_name, website, role_title, own_key from company_requests
                                 where status = 'pending' order by created_at limit %s""", (limit,)).fetchall()
         print(f"{len(pending)} pending requests")
         for req in pending:
