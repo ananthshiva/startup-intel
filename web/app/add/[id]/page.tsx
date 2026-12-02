@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getRequest } from "@/lib/db";
+import BuildWithMyKey from "../../BuildWithMyKey";
+import Refresh from "./Refresh";
 
 export const metadata: Metadata = { title: "Adding a company" };
 export const dynamic = "force-dynamic";
@@ -43,13 +45,20 @@ export default async function RequestPage({ params }: Props) {
         {(r.status === "added" || r.status === "exists") && (
           <>
             <h2>{r.status === "added" ? `${r.company_name} is now on startup-intel` : `${r.company_name} was already on startup-intel`}</h2>
-            {r.note?.endsWith("Roles are still loading.") && <meta httpEquiv="refresh" content="20" />}
+            {r.note?.endsWith("Roles are still loading.") && <Refresh seconds={20} />}
             {role ? (
               <p>We found this role on the company&apos;s own job board.</p>
             ) : r.role_title ? (
               <p className="muted">We didn&apos;t find this role on a public job board the company runs, so it isn&apos;t listed.</p>
             ) : null}
             {r.note && <p className="muted small">{r.note}</p>}
+            {r.company_slug && (
+              <BuildWithMyKey
+                task={{ kind: "profile", slug: r.company_slug }}
+                label="Build the full profile"
+                autoStart={r.status === "added"}
+              />
+            )}
             <p style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               {role && <a className="button" href={role}>Open the role</a>}
               {brief && <a className={role ? "apply" : "button"} href={brief}>Open the company brief</a>}

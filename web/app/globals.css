@@ -281,3 +281,6 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
   .dir-jobs { white-space: normal; }
 }
 @media (max-width: 420px) { .brand-text { display: none; } }
+
+.byok { margin: 8px 0 16px; }
+.byok .button { margin-bottom: 6px; }
