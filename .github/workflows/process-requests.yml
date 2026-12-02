@@ -1,7 +1,7 @@
 name: Process company requests
 on:
   schedule:
-    - cron: "5 * * * *"   # hourly, as a backstop
+    - cron: "5 * * * *"   # hourly, as a backstop ok
   workflow_dispatch:      # started by the site the moment someone files a request
 # One run at a time; a run started meanwhile waits, and every run takes all
 # pending requests, so nothing is lost if GitHub drops a waiting duplicate.
