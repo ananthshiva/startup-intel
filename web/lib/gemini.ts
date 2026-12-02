@@ -40,6 +40,8 @@ function explain(status: number, body: string): string {
   if (status === 400 && /API key not valid|API_KEY_INVALID/i.test(body)) return "Google says this key isn't valid.";
   if (status === 403) return "This key isn't allowed to use the Gemini API. Check it in Google AI Studio.";
   if (status === 429) return "Your key's free Gemini quota is used up for now. It resets daily; try again later.";
+  if (status === 503 || status === 500)
+    return "Google's Gemini models are overloaded right now (this happens at busy times and isn't your key). Try again in a few minutes.";
   return `Gemini returned an error (${status}).`;
 }
 
@@ -80,25 +82,32 @@ export async function generateJson(key: string, prompt: string, schema: object):
     generationConfig: { temperature: 0, responseMimeType: "application/json", responseSchema: schema },
   });
   let last: GeminiError | null = null;
-  for (const model of await pickModels(key)) {
-    const res = await fetch(`${API}/models/${model}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body,
-    });
-    if (res.ok) {
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (typeof text === "string") {
-        try {
-          return { result: JSON.parse(text), model };
-        } catch {}
+  const models = await pickModels(key);
+  // Like our own runs: two tries per model, backing off when Gemini is busy,
+  // then the next model. A 503 ("high demand") is usually over within seconds.
+  for (const model of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (last && [429, 500, 503].includes(last.status ?? 0)) await new Promise((r) => setTimeout(r, 4000 * (attempt + 1)));
+      const res = await fetch(`${API}/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body,
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (typeof text === "string") {
+          try {
+            return { result: JSON.parse(text), model };
+          } catch {}
+        }
+        last = new GeminiError("Gemini's answer wasn't readable.");
+        continue;
       }
-      last = new GeminiError("Gemini's answer wasn't readable.");
-      continue;
+      last = new GeminiError(explain(res.status, await res.text()), res.status);
+      if (![429, 500, 503].includes(res.status)) throw last; // a bad key won't work on another model either
+      if (res.status === 429) break; // quota is per model: go straight to the next one
     }
-    last = new GeminiError(explain(res.status, await res.text()), res.status);
-    if (![429, 500, 503].includes(res.status)) break; // a bad key won't work on another model either
   }
   throw last ?? new GeminiError("Gemini call failed.");
 }

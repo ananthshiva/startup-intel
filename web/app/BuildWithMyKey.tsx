@@ -123,6 +123,7 @@ export default function BuildWithMyKey({
       setPhase({ at: "done", ok: true, text: "Still in the checking queue. It will appear here once it passes; check back later." });
     } catch (e) {
       setPhase({ at: "done", ok: false, text: e instanceof Error ? e.message : "Something went wrong." });
+    } finally {
       started.current = false;
     }
   }, [key, task]);
@@ -165,6 +166,11 @@ export default function BuildWithMyKey({
         <p className={phase.ok ? "muted" : "warn"} aria-live="polite">
           {phase.text}
         </p>
+      )}
+      {phase.at === "done" && !phase.ok && (
+        <button className="apply" onClick={run}>
+          Try again
+        </button>
       )}
     </div>
   );
