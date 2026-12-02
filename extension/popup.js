@@ -56,7 +56,7 @@ function result(data, site, job, company) {
   if (!data.found)
     return h("div", { class: "card" },
       h("strong", {}, `${company || "This company"} isn't on startup-intel yet`),
-      h("p", { class: "small" }, "Add it and startup-intel will find its website and public job board, build a sourced brief, and look for this role. It usually takes about an hour."),
+      h("p", { class: "small" }, "Add it and startup-intel will find its website and public job board, build a sourced brief, and look for this role. It usually takes a few minutes."),
       link(addUrl(site, job, company), `Add ${company || "this company"} to startup-intel ↗`, "btn"));
   return h("div", { class: "card" },
     h("strong", {}, data.company.name),

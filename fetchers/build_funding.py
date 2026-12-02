@@ -1,6 +1,6 @@
 """Turn funding headlines into Reported funding-round claims.
 
-Usage: SUPABASE_DB_URL=... GEMINI_API_KEY=... python fetchers/build_funding.py
+Usage: SUPABASE_DB_URL=... GEMINI_API_KEY=... python fetchers/build_funding.py [slug ...]
 Re-run safe: previous funding claims for a company are superseded.
 
 Covers every tracked company with funding headlines, but only re-reads a
@@ -26,24 +26,30 @@ from intel.refresh import Budget, mark  # noqa: E402
 FIELD = "funding_round"
 
 
-def main() -> int:
-    budget = Budget(float(os.environ.get("BUDGET_MINUTES") or 5))
-    cap = int(os.environ.get("MAX_COMPANIES") or 10)
+def due_companies(db) -> list[tuple[int, str]]:
+    """Companies whose newest funding headline arrived after their last check."""
+    try:
+        return db.execute(
+            """select c.id, c.name from companies c
+               join news_items n on n.company_id = c.id and not n.hidden
+                    and n.category in ('funding', 'financials', 'acquisition')
+               left join refresh_log r on r.company_id = c.id and r.task = 'funding'
+               group by c.id, c.name, r.checked_at
+               having r.checked_at is null or max(n.retrieved_at) > r.checked_at
+               order by r.checked_at nulls first, c.name""").fetchall()
+    except Exception as e:  # noqa: BLE001  (migration 0010 not applied yet)
+        db.rollback()
+        print(f"refresh_log unavailable, checking every company: {e}")
+        return db.execute("select id, name from companies order by name").fetchall()
+
+
+def main(only: list[str] | None = None) -> int:
+    """Named companies are read now, whatever their last check."""
+    budget = Budget(0 if only else float(os.environ.get("BUDGET_MINUTES") or 5))
+    cap = len(only) if only else int(os.environ.get("MAX_COMPANIES") or 10)
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
-        try:
-            # Companies whose newest funding headline arrived after their last check.
-            companies = db.execute(
-                """select c.id, c.name from companies c
-                   join news_items n on n.company_id = c.id and not n.hidden
-                        and n.category in ('funding', 'financials', 'acquisition')
-                   left join refresh_log r on r.company_id = c.id and r.task = 'funding'
-                   group by c.id, c.name, r.checked_at
-                   having r.checked_at is null or max(n.retrieved_at) > r.checked_at
-                   order by r.checked_at nulls first, c.name""").fetchall()
-        except Exception as e:  # noqa: BLE001  (migration 0010 not applied yet)
-            db.rollback()
-            print(f"refresh_log unavailable, checking every company: {e}")
-            companies = db.execute("select id, name from companies order by name").fetchall()
+        companies = (db.execute("select id, name from companies where slug = any(%s) order by name",
+                                (list(only),)).fetchall() if only else due_companies(db))
         print(f"{len(companies)} companies with new funding headlines")
         for company_id, name in companies[:cap]:
             if not budget.left():
@@ -98,4 +104,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

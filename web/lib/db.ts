@@ -163,3 +163,26 @@ export async function getRequest(id: string): Promise<RequestStatus | null> {
   const rows = (await res.json()) as RequestStatus[];
   return rows[0] ?? null;
 }
+
+// Start the request processor on GitHub Actions right away, instead of
+// waiting for its hourly run. Needs GITHUB_DISPATCH_TOKEN on the server: a
+// fine-grained token for this repository with "Actions: read and write".
+// Without it, requests are still picked up by the hourly run.
+export async function startProcessing(): Promise<boolean> {
+  const token = process.env.GITHUB_DISPATCH_TOKEN?.trim();
+  const repo = process.env.GITHUB_REPOSITORY?.trim() || "ananthshiva/startup-intel";
+  if (!token) return false;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/process-requests.yml/dispatches`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      body: JSON.stringify({ ref: "main" }),
+      cache: "no-store",
+    });
+    if (!res.ok) console.error(`Workflow dispatch returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    return res.ok;
+  } catch (e) {
+    console.error("Workflow dispatch failed", e);
+    return false;
+  }
+}

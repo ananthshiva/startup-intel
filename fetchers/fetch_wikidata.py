@@ -1,6 +1,6 @@
 """Store Reported claims from Wikidata for each company.
 
-Usage: SUPABASE_DB_URL=... python fetchers/fetch_wikidata.py
+Usage: SUPABASE_DB_URL=... python fetchers/fetch_wikidata.py [slug ...]
 
 Covers every tracked company: never checked first, then the least recently
 checked, each at most every 14 days, until BUDGET_MINUTES (default 6) runs
@@ -60,12 +60,13 @@ def claims_for(slug: str, name: str, f: dict) -> list[Claim]:
     return out
 
 
-def main() -> int:
-    rows = {c["slug"]: c for c in read_companies()}
-    budget = Budget(float(os.environ.get("BUDGET_MINUTES") or 6))
+def main(only: list[str] | None = None) -> int:
+    """Named companies are checked now, whatever their last check."""
+    rows = {c["slug"]: c for c in read_companies(only or None)}
+    budget = Budget(0 if only else float(os.environ.get("BUDGET_MINUTES") or 6))
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
         ids = upsert_companies(db, list(rows.values()))
-        order = due(db, "wikidata", ids, timedelta(days=14))
+        order = list(rows) if only else due(db, "wikidata", ids, timedelta(days=14))
         print(f"{len(order)} companies due for a Wikidata/Wikipedia check")
         for slug in order:
             if not budget.left():
@@ -132,4 +133,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

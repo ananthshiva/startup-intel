@@ -26,23 +26,24 @@ export default async function RequestPage({ params }: Props) {
 
   return (
     <article>
-      {r.status === "pending" && <meta httpEquiv="refresh" content="60" />}
+      {r.status === "pending" && <meta httpEquiv="refresh" content="15" />}
       <p className="eyebrow">Add a company</p>
       <h1>{r.company_name}</h1>
       {r.role_title && <p className="muted">Role: {r.role_title}</p>}
       <section>
         {r.status === "pending" && (
           <>
-            <h2>Queued</h2>
+            <h2>Working on it</h2>
             <p>
-              We check new requests every hour. This page refreshes itself, so you can leave it open or come back to it
-              later from the same link.
+              We&apos;re checking the company and building its brief. This usually takes a few minutes. This page
+              refreshes itself, so you can leave it open or come back later from the same link.
             </p>
           </>
         )}
         {(r.status === "added" || r.status === "exists") && (
           <>
             <h2>{r.status === "added" ? `${r.company_name} is now on startup-intel` : `${r.company_name} was already on startup-intel`}</h2>
+            {r.note?.endsWith("Roles are still loading.") && <meta httpEquiv="refresh" content="20" />}
             {role ? (
               <p>We found this role on the company&apos;s own job board.</p>
             ) : r.role_title ? (

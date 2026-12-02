@@ -1,6 +1,6 @@
 """Pull recent headlines for each company from Google News RSS.
 
-Usage: SUPABASE_DB_URL=... python fetchers/fetch_news.py
+Usage: SUPABASE_DB_URL=... python fetchers/fetch_news.py [slug ...]
 
 Covers every tracked company, least recently checked first, each at most every
 3 days, until BUDGET_MINUTES (default 6) runs out; the next run carries on.
@@ -21,12 +21,13 @@ from intel.news import fetch_feed, names_company, parse_feed  # noqa: E402
 from intel.refresh import Budget, due, mark, read_companies, upsert_companies  # noqa: E402
 
 
-def main() -> int:
-    rows = {c["slug"]: c for c in read_companies()}
-    budget = Budget(float(os.environ.get("BUDGET_MINUTES") or 6))
+def main(only: list[str] | None = None) -> int:
+    """Named companies are fetched now, whatever their last check."""
+    rows = {c["slug"]: c for c in read_companies(only or None)}
+    budget = Budget(0 if only else float(os.environ.get("BUDGET_MINUTES") or 6))
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
         ids = upsert_companies(db, list(rows.values()))
-        for slug in due(db, "news", ids, timedelta(days=3)):
+        for slug in list(rows) if only else due(db, "news", ids, timedelta(days=3)):
             if not budget.left():
                 print("time budget used; the next run carries on from here")
                 break
@@ -60,4 +61,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
