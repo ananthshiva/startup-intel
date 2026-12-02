@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { fileRequest, getCompany, listCompanies, startProcessing } from "@/lib/db";
 import { baseDomain, findCompany, titleScore } from "@/lib/lookup";
+import { clientIp, hit } from "@/lib/ratelimit";
 
 export const metadata: Metadata = { title: "Add a company" };
 export const dynamic = "force-dynamic";
@@ -14,6 +16,8 @@ const JOB_SITE = /(^|\.)(linkedin\.com|naukri\.com|indeed\.(com|co\.in)|glassdoo
 
 async function submit(form: FormData) {
   "use server";
+  // Each request starts a GitHub Actions run, so one address gets a handful.
+  if (!hit("add", clientIp(await headers()), 5, 10 * 60_000).ok) redirect("/add?error=busy");
   const company = String(form.get("company") ?? "").trim().slice(0, 120);
   if (company.length < 2) redirect("/add?error=name");
   let website = String(form.get("website") ?? "").trim().slice(0, 200);
@@ -22,13 +26,19 @@ async function submit(form: FormData) {
   const title = String(form.get("title") ?? "").trim().slice(0, 200);
   const url = String(form.get("url") ?? "").trim().slice(0, 500);
   const id = crypto.randomUUID();
-  await fileRequest({
-    id,
-    company_name: company,
-    website: website || null,
-    role_title: title || null,
-    posting_url: /^https?:\/\//.test(url) ? url : null,
-  });
+  try {
+    await fileRequest({
+      id,
+      company_name: company,
+      website: website || null,
+      role_title: title || null,
+      posting_url: /^https?:\/\//.test(url) ? url : null,
+    });
+  } catch (e) {
+    // The database caps new requests per hour (migration 0011).
+    if (e instanceof Error && e.message.includes("Too many company requests")) redirect("/add?error=busy");
+    throw e;
+  }
   await startProcessing();
   redirect(`/add/${id}`);
 }
@@ -60,6 +70,9 @@ export default async function AddPage({ searchParams }: Props) {
         look for this role. It usually takes a few minutes.
       </p>
       {q.error === "name" && <p className="warn">Please enter the company&apos;s name.</p>}
+      {q.error === "busy" && (
+        <p className="warn">We&apos;re getting a lot of requests right now. Please try again in a few minutes.</p>
+      )}
       <section>
         <form action={submit} className="add-form">
           <label>

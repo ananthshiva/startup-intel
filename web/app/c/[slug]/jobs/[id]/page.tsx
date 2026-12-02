@@ -138,6 +138,9 @@ export default async function JobPage({ params }: Props) {
             <div className="posting">{job.description_text}</div>
           </details>
         )}
+        {!job.description_text && job.closed_at && (
+          <p className="muted small">We remove the posting text a month after a role closes.</p>
+        )}
       </section>
     </article>
   );

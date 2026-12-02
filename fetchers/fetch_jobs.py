@@ -1,7 +1,8 @@
 """Load companies from data/companies.csv and sync their open jobs.
 
 Usage: SUPABASE_DB_URL=... python fetchers/fetch_jobs.py [slug ...]
-Jobs that disappear from a board are marked closed, not deleted.
+Jobs that disappear from a board are marked closed, not deleted. Their posting
+text is cleared 30 days after they close, to keep the database small.
 Every company in the file gets a companies row (and so a brief page); only
 those with a public board we can read (ats set) have jobs synced.
 """
@@ -21,6 +22,7 @@ from intel.ats import board_api_url, fetch, parse  # noqa: E402
 from intel.refresh import read_companies, upsert_companies  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+KEEP_CLOSED_DAYS = 30  # days a closed job keeps its posting text
 SOURCE_NAMES = {"greenhouse": "Greenhouse job board", "lever": "Lever job board", "ashby": "Ashby job board"}
 
 
@@ -74,6 +76,14 @@ def main(only: list[str] | None = None) -> int:
                        where board_id = %s and closed_at is null and not (external_id = any(%s))""",
                     (board_id, [j.external_id for j in jobs])).rowcount
             print(f"ok   {c['name']}: {len(jobs)} open, {closed} closed since last run")
+        try:
+            cleared, deleted = db.execute("select * from prune_closed_jobs(%s)", (KEEP_CLOSED_DAYS,)).fetchone()
+            db.commit()
+            print(f"cleanup: cleared the posting text of {cleared} jobs closed over {KEEP_CLOSED_DAYS} days ago; "
+                  f"deleted {deleted} old company requests")
+        except psycopg.Error as e:  # e.g. migration 0011 not applied yet; the job sync above still counts
+            db.rollback()
+            print(f"cleanup skipped: {e}")
     return 1 if companies and failures == len(companies) else 0
 
 
