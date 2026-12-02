@@ -11,7 +11,7 @@ def get(u, data=None, ct=None):
     req = urllib.request.Request(u, data=data, headers=h)
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
-            return r.status, r.read(10_000_000).decode("utf-8", "replace")
+            return r.status, r.read(40_000_000).decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, e.read()[:3000].decode("utf-8", "replace")
     except Exception as e:
@@ -26,34 +26,36 @@ def outbound(html, own):
     return doms
 
 PAGES = {
-    "antler": "https://www.antler.co/portfolio",
-    "accel_atoms": "https://atoms.accel.com/",
-    "venturecatalysts": "https://www.venturecatalysts.in/portfolio",
-    "axilor": "https://www.axilor.com/portfolio",
-    "letsventure": "https://www.letsventure.com/portfolio",
-    "kalaari": "https://www.kalaari.com/portfolio/",
-    "elevation": "https://elevationcapital.com/portfolio",
-    "titan": "https://www.titancapital.vc/portfolio",
-    "techstars": "https://www.techstars.com/portfolio",
-    "x100": "https://www.100x.vc/",
-    "surge": "https://surge.peakxv.com/",
-    "blume": "https://blume.vc/",
-    "iimb_nsrcel": "https://nsrcel.org/portfolio/",
-    "ciie": "https://www.ciie.co/portfolio",
-    "tbi_iitm": "https://www.iitmincubation.com/startups.html",
-    "sine_iitb": "https://sineiitb.org/startups/",
-    "ksum": "https://startups.startupmission.in/",
-    "startupindia_home": "https://www.startupindia.gov.in/content/sih/en/search.html",
-    "kstartup": "https://www.missionstartupkarnataka.org/",
-    "ah_ventures": "https://www.ahventures.in/portfolio",
-    "inc42_feed": "https://inc42.com/buzz/feed/",
+    "indiaquotient": "https://www.indiaquotient.in/portfolio",
+    "primevp": "https://www.primevp.in/portfolio",
+    "stellaris": "https://stellarisvp.com/portfolio/",
+    "3one4": "https://www.3one4capital.com/portfolio",
+    "kae": "https://www.kae-capital.com/portfolio",
+    "endiya": "https://endiya.com/portfolio/",
+    "huddle": "https://www.huddle.work/portfolio",
+    "firstcheque": "https://www.firstcheque.vc/portfolio",
+    "mumbaiangels": "https://www.mumbaiangels.com/portfolio",
+    "chennaiangels": "https://www.thechennaiangels.com/portfolio",
+    "nexus": "https://nexusvp.com/portfolio/",
+    "piventures": "https://www.piventures.in/portfolio",
+    "arkam": "https://www.arkamventures.com/portfolio",
+    "javacapital": "https://www.javacapital.in/portfolio",
+    "thub": "https://t-hub.co/startups/",
+    "intvp": "https://www.ivp.in/portfolio/",
+    "riverwalk": "https://riverwalk.vc/portfolio",
+    "unicornindia": "https://www.unicornivc.com/portfolio",
+    "ideaspring": "https://www.ideaspringcap.com/portfolio",
+    "leadangels": "https://www.leadangels.in/portfolio",
+    "auxano": "https://www.antler.co/portfolio",
 }
 for k, u in PAGES.items():
     code, html = get(u)
     d = outbound(html, urllib.parse.urlparse(u).netloc.removeprefix("www.").split(".")[0])
     print(f"\n=== {k} {code} {len(html)} bytes, {len(d)} outbound domains")
     print("   ", " ".join(x for x, _ in d.most_common(60)))
-    if k in ("antler", "techstars", "ksum", "startupindia_home"):
+    if k == "auxano":
+        i = html.find("aignosis.in"); print("   CARD:", re.sub(r"\s+", " ", html[i-2500:i+1500]))
+    if False:
         for m in list(re.finditer(r"India|Bengaluru|Bangalore", html))[:3]:
             print("   SNIP:", re.sub(r"\s+", " ", html[max(0, m.start()-300): m.end()+200]))
     if k == "inc42_feed":
@@ -63,8 +65,7 @@ for k, u in PAGES.items():
 
 # Wikidata, lighter query
 q = """SELECT ?item ?itemLabel ?site (YEAR(?inc) AS ?y) WHERE {
-  VALUES ?t { wd:Q4830453 wd:Q783794 wd:Q6881511 wd:Q1058914 wd:Q891723 }
-  ?item wdt:P31 ?t; wdt:P17 wd:Q668; wdt:P856 ?site; wdt:P571 ?inc.
+  ?item wdt:P17 wd:Q668; wdt:P452 ?ind; wdt:P856 ?site; wdt:P571 ?inc.
   FILTER(YEAR(?inc) >= 2010)
   FILTER NOT EXISTS { ?item wdt:P576 ?d } FILTER NOT EXISTS { ?item wdt:P414 ?x }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
