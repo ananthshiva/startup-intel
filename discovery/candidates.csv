@@ -1,555 +1,503 @@
-name,website,city,sector,source,source_url
-Drip Capital,dripcapital.com,,fintech,Y Combinator (Summer 2015),https://www.ycombinator.com/companies/drip-capital
-RedCarpetUp,redcarpetup.com,Delhi NCR,fintech,Y Combinator (Summer 2015),https://www.ycombinator.com/companies/redcarpetup
-GoLorry,golorry.com,Hyderabad,saas,Y Combinator (Winter 2016),https://www.ycombinator.com/companies/golorry
-Sanitation and Health Rights in India (SHRI),sanrights.org,,,Y Combinator (Winter 2016),https://www.ycombinator.com/companies/sanitation-and-health-rights-in-india-shri
-Bulk MRO Industrial Supply,bulkmro.com,Mumbai,saas,Y Combinator (Winter 2017),https://www.ycombinator.com/companies/bulk-mro-industrial-supply
-"Wifi Dabba, Inc.",dabba.com,Bengaluru,consumer,Y Combinator (Winter 2017),https://www.ycombinator.com/companies/wifi-dabba-inc
-OneFin,onefin.in,Bengaluru,fintech,Y Combinator (Winter 2017),https://www.ycombinator.com/companies/onefin
-Dost Education,dosteducation.com,Delhi NCR,edtech,Y Combinator (Winter 2017),https://www.ycombinator.com/companies/dost-education
-AlgoSurg Inc,algosurg.ai,,healthtech,Y Combinator (Winter 2018),https://www.ycombinator.com/companies/algosurg-inc
-Helloverify,helloverify.ae,Delhi NCR,saas,Y Combinator (Winter 2018),https://www.ycombinator.com/companies/helloverify
-ZiffyHomes,ziffyhomes.com,Delhi NCR,proptech,Y Combinator (Summer 2018),https://www.ycombinator.com/companies/ziffyhomes
-Swadesh,swadesh.co,Delhi NCR,fintech,Y Combinator (Summer 2019),https://www.ycombinator.com/companies/swadesh
-Skill-lync,skill-lync.com,Chennai,edtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/skill-lync
-AccioJob,acciojob.com,Delhi NCR,edtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/acciojob
-Edyst,edyst.com,Hyderabad,edtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/edyst
-Exly,exlyapp.com,Delhi NCR,consumer,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/exly
-Cityfurnish,cityfurnish.com,Delhi NCR,consumer,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/cityfurnish
-Pulse Active Stations Network,getpulse.in,Hyderabad,healthtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/pulse-active-stations-network
-Dockup,getdockup.com,Bengaluru,saas,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/dockup
-Inito,inito.com,Bengaluru,healthtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/inito
-Taali Inc,taalifoods.com,Mumbai,consumer,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/taali-inc
-Binks,getbinks.com,Bengaluru,consumer,Y Combinator (Summer 2019),https://www.ycombinator.com/companies/binks
-DocVita,docvita.com,Bengaluru,healthtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/docvita
-Digi-Prex,digi-prex.com,Hyderabad,healthtech,Y Combinator (Summer 2019),https://www.ycombinator.com/companies/digi-prex
-Kosh,getkosh.com,Delhi NCR,fintech,Y Combinator (Winter 2020); India Quotient portfolio,https://www.ycombinator.com/companies/kosh https://www.indiaquotient.in/portfolio
-StayQrious,stayqrious.com,Bengaluru,edtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/stayqrious
-UrbanKisaan,urbankisaan.com,Hyderabad,industrial,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/urbankisaan
-farmtheory,farmtheory.in,Bengaluru,saas,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/farmtheory
-TagMango,tagmango.com,Kolkata,consumer,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/tagmango
-Morphle Labs,morphlelabs.com,Bengaluru,healthtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/morphle-labs
-Zeo Route Planner,zeorouteplanner.com,,saas,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/zeo-route-planner
-Hiration,hiration.com,Delhi NCR,consumer,Y Combinator (Winter 2020); Prime Venture Partners portfolio,https://www.ycombinator.com/companies/hiration https://www.primevp.in/portfolio
-Anatomic,askanatomic.com,Delhi NCR,healthtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/anatomic
-EduRev,edurev.in,Chandigarh,edtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/edurev
-Spenny,spennyapp.com,Bengaluru,fintech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/spenny
-Explorex,explorex.co,Bengaluru,consumer,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/explorex
-Farmako Healthcare,farmako.ai,Delhi NCR,healthtech,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/farmako-healthcare
-Cradle,cradlefinance.com,Bengaluru,saas,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/cradle
-WareIQ,wareiq.com,Bengaluru,saas,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/wareiq
-"MedPiper Technologies, Inc",medpiper.com,Bengaluru,fintech,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/medpiper-technologies-inc
-Zuddl,zuddl.com,,saas,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/zuddl
-RocketSDR,rocketsdr.ai,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/rocketsdr
-GroMo,gromo.in,Delhi NCR,fintech,Y Combinator (Winter 2021); First Cheque portfolio,https://www.ycombinator.com/companies/gromo https://www.firstcheque.vc/portfolio
-Flux Auto,fluxauto.ai,Bengaluru,industrial,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/flux-auto
-Pragmatic Leaders (Ankai Inc),"pragmaticleaders.io, https",Delhi NCR,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/pragmatic-leaders-ankai-inc
-CashBook,cashbook.in,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/cashbook
-Bimaplan,bimaplan.co,Bengaluru,fintech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/bimaplan
-Kodo,kodo.com,,fintech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/kodo
-GimBooks,gimbooks.com,,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/gimbooks
-zingbus,zingbus.com,Delhi NCR,consumer,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/zingbus
-Veera Health,veerahealth.com,,healthtech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/veera-health
-Codingal,codingal.com,Bengaluru,edtech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/codingal
-Tilt,tilt.bike,Bengaluru,consumer,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/tilt-2
-Unschool,unschool.in,Hyderabad,edtech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/unschool
-ZOKO,zoko.io,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/zoko
-Reclaim Protocol,reclaimprotocol.org,Hyderabad,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/reclaim-protocol
-Betterhalf,betterhalf.ai,Bengaluru,consumer,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/betterhalf
-Zealth,zealth-ai.com,Bengaluru,healthtech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/zealth
-Swadesi Way,swadesiway.com,Delhi NCR,consumer,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/swadesi-way
-BusinessOnBot,businessonbot.com,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/businessonbot
-Voosh,voosh.ai,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/voosh
-marketfeed,marketfeed.com,Bengaluru,fintech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/marketfeed
-FrontPage,front.page,Bengaluru,fintech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/frontpage
-Kalam Labs,kalamlabs.in,,industrial,Y Combinator (Summer 2021); First Cheque portfolio,https://www.ycombinator.com/companies/kalam-labs https://www.firstcheque.vc/portfolio
-Koshex,koshex.com,Bengaluru,fintech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/koshex
-Coulomb AI,coulomb.ai,Bengaluru,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/coulomb-ai
-ODWEN,odwen.co.in,Delhi NCR,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/odwen
-SalaryBook,salarybook.co.in,Bengaluru,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/salarybook
-Rivia.AI,rivia.ai,Bengaluru,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/rivia-ai
-Advantage Club,advantageclub.co,Delhi NCR,saas,Y Combinator (Summer 2021); Axilor Ventures portfolio,https://www.ycombinator.com/companies/advantage-club https://www.axilor.com/portfolio
-Swipe,getswipe.in,Hyderabad,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/swipe-2
-AlgoUniversity,algouniversity.com,Bengaluru,edtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/algouniversity
-Neodocs,neodocs.in,,healthtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/neodocs
-AppX,appx.co.in,Delhi NCR,edtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/appx
-Ivy Homes,ivy.homes,Bengaluru,proptech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/ivy-homes
-SalaryBox,salarybox.in,Delhi NCR,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/salarybox
-Enerjazz,enerjazz.tech,Delhi NCR,industrial,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/enerjazz
-Spark Studio,sparkstudio.co,Bengaluru,edtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/spark-studio
-Infer,infer.so,Bengaluru,saas,Y Combinator (Summer 2021); Antler portfolio (India),https://www.ycombinator.com/companies/infer https://www.antler.co/portfolio
-Stownest,stownest.com,Bengaluru,consumer,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/stownest
-Novatr,novatr.com,Delhi NCR,edtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/novatr
-Apollo,apollofirst.xyz,Bengaluru,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/apollo-3
-InferEdge,inferedge.com,,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/inferedge
-MySivi,mysivi.ai,Bengaluru,edtech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/mysivi
-Fieldproxy,fieldproxy.ai,Chennai,saas,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/fieldproxy
-RDash,rdash.io,Delhi NCR,saas,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/rdash
-National Finance Olympiad,nationalfinanceolympiad.com,Bengaluru,edtech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/national-finance-olympiad
-RedBrick AI,redbrickai.com,,saas,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/redbrick-ai
-SALT,salt.pe,Bengaluru,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/salt
-IMT Care,imt.care,,healthtech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/imt-care
-SpadeWorks,spadeworks.co,Hyderabad,saas,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/spadeworks
-Kaagaz,kaagaz.app,Delhi NCR,consumer,Y Combinator (Winter 2022); First Cheque portfolio; Axilor Ventures portfolio,https://www.ycombinator.com/companies/kaagaz https://www.firstcheque.vc/portfolio https://www.axilor.com/portfolio
-PayCrunch,paycrunch.in,Bengaluru,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/paycrunch
-SaveIN,savein.money,Delhi NCR,healthtech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/savein
-Material Depot,materialdepot.com,Bengaluru,proptech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/material-depot
-Better Opinions,betteropinions.in,Bengaluru,consumer,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/better-opinions
-GoSats,gosats.io,Bengaluru,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/gosats
-Clinikally,clinikally.com,Delhi NCR,healthtech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/clinikally
-Coupl,coupl.money,Mumbai,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/coupl
-Craze,craze.ai,Mumbai,consumer,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/craze
-EthosX,ethosx.finance,Bengaluru,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/ethosx
-Raven,startraven.com,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/raven
-Gullak Money,gullak.money,Bengaluru,fintech,Y Combinator (Summer 2022); LetsVenture portfolio,https://www.ycombinator.com/companies/gullak-money https://www.letsventure.com/portfolio
-Slidely AI,slidely.ai,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/slidely-ai
-100x,100x.bot?utm_source=inbound&utm_medium=bookface&utm_campaign=yc&utm_id=122,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/100x
-Peoplebox.ai,peoplebox.ai,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/peoplebox
-Maya Labs,mayalabs.io,Bengaluru,saas,Y Combinator (Summer 2022); India Quotient portfolio; First Cheque portfolio,https://www.ycombinator.com/companies/maya-labs https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio
-CompUp,compup.io,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/compup
-PrimeVault,primevault.com,Bengaluru,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/primevault
-AlgoTest,algotest.in,Delhi NCR,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/algotest
-FlatX,flatx.co,Bengaluru,proptech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/flatx
-Landeed,landeed.com,Hyderabad,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/landeed
-Cone,getcone.io,Hyderabad,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/cone
-DrDroid,drdroid.io,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/drdroid
-ShortLoop,shortloop.dev,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/shortloop
-ClickPe,clickpe.ai,Surat,fintech,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/clickpe
-SuperKalam,superkalam.com,Bengaluru,edtech,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/superkalam
-Clueso,clueso.io,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/clueso
-Retape,retape.ai,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/retape
-SuperAPI,trysuperapi.com,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/superapi
-CORE,getcore.me,Bengaluru,saas,Y Combinator (Summer 2023),https://www.ycombinator.com/companies/heysol
-Yenmo,yenmo.in,Bengaluru,fintech,Y Combinator (Winter 2024),https://www.ycombinator.com/companies/yenmo
-Infinity,infinityapp.in,Bengaluru,fintech,Y Combinator (Winter 2024),https://www.ycombinator.com/companies/infinity
-Solari AI,usesolari.ai,Mumbai,saas,Y Combinator (Winter 2024),https://www.ycombinator.com/companies/solari-ai
-xPay,xpaycheckout.com,Bengaluru,fintech,Y Combinator (Winter 2024),https://www.ycombinator.com/companies/xpay
-Paasa,paasa.com,Delhi NCR,fintech,Y Combinator (Summer 2024),https://www.ycombinator.com/companies/paasa
-SureBright,surebright.com,Delhi NCR,saas,Y Combinator (Summer 2024),https://www.ycombinator.com/companies/surebright
-Rowboat Labs,rowboatlabs.com,Bengaluru,consumer,Y Combinator (Summer 2024),https://www.ycombinator.com/companies/rowboat-labs
-Optifye.ai,optifye.ai,Delhi NCR,saas,Y Combinator (Winter 2025),https://www.ycombinator.com/companies/optifye-ai
-Aravolta,aravolta.com,,saas,Y Combinator (Spring 2025),https://www.ycombinator.com/companies/aravolta
-Bolna AI,bolna.ai,Bengaluru,saas,Y Combinator (Fall 2025),https://www.ycombinator.com/companies/bolna-ai
-Redapto,redapto.com,Bengaluru,saas,Y Combinator (Fall 2025),https://www.ycombinator.com/companies/redapto
-Efficient Computation Inc.,ecomp.so,Bengaluru,saas,Y Combinator (Fall 2025),https://www.ycombinator.com/companies/efficient-computation-inc
-Cardboard,cardboard.ai,Bengaluru,saas,Y Combinator (Winter 2026),https://www.ycombinator.com/companies/cardboard
-Ressl AI,ressl.ai,Bengaluru,saas,Y Combinator (Winter 2026),https://www.ycombinator.com/companies/ressl-ai
-Lab0,lab0.ai,Bengaluru,saas,Y Combinator (Spring 2026),https://www.ycombinator.com/companies/lab0
-Result,result.dev,Mumbai,consumer,Y Combinator (Spring 2026),https://www.ycombinator.com/companies/result
-Waybill,waybill.to,Bengaluru,saas,Y Combinator (Summer 2026),https://www.ycombinator.com/companies/waybill
-Adalat AI,adalat.ai,Bengaluru,govtech,Y Combinator (Fall 2026),https://www.ycombinator.com/companies/adalat-ai
-Kailash Labs,kailashlabs.com,Bengaluru,saas,Y Combinator (Fall 2026),https://www.ycombinator.com/companies/kailash-labs
-RouterPlus,routerplus.com,Bengaluru,saas,Y Combinator (Fall 2026),https://www.ycombinator.com/companies/routerplus
-Adaptive,adaptive.live,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Aignosis,aignosis.in,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio
-Alt Fashion,myalt.shop,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-APM Medichem,apmmedichem.co.in,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio
-ApniBus,apnibus.com,,logistics,Antler portfolio (India),https://www.antler.co/portfolio
-Armory,armory.in,,,Antler portfolio (India),https://www.antler.co/portfolio
-Aspera Industries,asperaindustries.com,,,Antler portfolio (India),https://www.antler.co/portfolio
-Autodraft,autodraft.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Bazaar,bazaarnow.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Blink Money,blinkmoney.in,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Cautio,cautio.in,,logistics,Antler portfolio (India),https://www.antler.co/portfolio
-Chainrisk,chainrisk.io,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-codedamn,codedamn.com,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Collecto,collecto.co.in,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Covrzy,covrzy.com,,fintech,Antler portfolio (India); NSRCEL (IIM Bangalore) portfolio,https://www.antler.co/portfolio https://nsrcel.org/portfolio/
-Cravv,cravv.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Dimension,dimension.dev,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Dispatch,dispatchnetwork.co,,logistics,Antler portfolio (India),https://www.antler.co/portfolio
-Dodge AI,getdodge.ai,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Dodo Payments,dodopayments.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Elixir,joinelixir.club,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Enegma,enegma.in,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Figr,figr.design,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Freshcon,freshconindia.com,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Gladful,gladful.in,,d2c,Antler portfolio (India); Huddle portfolio,https://www.antler.co/portfolio https://www.huddle.work/portfolio
-Green Aero Propulsion,greenaero.in,,,Antler portfolio (India),https://www.antler.co/portfolio
-HealthCred,healthcred.co.in,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Heltar,heltar.com,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Hexo,hexolabs.com,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-hify,hify.club,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Hirebound,hirebound.io,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-HouseEazy,houseeazy.com,,,Antler portfolio (India),https://www.antler.co/portfolio
-Inamo,inamo.in,,logistics,Antler portfolio (India); Prime Venture Partners portfolio,https://www.antler.co/portfolio https://www.primevp.in/portfolio
-IndiaP2P,indiap2p.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Inka Insurance,inkasure.com,,fintech,Antler portfolio (India); NSRCEL (IIM Bangalore) portfolio,https://www.antler.co/portfolio https://nsrcel.org/portfolio/
-InnerGize,getinnergize.com,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio
-Inspecity,inspecity.com,,,Antler portfolio (India),https://www.antler.co/portfolio
-Introbot,introbot.co,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-JB Air,jbair.com,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Keeper,keeper.co.in,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Kenko,gokenko.com,,saas,Antler portfolio (India); Prime Venture Partners portfolio,https://www.antler.co/portfolio https://www.primevp.in/portfolio
-Kubo Care,kubocare.com,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio
-Kusho,kusho.ai,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-LogX,logx.network,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Maximize Money,maximize.money,,d2c,Antler portfolio (India); NSRCEL (IIM Bangalore) portfolio,https://www.antler.co/portfolio https://nsrcel.org/portfolio/
-Meine Electric,meineelectric.com,,climate,Antler portfolio (India),https://www.antler.co/portfolio
-Milo Drive,milodrive.com,,logistics,Antler portfolio (India),https://www.antler.co/portfolio
-Mysa,mysa.io,,saas,Antler portfolio (India); NSRCEL (IIM Bangalore) portfolio,https://www.antler.co/portfolio https://nsrcel.org/portfolio/
-MyWonder,mywonder.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Navana.ai,navana.ai,,ai,Antler portfolio (India),https://www.antler.co/portfolio
-Navo (formerly Bizup),bizup.app,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Neurofin,neurofin.ai,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Nudge,nudgenow.com,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Nugen Intelligence,nugen.in,,ai,Antler portfolio (India),https://www.antler.co/portfolio
-Nurturev,nurturev.com,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-October,october.dev,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-OnArrival,onarrival.travel,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-OneCap,onecap.in,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Pascal,pascalailabs.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Plotch.ai,plotch.ai,,ai,Antler portfolio (India),https://www.antler.co/portfolio
-Project Mirage,aina.co,,ai,Antler portfolio (India),https://www.antler.co/portfolio
-Proof Of Skill,proofofskill.org,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Pulse Energy,pulseenergy.io,,logistics,Antler portfolio (India),https://www.antler.co/portfolio
-PYOR,pyor.xyz,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Redacto,redacto.io,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-ReplyAll,replyall.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Resollect,resollect.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Rovia,rovia.one,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Saras (formerly Finosauras),finosauras.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Segwise,segwise.ai,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-SignalsHQ,signalshq.io,,saas,Antler portfolio (India),https://www.antler.co/portfolio
-Sonar Labs,sonarlabs.ai,,,Antler portfolio (India),https://www.antler.co/portfolio
-Stance Health,stance.health,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio
-StepChange,stepchange.earth,,climate,Antler portfolio (India),https://www.antler.co/portfolio
-Storefox.ai,storefox.ai,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-Sustvest,sustvest.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-TradeCredit,tradecredit.in,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Tradeface,tradeface.in,,saas,Antler portfolio (India); India Quotient portfolio,https://www.antler.co/portfolio https://www.indiaquotient.in/portfolio
-Tradomate,tradomate.one,,fintech,Antler portfolio (India),https://www.antler.co/portfolio
-Turbotork,ttauto.in,,logistics,Antler portfolio (India),https://www.antler.co/portfolio
-Uncharted AI,uncharted-ai.com,,,Antler portfolio (India),https://www.antler.co/portfolio
-Wavelength,heywavelength.com,,d2c,Antler portfolio (India),https://www.antler.co/portfolio
-,convin.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,flabslis.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,heyaway.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,openhouse.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-FleetX Fund 2 Acquired Exited Closed,fleetx.io,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio
-,gocomet.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,dpdzero.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-Blitz Fund 2 Acquired Exited Closed,blitznow.in,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio
-,maino.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,reo.dev,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,gomarble.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,luru.app,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,kim.cc,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,zipteams.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,llumo.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,topmate.io,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,brands.live,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-RecordBook Fund 2 Acquired Exited Closed,rekord.in,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio
-,intoglo.com,,,India Quotient portfolio; Huddle portfolio,https://www.indiaquotient.in/portfolio https://www.huddle.work/portfolio
-,eazypg.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,solarad.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,redquanta.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-Tournafest Fund 2 Acquired Exited Closed,tournafest.com,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio
-,neodove.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,shephertz.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,agrim.app,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,distil.market,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,fyllo.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,myglobalfair.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,kyzo.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-Saveo Fund 2 Acquired Exited Closed,saveo.in,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio
-,myhq.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,curie.money,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,noveltywealth.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,supermileage.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,trinkerr.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,loantap.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,massivemobility.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,momoe.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,upwards.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,homeessentials.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,heliumair.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,omli.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,hirobin.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,alaroworld.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,badho.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,clarityapp.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,cosmafertility.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,eluno.co,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,faballey.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,cityflo.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,fixmycurls.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,flynote.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,furnishka.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-Gimi Michi Fund 2 Acquired Exited Closed,gimimichi.com,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio
-,khareclasses.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,oakter.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,platinumrx.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-SpeakX Fund 2 Acquired Exited Closed,speakx.ai,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio
-,truediamond.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,justvingo.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,zemefresh.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,zappchess.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,holachef.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,care24.co.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,coolberg.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-Gaugau Fund 2 Acquired Exited Closed,gaugau.in,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio
-,mapmytalent.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,engraveawards.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,pankhuri.co,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,mypop.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,squareoffnow.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,yolobus.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,8club.co,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,fanztar.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,91mobiles.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,curofy.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,kooapp.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,roposo.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-,wyb.social,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio
-Biddano Fund 2 Acquired Exited Closed,biddano.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Capgrid Fund 2 Acquired Exited Closed,capgridsolutions.com,,,First Cheque portfolio; Axilor Ventures portfolio,https://www.firstcheque.vc/portfolio https://www.axilor.com/portfolio
-Fashinza Fund 2 Acquired Exited Closed,fashinza.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Freshok Fund 2 Acquired Exited Closed,freshok.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,globalfair.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Refrens Fund 2 Acquired Exited Closed,refrens.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Omnee Fund 2 Acquired Exited Closed,omnee.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Outvision Fund 2 Acquired Exited Closed,outvision.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-30 Sundays Fund 2 Acquired Exited Closed,30sundays.club,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Drinkprime Fund 2 Acquired Exited Closed,drinkprime.in,,,First Cheque portfolio; LetsVenture portfolio,https://www.firstcheque.vc/portfolio https://www.letsventure.com/portfolio
-Leap Club Fund 2 Acquired Exited Closed,leap.club,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Medial Fund 2 Acquired Exited Closed,medial.app,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Mingout Fund 2 Acquired Exited Closed,mingout.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Seekho Fund 2 Acquired Exited Closed,seekhoapp.com,,,First Cheque portfolio; LetsVenture portfolio,https://www.firstcheque.vc/portfolio https://www.letsventure.com/portfolio
-Rigi Fund 2 Acquired Exited Closed,rigi.club,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Scrollme Fund 2 Acquired Exited Closed,scrollme.today,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Adorzy Fund 2 Acquired Exited Closed,adorzy.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-BRB Chips Fund 2 Acquired Exited Closed,brbchips.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,habbithealth.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Lafoli Fund 2 Acquired Exited Closed,wearlafoli.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Lorazzo Fund 2 Acquired Exited Closed,lorazzo.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,obecocktails.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Swift Fund 2 Acquired Exited Closed,goswift.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,thehealthycompany.in,,,First Cheque portfolio; Huddle portfolio,https://www.firstcheque.vc/portfolio https://www.huddle.work/portfolio
-Brysk Fund 2 Acquired Exited Closed,brysk.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Dubpro.ai Fund 2 Acquired Exited Closed,dubpro.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,inspektlabs.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,simplismart.tech,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Zipy Fund 2 Acquired Exited Closed,zipy.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Workduck Fund 2 Acquired Exited Closed,workduck.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Able Jobs Fund 2 Acquired Exited Closed,ablejobs.co,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Ambitio Fund 2 Acquired Exited Closed,ambitio.club,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Hobspace Fund 2 Acquired Exited Closed,hobspace.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Kutuki Fund 2 Acquired Exited Closed,kutuki.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Outscal Fund 2 Acquired Exited Closed,outscal.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Questt Fund 2 Acquired Exited Closed,questt.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,stoaschool.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,dailysalary.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,littleleap.co.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Tangibl Fund 2 Acquired Exited Closed,tangibl.live,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Claimbuddy Fund 2 Acquired Exited Closed,claimbuddy.in,,,First Cheque portfolio; LetsVenture portfolio,https://www.firstcheque.vc/portfolio https://www.letsventure.com/portfolio
-,happycredit.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Junio Fund 2 Acquired Exited Closed,junio.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Onebanc Fund 2 Acquired Exited Closed,onebanc.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Onpoint Fund 2 Acquired Exited Closed,on-points.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Stratzy Fund 2 Acquired Exited Closed,stratzy.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,unofinance.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,yellowmetal.co,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Fego Fund 2 Acquired Exited Closed,fego.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Indiaclan Fund 2 Acquired Exited Closed,indiaclan.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Wealth42 Fund 2 Acquired Exited Closed,wealth42.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Tamasha Fund 2 Acquired Exited Closed,tamasha.live,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,vimobin.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Wuri Games Fund 2 Acquired Exited Closed,wuri.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-GetCrux Fund 2 Acquired Exited Closed,getcrux.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Predis Fund 2 Acquired Exited Closed,predis.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,burncal.fit,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-ConnectedH Fund 2 Acquired Exited Closed,connectedh.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Diagna AI Fund 2 Acquired Exited Closed,diagna.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,myhealthtick.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,urbanyogi.club,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,interviewvector.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Skillbee Fund 2 Acquired Exited Closed,skillbee.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Freshqo Fund 2 Acquired Exited Closed,goodant.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-SuperK Fund 2 Acquired Exited Closed,superk.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Wherehouse Fund 2 Acquired Exited Closed,wherehouse.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Nestery Fund 2 Acquired Exited Closed,thenestery.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,customfit.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Datazip Fund 2 Acquired Exited Closed,olake.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Extraaedge Fund 2 Acquired Exited Closed,extraaedge.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,goodmeetings.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Kosh Fund 2 Acquired Exited Closed,kosh.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Looppanel Fund 2 Acquired Exited Closed,looppanel.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Mailmodo Fund 2 Acquired Exited Closed,mailmodo.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Quoality Fund 2 Acquired Exited Closed,quoality.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,revenuehero.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-TypoApp Fund 2 Acquired Exited Closed,typoapp.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Zeda.io Fund 2 Acquired Exited Closed,zeda.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-LoopinHQ Fund 2 Acquired Exited Closed,loopinhq.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Bitespeed Fund 2 Acquired Exited Closed,bitespeed.co,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Dashmed Fund 2 Acquired Exited Closed,dashmed.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,delightchat.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Eazybe Fund 2 Acquired Exited Closed,eazybe.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Kaching Fund 2 Acquired Exited Closed,kaching.co.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Maplemonk Fund 2 Acquired Exited Closed,maplemonk.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Rentok Fund 2 Acquired Exited Closed,rentok.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Anar Fund 2 Acquired Exited Closed,anar.biz,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-,astrogatelabs.com,,,First Cheque portfolio; Huddle portfolio,https://www.firstcheque.vc/portfolio https://www.huddle.work/portfolio
-,bellatrix.aero,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-E-Plane**** Urban Air Mobility,eplane.ai,,,First Cheque portfolio; Axilor Ventures portfolio; LetsVenture portfolio,https://www.firstcheque.vc/portfolio https://www.axilor.com/portfolio https://www.letsventure.com/portfolio
-Crux Fund 2 Acquired Exited Closed,cruxlabs.xyz,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Juno Fund 2 Acquired Exited Closed,juno.finance,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-Questbook Fund 2 Acquired Exited Closed,questbook.app,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio
-WIZ** Freight,wizfreight.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-METALBOOK* Steel,metalbook.co.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-BRANDS OF BHARAT* CPG,brandsofbharat.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-LOCOFAST* Apparels,locofast.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-BIZZTM M-commerce,bizztm.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-QUICKSHIFT Warehousing,quickshift.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-PROLANCE Interior design,prolance.co.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-GOODHOME Furniture,thegoodhome.co.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Solar Ladder Climate,solarladder.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-SWITCHON* MFG,switchon.io,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-LEUCINE* Pharma,leucine.io,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Twixor* BFSI,twixor.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-MAXIML Process,maximl.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-DETECT*** Oil & Gas,detecttechnologies.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Doppelio SaaS,doppelio.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Fluxgen Water Intelligence SaaS Platform,fluxgen.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Oorja Computer aided engineering,oorja.energy,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-PEER Robotics,peerrobotics.ai,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-URBAN PIPER** Restaurants,urbanpiper.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-SQUADSTACK** Sales,squadstack.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-EMITRR* Local Services,emitrr.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-DELIGHTREE Franchise Ops,delightree.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-ESHIPZ Couriers,eshipz.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Knit HR,getknit.dev,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Securtime Productivity,securtime.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-BoxPay Fintech,boxpay.tech,,,Axilor Ventures portfolio; NSRCEL (IIM Bangalore) portfolio,https://www.axilor.com/portfolio https://nsrcel.org/portfolio/
-SMARTGOLD Gold,dvarasmartgold.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-CANPE Collections,icanpe.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-LeRemitt Cross-border Payments,leremitt.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-MEDFIN** Elective Surgeries,medfin.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-NUMEN* Cardiac Care,numenhealth.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-5CN* Radiology,5cnetwork.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-CANCER CLINIC Cancer Care,cancerclinics.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-ALYVE Insurance,alyve.health,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Algorithmic Biologics Diagnostics,algorithmicbiologics.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-RESHAMANDI* Silk,reshamandi.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-E-DAIRY Cattle,dvaraedairy.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-KBCols Sciences Biotech,kbcolssciences.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-HEADFONE** Audio,headfone.co.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Newtrace**** Green Hydrogen,newtrace.io,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Etrl Energy**** Energy Storage,e-trnl.energy,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Electric Pe**** EV Charging,electricpe.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-awesomedaddies,awesomedaddies.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio
-Finagg,finagg.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Hitwicket,hitwicket.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Poshn,poshn.co,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-DigiiformerlyCollPoll,digiicampus.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Bolt,bolt.earth,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-OTO,otocapital.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Zuper,zuper.co,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Waggle,mywaggle.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Wayground,wayground.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-MyGate,mygate.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Wheelseye,wheelseye.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-WisdomCircle,wisdomcircle.com,,,Prime Venture Partners portfolio; Huddle portfolio,https://www.primevp.in/portfolio https://www.huddle.work/portfolio
-StrainX,strainx.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Tranzact,letstranzact.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Gilp,glip.gg,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Styldod,styldod.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Desibleai,desible.ai,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Gallabox,gallabox.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Oyela,oyela.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Punch,punch.trade,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-KnightFintech,knightfintech.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Metafin,metafin.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Empirical,empirical.run,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Edify,edify.club,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Klaar,klaarhq.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-FrinksAI,frinks.ai,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Aurm,aurm.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Illumine,illumine.app,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Elchemy,elchemy.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-ZipDial,zipdial.io,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-NivasaFinance,nivasafinance.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Recko,recko.io,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Basil,yourbasil.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Perpule,perpule.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Affable,affable.ai,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Navadhan,navadhan.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Ezetap,ezetap.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Zomint,zomint.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Vidgyor,vidgyor.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Synup,synup.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-SurveySparrow,surveysparrow.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-Zu,zuai.co,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio
-,absolutefoods.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,cureskin.com,,,LetsVenture portfolio; Huddle portfolio,https://www.letsventure.com/portfolio https://www.huddle.work/portfolio
-,botlabdynamics.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,alt-mobility.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,planystech.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,akashalabdhi.space,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,samosaparty.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,burgersinghonline.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,celcius.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,zypp.app,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,kisankonnect.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,farmdidi.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,theweddingcompany.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,mynvax.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,kazam.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,assemblytravel.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,virohan.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,kritsnam.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,zappfresh.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,batxenergies.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,biggiesburger.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,driffle.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,ruskmedia.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,epigeneres.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,basichomeloan.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,manastuspace.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,sunfox.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio
-,astrekinnovations.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,boldcare.in,,,Huddle portfolio,https://www.huddle.work/portfolio
-,brainwired.in,,,Huddle portfolio,https://www.huddle.work/portfolio
-,cellpropulsion.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,evenflowbrands.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,f5refreshment.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,gosocial.io,,,Huddle portfolio,https://www.huddle.work/portfolio
-,huddleup.ai,,,Huddle portfolio,https://www.huddle.work/portfolio
-,jadeforest.in,,,Huddle portfolio,https://www.huddle.work/portfolio
-,lqibev.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,milkinoats.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,moneyplanned.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,mykarehealth.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,neuropixel.ai,,,Huddle portfolio,https://www.huddle.work/portfolio
-,nirmalaya.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,perforacare.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,qlan.gg,,,Huddle portfolio,https://www.huddle.work/portfolio
-,racenergy.in,,,Huddle portfolio,https://www.huddle.work/portfolio
-,rupyo.in,,,Huddle portfolio,https://www.huddle.work/portfolio
-,stepsetgo.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,swageazy.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,thegamingproject.co,,,Huddle portfolio,https://www.huddle.work/portfolio
-,thenewshop.in,,,Huddle portfolio,https://www.huddle.work/portfolio
-,trillbit.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,wakaofoods.com,,,Huddle portfolio,https://www.huddle.work/portfolio
-,wellversed.in,,,Huddle portfolio,https://www.huddle.work/portfolio
-,yobee.co.in,,,Huddle portfolio,https://www.huddle.work/portfolio
-,multipl.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,fundfina.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,boharr.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,rangde.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,wealthynivesh.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,dhiway.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,letskomplai.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,saventh.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,butter.money,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,signalz.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,castler.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,ablecredit.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,larkfinserv.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,pensionbox.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,clevernav.ai,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,xaults.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,bimakavach.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,finsall.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
-,nullpointer.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/
+name,website,city,sector,source,source_url,yc_jobs
+Drip Capital,dripcapital.com,,fintech,Y Combinator (Summer 2015),https://www.ycombinator.com/companies/drip-capital,https://www.ycombinator.com/companies/drip-capital/jobs
+RedCarpetUp,redcarpetup.com,Delhi NCR,fintech,Y Combinator (Summer 2015),https://www.ycombinator.com/companies/redcarpetup,
+GoLorry,golorry.com,Hyderabad,saas,Y Combinator (Winter 2016),https://www.ycombinator.com/companies/golorry,
+Bulk MRO Industrial Supply,bulkmro.com,Mumbai,saas,Y Combinator (Winter 2017),https://www.ycombinator.com/companies/bulk-mro-industrial-supply,
+"Wifi Dabba, Inc.",dabba.com,Bengaluru,consumer,Y Combinator (Winter 2017),https://www.ycombinator.com/companies/wifi-dabba-inc,https://www.ycombinator.com/companies/wifi-dabba-inc/jobs
+OneFin,onefin.in,Bengaluru,fintech,Y Combinator (Winter 2017),https://www.ycombinator.com/companies/onefin,https://www.ycombinator.com/companies/onefin/jobs
+AlgoSurg Inc,algosurg.ai,,healthtech,Y Combinator (Winter 2018),https://www.ycombinator.com/companies/algosurg-inc,
+Helloverify,helloverify.ae,Delhi NCR,saas,Y Combinator (Winter 2018),https://www.ycombinator.com/companies/helloverify,https://www.ycombinator.com/companies/helloverify/jobs
+ZiffyHomes,ziffyhomes.com,Delhi NCR,proptech,Y Combinator (Summer 2018),https://www.ycombinator.com/companies/ziffyhomes,https://www.ycombinator.com/companies/ziffyhomes/jobs
+Swadesh,swadesh.co,Delhi NCR,fintech,Y Combinator (Summer 2019),https://www.ycombinator.com/companies/swadesh,https://www.ycombinator.com/companies/swadesh/jobs
+Skill-lync,skill-lync.com,Chennai,edtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/skill-lync,
+AccioJob,acciojob.com,Delhi NCR,edtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/acciojob,
+Edyst,edyst.com,Hyderabad,edtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/edyst,
+Exly,exlyapp.com,Delhi NCR,consumer,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/exly,
+Cityfurnish,cityfurnish.com,Delhi NCR,consumer,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/cityfurnish,https://www.ycombinator.com/companies/cityfurnish/jobs
+Pulse Active Stations Network,getpulse.in,Hyderabad,healthtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/pulse-active-stations-network,
+Dockup,getdockup.com,Bengaluru,saas,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/dockup,
+Inito,inito.com,Bengaluru,healthtech,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/inito,https://www.ycombinator.com/companies/inito/jobs
+Taali Inc,taalifoods.com,Mumbai,consumer,Y Combinator (Winter 2019),https://www.ycombinator.com/companies/taali-inc,
+Binks,getbinks.com,Bengaluru,consumer,Y Combinator (Summer 2019),https://www.ycombinator.com/companies/binks,https://www.ycombinator.com/companies/binks/jobs
+DocVita,docvita.com,Bengaluru,healthtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/docvita,
+Digi-Prex,digi-prex.com,Hyderabad,healthtech,Y Combinator (Summer 2019),https://www.ycombinator.com/companies/digi-prex,
+Kosh,getkosh.com,Delhi NCR,fintech,Y Combinator (Winter 2020); India Quotient portfolio,https://www.ycombinator.com/companies/kosh https://www.indiaquotient.in/portfolio,
+StayQrious,stayqrious.com,Bengaluru,edtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/stayqrious,
+UrbanKisaan,urbankisaan.com,Hyderabad,industrial,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/urbankisaan,
+farmtheory,farmtheory.in,Bengaluru,saas,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/farmtheory,
+TagMango,tagmango.com,Kolkata,consumer,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/tagmango,
+Morphle Labs,morphlelabs.com,Bengaluru,healthtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/morphle-labs,https://www.ycombinator.com/companies/morphle-labs/jobs
+Zeo Route Planner,zeorouteplanner.com,,saas,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/zeo-route-planner,
+Hiration,hiration.com,Delhi NCR,consumer,Y Combinator (Winter 2020); Prime Venture Partners portfolio,https://www.ycombinator.com/companies/hiration https://www.primevp.in/portfolio,
+Anatomic,askanatomic.com,Delhi NCR,healthtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/anatomic,
+EduRev,edurev.in,Chandigarh,edtech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/edurev,
+Spenny,spennyapp.com,Bengaluru,fintech,Y Combinator (Winter 2020),https://www.ycombinator.com/companies/spenny,
+Explorex,explorex.co,Bengaluru,consumer,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/explorex,https://www.ycombinator.com/companies/explorex/jobs
+Farmako Healthcare,farmako.ai,Delhi NCR,healthtech,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/farmako-healthcare,
+Cradle,cradlefinance.com,Bengaluru,saas,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/cradle,
+WareIQ,wareiq.com,Bengaluru,saas,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/wareiq,
+"MedPiper Technologies, Inc",medpiper.com,Bengaluru,fintech,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/medpiper-technologies-inc,
+Zuddl,zuddl.com,,saas,Y Combinator (Summer 2020),https://www.ycombinator.com/companies/zuddl,https://www.ycombinator.com/companies/zuddl/jobs
+RocketSDR,rocketsdr.ai,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/rocketsdr,https://www.ycombinator.com/companies/rocketsdr/jobs
+GroMo,gromo.in,Delhi NCR,fintech,Y Combinator (Winter 2021); First Cheque portfolio,https://www.ycombinator.com/companies/gromo https://www.firstcheque.vc/portfolio,https://www.ycombinator.com/companies/gromo/jobs
+Flux Auto,fluxauto.ai,Bengaluru,industrial,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/flux-auto,
+Pragmatic Leaders (Ankai Inc),"pragmaticleaders.io, https",Delhi NCR,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/pragmatic-leaders-ankai-inc,
+CashBook,cashbook.in,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/cashbook,
+Bimaplan,bimaplan.co,Bengaluru,fintech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/bimaplan,
+Kodo,kodo.com,,fintech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/kodo,https://www.ycombinator.com/companies/kodo/jobs
+GimBooks,gimbooks.com,,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/gimbooks,
+zingbus,zingbus.com,Delhi NCR,consumer,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/zingbus,
+Veera Health,veerahealth.com,,healthtech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/veera-health,
+Codingal,codingal.com,Bengaluru,edtech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/codingal,https://www.ycombinator.com/companies/codingal/jobs
+Tilt,tilt.bike,Bengaluru,consumer,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/tilt-2,
+Unschool,unschool.in,Hyderabad,edtech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/unschool,
+ZOKO,zoko.io,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/zoko,
+Reclaim Protocol,reclaimprotocol.org,Hyderabad,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/reclaim-protocol,
+Betterhalf,betterhalf.ai,Bengaluru,consumer,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/betterhalf,https://www.ycombinator.com/companies/betterhalf/jobs
+Zealth,zealth-ai.com,Bengaluru,healthtech,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/zealth,
+Swadesi Way,swadesiway.com,Delhi NCR,consumer,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/swadesi-way,
+BusinessOnBot,businessonbot.com,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/businessonbot,https://www.ycombinator.com/companies/businessonbot/jobs
+Voosh,voosh.ai,Bengaluru,saas,Y Combinator (Winter 2021),https://www.ycombinator.com/companies/voosh,
+marketfeed,marketfeed.com,Bengaluru,fintech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/marketfeed,
+FrontPage,front.page,Bengaluru,fintech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/frontpage,https://www.ycombinator.com/companies/frontpage/jobs
+Kalam Labs,kalamlabs.in,,industrial,Y Combinator (Summer 2021); First Cheque portfolio,https://www.ycombinator.com/companies/kalam-labs https://www.firstcheque.vc/portfolio,https://www.ycombinator.com/companies/kalam-labs/jobs
+Koshex,koshex.com,Bengaluru,fintech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/koshex,
+Coulomb AI,coulomb.ai,Bengaluru,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/coulomb-ai,https://www.ycombinator.com/companies/coulomb-ai/jobs
+ODWEN,odwen.co.in,Delhi NCR,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/odwen,
+SalaryBook,salarybook.co.in,Bengaluru,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/salarybook,
+Rivia.AI,rivia.ai,Bengaluru,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/rivia-ai,https://www.ycombinator.com/companies/rivia-ai/jobs
+Advantage Club,advantageclub.co,Delhi NCR,saas,Y Combinator (Summer 2021); Axilor Ventures portfolio,https://www.ycombinator.com/companies/advantage-club https://www.axilor.com/portfolio,
+Swipe,getswipe.in,Hyderabad,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/swipe-2,
+AlgoUniversity,algouniversity.com,Bengaluru,edtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/algouniversity,https://www.ycombinator.com/companies/algouniversity/jobs
+Neodocs,neodocs.in,,healthtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/neodocs,https://www.ycombinator.com/companies/neodocs/jobs
+AppX,appx.co.in,Delhi NCR,edtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/appx,
+Ivy Homes,ivy.homes,Bengaluru,proptech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/ivy-homes,
+SalaryBox,salarybox.in,Delhi NCR,saas,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/salarybox,
+Enerjazz,enerjazz.tech,Delhi NCR,industrial,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/enerjazz,https://www.ycombinator.com/companies/enerjazz/jobs
+Spark Studio,sparkstudio.co,Bengaluru,edtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/spark-studio,
+Infer,infer.so,Bengaluru,saas,Y Combinator (Summer 2021); Antler portfolio (India),https://www.ycombinator.com/companies/infer https://www.antler.co/portfolio,https://www.ycombinator.com/companies/infer/jobs
+Stownest,stownest.com,Bengaluru,consumer,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/stownest,
+Novatr,novatr.com,Delhi NCR,edtech,Y Combinator (Summer 2021),https://www.ycombinator.com/companies/novatr,
+Apollo,apollofirst.xyz,Bengaluru,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/apollo-3,https://www.ycombinator.com/companies/apollo-3/jobs
+InferEdge,inferedge.com,,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/inferedge,https://www.ycombinator.com/companies/inferedge/jobs
+MySivi,mysivi.ai,Bengaluru,edtech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/mysivi,
+Fieldproxy,fieldproxy.ai,Chennai,saas,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/fieldproxy,
+RDash,rdash.io,Delhi NCR,saas,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/rdash,
+National Finance Olympiad,nationalfinanceolympiad.com,Bengaluru,edtech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/national-finance-olympiad,
+RedBrick AI,redbrickai.com,,saas,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/redbrick-ai,
+SALT,salt.pe,Bengaluru,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/salt,
+IMT Care,imt.care,,healthtech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/imt-care,https://www.ycombinator.com/companies/imt-care/jobs
+SpadeWorks,spadeworks.co,Hyderabad,saas,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/spadeworks,
+Kaagaz,kaagaz.app,Delhi NCR,consumer,Y Combinator (Winter 2022); First Cheque portfolio; Axilor Ventures portfolio,https://www.ycombinator.com/companies/kaagaz https://www.firstcheque.vc/portfolio https://www.axilor.com/portfolio,
+PayCrunch,paycrunch.in,Bengaluru,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/paycrunch,
+SaveIN,savein.money,Delhi NCR,healthtech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/savein,
+Material Depot,materialdepot.com,Bengaluru,proptech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/material-depot,https://www.ycombinator.com/companies/material-depot/jobs
+Better Opinions,betteropinions.in,Bengaluru,consumer,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/better-opinions,
+GoSats,gosats.io,Bengaluru,fintech,Y Combinator (Winter 2022),https://www.ycombinator.com/companies/gosats,https://www.ycombinator.com/companies/gosats/jobs
+Clinikally,clinikally.com,Delhi NCR,healthtech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/clinikally,https://www.ycombinator.com/companies/clinikally/jobs
+Coupl,coupl.money,Mumbai,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/coupl,
+Craze,craze.ai,Mumbai,consumer,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/craze,
+EthosX,ethosx.finance,Bengaluru,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/ethosx,
+Raven,startraven.com,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/raven,
+Gullak Money,gullak.money,Bengaluru,fintech,Y Combinator (Summer 2022); LetsVenture portfolio,https://www.ycombinator.com/companies/gullak-money https://www.letsventure.com/portfolio,
+Slidely AI,slidely.ai,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/slidely-ai,
+100x,100x.bot,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/100x,
+Peoplebox.ai,peoplebox.ai,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/peoplebox,
+Maya Labs,mayalabs.io,Bengaluru,saas,Y Combinator (Summer 2022); India Quotient portfolio; First Cheque portfolio,https://www.ycombinator.com/companies/maya-labs https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio,
+CompUp,compup.io,Bengaluru,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/compup,
+PrimeVault,primevault.com,Bengaluru,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/primevault,https://www.ycombinator.com/companies/primevault/jobs
+AlgoTest,algotest.in,Delhi NCR,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/algotest,https://www.ycombinator.com/companies/algotest/jobs
+FlatX,flatx.co,Bengaluru,proptech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/flatx,
+Landeed,landeed.com,Hyderabad,fintech,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/landeed,https://www.ycombinator.com/companies/landeed/jobs
+Cone,getcone.io,Hyderabad,saas,Y Combinator (Summer 2022),https://www.ycombinator.com/companies/cone,
+DrDroid,drdroid.io,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/drdroid,
+ShortLoop,shortloop.dev,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/shortloop,https://www.ycombinator.com/companies/shortloop/jobs
+ClickPe,clickpe.ai,Surat,fintech,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/clickpe,https://www.ycombinator.com/companies/clickpe/jobs
+SuperKalam,superkalam.com,Bengaluru,edtech,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/superkalam,https://www.ycombinator.com/companies/superkalam/jobs
+Clueso,clueso.io,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/clueso,
+Retape,retape.ai,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/retape,
+SuperAPI,trysuperapi.com,Bengaluru,saas,Y Combinator (Winter 2023),https://www.ycombinator.com/companies/superapi,
+CORE,getcore.me,Bengaluru,saas,Y Combinator (Summer 2023),https://www.ycombinator.com/companies/heysol,
+Yenmo,yenmo.in,Bengaluru,fintech,Y Combinator (Winter 2024),https://www.ycombinator.com/companies/yenmo,
+Infinity,infinityapp.in,Bengaluru,fintech,Y Combinator (Winter 2024),https://www.ycombinator.com/companies/infinity,https://www.ycombinator.com/companies/infinity/jobs
+Solari AI,usesolari.ai,Mumbai,saas,Y Combinator (Winter 2024),https://www.ycombinator.com/companies/solari-ai,
+xPay,xpaycheckout.com,Bengaluru,fintech,Y Combinator (Winter 2024),https://www.ycombinator.com/companies/xpay,https://www.ycombinator.com/companies/xpay/jobs
+Paasa,paasa.com,Delhi NCR,fintech,Y Combinator (Summer 2024),https://www.ycombinator.com/companies/paasa,
+SureBright,surebright.com,Delhi NCR,saas,Y Combinator (Summer 2024),https://www.ycombinator.com/companies/surebright,https://www.ycombinator.com/companies/surebright/jobs
+Rowboat Labs,rowboatlabs.com,Bengaluru,consumer,Y Combinator (Summer 2024),https://www.ycombinator.com/companies/rowboat-labs,
+Optifye.ai,optifye.ai,Delhi NCR,saas,Y Combinator (Winter 2025),https://www.ycombinator.com/companies/optifye-ai,https://www.ycombinator.com/companies/optifye-ai/jobs
+Aravolta,aravolta.com,,saas,Y Combinator (Spring 2025),https://www.ycombinator.com/companies/aravolta,https://www.ycombinator.com/companies/aravolta/jobs
+Bolna AI,bolna.ai,Bengaluru,saas,Y Combinator (Fall 2025),https://www.ycombinator.com/companies/bolna-ai,https://www.ycombinator.com/companies/bolna-ai/jobs
+Redapto,redapto.com,Bengaluru,saas,Y Combinator (Fall 2025),https://www.ycombinator.com/companies/redapto,
+Efficient Computation Inc.,ecomp.so,Bengaluru,saas,Y Combinator (Fall 2025),https://www.ycombinator.com/companies/efficient-computation-inc,
+Cardboard,cardboard.ai,Bengaluru,saas,Y Combinator (Winter 2026),https://www.ycombinator.com/companies/cardboard,https://www.ycombinator.com/companies/cardboard/jobs
+Ressl AI,ressl.ai,Bengaluru,saas,Y Combinator (Winter 2026),https://www.ycombinator.com/companies/ressl-ai,
+Lab0,lab0.ai,Bengaluru,saas,Y Combinator (Spring 2026),https://www.ycombinator.com/companies/lab0,https://www.ycombinator.com/companies/lab0/jobs
+Result,result.dev,Mumbai,consumer,Y Combinator (Spring 2026),https://www.ycombinator.com/companies/result,
+Waybill,waybill.to,Bengaluru,saas,Y Combinator (Summer 2026),https://www.ycombinator.com/companies/waybill,
+Adalat AI,adalat.ai,Bengaluru,govtech,Y Combinator (Fall 2026),https://www.ycombinator.com/companies/adalat-ai,https://www.ycombinator.com/companies/adalat-ai/jobs
+Kailash Labs,kailashlabs.com,Bengaluru,saas,Y Combinator (Fall 2026),https://www.ycombinator.com/companies/kailash-labs,
+RouterPlus,routerplus.com,Bengaluru,saas,Y Combinator (Fall 2026),https://www.ycombinator.com/companies/routerplus,
+Adaptive,adaptive.live,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Aignosis,aignosis.in,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio,
+Alt Fashion,myalt.shop,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+APM Medichem,apmmedichem.co.in,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio,
+ApniBus,apnibus.com,,logistics,Antler portfolio (India),https://www.antler.co/portfolio,
+Armory,armory.in,,,Antler portfolio (India),https://www.antler.co/portfolio,
+Aspera Industries,asperaindustries.com,,,Antler portfolio (India),https://www.antler.co/portfolio,
+Autodraft,autodraft.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Bazaar,bazaarnow.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Blink Money,blinkmoney.in,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Cautio,cautio.in,,logistics,Antler portfolio (India),https://www.antler.co/portfolio,
+Chainrisk,chainrisk.io,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+codedamn,codedamn.com,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Collecto,collecto.co.in,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Covrzy,covrzy.com,,fintech,Antler portfolio (India); NSRCEL (IIM Bangalore) portfolio,https://www.antler.co/portfolio https://nsrcel.org/portfolio/,
+Cravv,cravv.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Dimension,dimension.dev,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Dispatch,dispatchnetwork.co,,logistics,Antler portfolio (India),https://www.antler.co/portfolio,
+Dodge AI,getdodge.ai,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Dodo Payments,dodopayments.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Elixir,joinelixir.club,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Enegma,enegma.in,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Figr,figr.design,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Freshcon,freshconindia.com,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Gladful,gladful.in,,d2c,Antler portfolio (India); Huddle portfolio,https://www.antler.co/portfolio https://www.huddle.work/portfolio,
+Green Aero Propulsion,greenaero.in,,,Antler portfolio (India),https://www.antler.co/portfolio,
+HealthCred,healthcred.co.in,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Heltar,heltar.com,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Hexo,hexolabs.com,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+hify,hify.club,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Hirebound,hirebound.io,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+HouseEazy,houseeazy.com,,,Antler portfolio (India),https://www.antler.co/portfolio,
+Inamo,inamo.in,,logistics,Antler portfolio (India); Prime Venture Partners portfolio,https://www.antler.co/portfolio https://www.primevp.in/portfolio,
+IndiaP2P,indiap2p.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Inka Insurance,inkasure.com,,fintech,Antler portfolio (India); NSRCEL (IIM Bangalore) portfolio,https://www.antler.co/portfolio https://nsrcel.org/portfolio/,
+InnerGize,getinnergize.com,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio,
+Inspecity,inspecity.com,,,Antler portfolio (India),https://www.antler.co/portfolio,
+Introbot,introbot.co,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+JB Air,jbair.com,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Keeper,keeper.co.in,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Kenko,gokenko.com,,saas,Antler portfolio (India); Prime Venture Partners portfolio,https://www.antler.co/portfolio https://www.primevp.in/portfolio,
+Kubo Care,kubocare.com,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio,
+Kusho,kusho.ai,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+LogX,logx.network,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Maximize Money,maximize.money,,d2c,Antler portfolio (India); NSRCEL (IIM Bangalore) portfolio,https://www.antler.co/portfolio https://nsrcel.org/portfolio/,
+Meine Electric,meineelectric.com,,climate,Antler portfolio (India),https://www.antler.co/portfolio,
+Milo Drive,milodrive.com,,logistics,Antler portfolio (India),https://www.antler.co/portfolio,
+Mysa,mysa.io,,saas,Antler portfolio (India); NSRCEL (IIM Bangalore) portfolio,https://www.antler.co/portfolio https://nsrcel.org/portfolio/,
+MyWonder,mywonder.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Navana.ai,navana.ai,,ai,Antler portfolio (India),https://www.antler.co/portfolio,
+Navo (formerly Bizup),bizup.app,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Neurofin,neurofin.ai,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Nudge,nudgenow.com,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Nugen Intelligence,nugen.in,,ai,Antler portfolio (India),https://www.antler.co/portfolio,
+Nurturev,nurturev.com,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+October,october.dev,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+OnArrival,onarrival.travel,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+OneCap,onecap.in,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Pascal,pascalailabs.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Plotch.ai,plotch.ai,,ai,Antler portfolio (India),https://www.antler.co/portfolio,
+Project Mirage,aina.co,,ai,Antler portfolio (India),https://www.antler.co/portfolio,
+Proof Of Skill,proofofskill.org,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Pulse Energy,pulseenergy.io,,logistics,Antler portfolio (India),https://www.antler.co/portfolio,
+PYOR,pyor.xyz,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Redacto,redacto.io,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+ReplyAll,replyall.in,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Resollect,resollect.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Rovia,rovia.one,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Saras (formerly Finosauras),finosauras.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Segwise,segwise.ai,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+SignalsHQ,signalshq.io,,saas,Antler portfolio (India),https://www.antler.co/portfolio,
+Sonar Labs,sonarlabs.ai,,,Antler portfolio (India),https://www.antler.co/portfolio,
+Stance Health,stance.health,,healthtech,Antler portfolio (India),https://www.antler.co/portfolio,
+StepChange,stepchange.earth,,climate,Antler portfolio (India),https://www.antler.co/portfolio,
+Storefox.ai,storefox.ai,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+Sustvest,sustvest.com,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+TradeCredit,tradecredit.in,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Tradeface,tradeface.in,,saas,Antler portfolio (India); India Quotient portfolio,https://www.antler.co/portfolio https://www.indiaquotient.in/portfolio,
+Tradomate,tradomate.one,,fintech,Antler portfolio (India),https://www.antler.co/portfolio,
+Turbotork,ttauto.in,,logistics,Antler portfolio (India),https://www.antler.co/portfolio,
+Uncharted AI,uncharted-ai.com,,,Antler portfolio (India),https://www.antler.co/portfolio,
+Wavelength,heywavelength.com,,d2c,Antler portfolio (India),https://www.antler.co/portfolio,
+,convin.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,flabslis.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,heyaway.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,openhouse.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+FleetX,fleetx.io,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio,
+,gocomet.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,dpdzero.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+Blitz,blitznow.in,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio,
+,maino.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,reo.dev,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,gomarble.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,luru.app,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,kim.cc,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,zipteams.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,llumo.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,topmate.io,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,brands.live,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+RecordBook,rekord.in,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio,
+InToGlo,intoglo.com,,,India Quotient portfolio; Huddle portfolio,https://www.indiaquotient.in/portfolio https://www.huddle.work/portfolio,
+,eazypg.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,agrim.app,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,distil.market,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,fyllo.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,myglobalfair.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,kyzo.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,saveo.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,curie.money,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,noveltywealth.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,supermileage.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,trinkerr.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,homeessentials.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,heliumair.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,omli.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,hirobin.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,alaroworld.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,badho.ai,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,clarityapp.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,cosmafertility.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,eluno.co,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,faballey.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,cityflo.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,fixmycurls.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,flynote.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,furnishka.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+Gimi Michi,gimimichi.com,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio,
+,khareclasses.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,oakter.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,platinumrx.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+SpeakX,speakx.ai,,,India Quotient portfolio; First Cheque portfolio,https://www.indiaquotient.in/portfolio https://www.firstcheque.vc/portfolio,
+,truediamond.in,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,justvingo.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,zappchess.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,8club.co,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+,fanztar.com,,,India Quotient portfolio,https://www.indiaquotient.in/portfolio,
+Biddano,biddano.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Capgrid,capgridsolutions.com,,,First Cheque portfolio; Axilor Ventures portfolio,https://www.firstcheque.vc/portfolio https://www.axilor.com/portfolio,
+Fashinza,fashinza.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Freshok,freshok.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Global Fair,globalfair.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Refrens,refrens.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+30 Sundays,30sundays.club,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Drinkprime,drinkprime.in,,,First Cheque portfolio; LetsVenture portfolio,https://www.firstcheque.vc/portfolio https://www.letsventure.com/portfolio,
+Leap Club,leap.club,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Medial,medial.app,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Mingout,mingout.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Rigi,rigi.club,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Scrollme,scrollme.today,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Adorzy,adorzy.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+BRB Chips,brbchips.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Habbit Health,habbithealth.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Lafoli,wearlafoli.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Lorazzo,lorazzo.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+O' Be Cocktails,obecocktails.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Swift,goswift.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Brysk,brysk.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Dubpro.ai,dubpro.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Inspekt Labs,inspektlabs.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Zipy,zipy.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Able Jobs,ablejobs.co,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Hobspace,hobspace.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Kutuki,kutuki.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Outscal,outscal.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Questt,questt.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Claimbuddy,claimbuddy.in,,,First Cheque portfolio; LetsVenture portfolio,https://www.firstcheque.vc/portfolio https://www.letsventure.com/portfolio,
+Happy Credit,happycredit.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Junio,junio.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Onebanc,onebanc.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Onpoint,on-points.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Stratzy,stratzy.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Yellow Metal,yellowmetal.co,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Tamasha,tamasha.live,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Vimobin Labs,vimobin.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+GetCrux,getcrux.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Predis,predis.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Confido Health,burncal.fit,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+ConnectedH,connectedh.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Diagna AI,diagna.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Interview Vector,interviewvector.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Skillbee,skillbee.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Wherehouse,wherehouse.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Customfit.ai,customfit.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Datazip,olake.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Extraaedge,extraaedge.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Good Meetings,goodmeetings.ai,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Looppanel,looppanel.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Mailmodo,mailmodo.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Quoality,quoality.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Revenue Hero,revenuehero.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+TypoApp,typoapp.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Zeda.io,zeda.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Bitespeed,bitespeed.co,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Dashmed,dashmed.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Delight Chat,delightchat.io,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Eazybe,eazybe.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Kaching,kaching.co.in,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Maplemonk,maplemonk.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Rentok,rentok.com,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Astrogate Labs,astrogatelabs.com,,,First Cheque portfolio; Huddle portfolio,https://www.firstcheque.vc/portfolio https://www.huddle.work/portfolio,
+The Eplane Company,eplane.ai,,,First Cheque portfolio; Axilor Ventures portfolio; LetsVenture portfolio,https://www.firstcheque.vc/portfolio https://www.axilor.com/portfolio https://www.letsventure.com/portfolio,
+Crux,cruxlabs.xyz,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Juno,juno.finance,,,First Cheque portfolio,https://www.firstcheque.vc/portfolio,
+Wiz,wizfreight.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Metalbook,metalbook.co.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Brands of Bharat,brandsofbharat.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Locofast,locofast.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+BizzTM,bizztm.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Quickshift,quickshift.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Prolance,prolance.co.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Goodhome,thegoodhome.co.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Solar Ladder,solarladder.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+SwitchOn,switchon.io,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Leucine,leucine.io,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Twixor,twixor.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Maximl,maximl.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Detect,detecttechnologies.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Doppelio,doppelio.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Fluxgen,fluxgen.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Oorja,oorja.energy,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Peer,peerrobotics.ai,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+URBAN PIPER,urbanpiper.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+SquadStack,squadstack.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Emitrr,emitrr.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Delightree,delightree.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+eShipz,eshipz.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Knit,getknit.dev,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Securtime,securtime.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+BoxPay,boxpay.tech,,,Axilor Ventures portfolio; NSRCEL (IIM Bangalore) portfolio,https://www.axilor.com/portfolio https://nsrcel.org/portfolio/,
+SmartGold,dvarasmartgold.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Canpe,icanpe.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+LeRemitt,leremitt.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Medfin,medfin.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Numen,numenhealth.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+5CN,5cnetwork.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+CANCER CLINIC,cancerclinics.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Alyve,alyve.health,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Algorithmic Biologics,algorithmicbiologics.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+RESHAMANDI,reshamandi.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+E-DAIRY,dvaraedairy.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+KBCols Sciences,kbcolssciences.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Headfone,headfone.co.in,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Newtrace,newtrace.io,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Etrl Energy,e-trnl.energy,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Electric Pe,electricpe.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+awesomedaddies,awesomedaddies.com,,,Axilor Ventures portfolio,https://www.axilor.com/portfolio,
+Finagg,finagg.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Hitwicket,hitwicket.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Poshn,poshn.co,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+DigiiformerlyCollPoll,digiicampus.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Bolt,bolt.earth,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+OTO,otocapital.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Zuper,zuper.co,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Waggle,mywaggle.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Wayground,wayground.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+MyGate,mygate.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Wheelseye,wheelseye.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+WisdomCircle,wisdomcircle.com,,,Prime Venture Partners portfolio; Huddle portfolio,https://www.primevp.in/portfolio https://www.huddle.work/portfolio,
+StrainX,strainx.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Tranzact,letstranzact.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Gilp,glip.gg,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Styldod,styldod.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Desibleai,desible.ai,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Gallabox,gallabox.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Oyela,oyela.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Punch,punch.trade,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+KnightFintech,knightfintech.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Metafin,metafin.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Empirical,empirical.run,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Edify,edify.club,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Klaar,klaarhq.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+FrinksAI,frinks.ai,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Aurm,aurm.in,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Illumine,illumine.app,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Elchemy,elchemy.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+ZipDial,zipdial.io,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+NivasaFinance,nivasafinance.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Recko,recko.io,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Basil,yourbasil.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Perpule,perpule.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Affable,affable.ai,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Navadhan,navadhan.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Ezetap,ezetap.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Zomint,zomint.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Vidgyor,vidgyor.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Synup,synup.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+SurveySparrow,surveysparrow.com,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+Zu,zuai.co,,,Prime Venture Partners portfolio,https://www.primevp.in/portfolio,
+,absolutefoods.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+Cureskin,cureskin.com,,,LetsVenture portfolio; Huddle portfolio,https://www.letsventure.com/portfolio https://www.huddle.work/portfolio,
+,botlabdynamics.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,alt-mobility.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,planystech.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,akashalabdhi.space,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,seekhoapp.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,samosaparty.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,burgersinghonline.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,celcius.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,zypp.app,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,kisankonnect.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,farmdidi.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,theweddingcompany.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,mynvax.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,kazam.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,assemblytravel.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,virohan.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,kritsnam.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,zappfresh.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,batxenergies.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,biggiesburger.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,driffle.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,ruskmedia.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,epigeneres.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,basichomeloan.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,manastuspace.com,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+,sunfox.in,,,LetsVenture portfolio,https://www.letsventure.com/portfolio,
+Astrek Innovations,astrekinnovations.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Bold Care,boldcare.in,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Brainwired,brainwired.in,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Cell Propulsion,cellpropulsion.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Evenflow Brands,evenflowbrands.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+F5,f5refreshment.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+,gosocial.io,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Huddle Up,huddleup.ai,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Jade Forest,jadeforest.in,,,Huddle portfolio,https://www.huddle.work/portfolio,
+LQI,lqibev.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Milkin Oats,milkinoats.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Money Planned,moneyplanned.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+MyKare,mykarehealth.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+NeuroPixel.ai,neuropixel.ai,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Nirmalaya,nirmalaya.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Perfora,perforacare.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Qlan,qlan.gg,,,Huddle portfolio,https://www.huddle.work/portfolio,
+RACEnergy,racenergy.in,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Rupyo,rupyo.in,,,Huddle portfolio,https://www.huddle.work/portfolio,
+StepSetGo,stepsetgo.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Swageazy,swageazy.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+The Gaming Project,thegamingproject.co,,,Huddle portfolio,https://www.huddle.work/portfolio,
+The Healthy Company,thehealthycompany.in,,,Huddle portfolio,https://www.huddle.work/portfolio,
+The New Shop,thenewshop.in,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Trillbit Techonologies,trillbit.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Wakao Foods,wakaofoods.com,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Wellversed,wellversed.in,,,Huddle portfolio,https://www.huddle.work/portfolio,
+Yobee Research,yobee.co.in,,,Huddle portfolio,https://www.huddle.work/portfolio,
+,multipl.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,fundfina.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,boharr.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,rangde.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,wealthynivesh.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,dhiway.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,letskomplai.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,saventh.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,butter.money,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,signalz.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,castler.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,ablecredit.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,larkfinserv.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,pensionbox.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,clevernav.ai,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,xaults.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,bimakavach.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,finsall.com,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
+,nullpointer.in,,,NSRCEL (IIM Bangalore) portfolio,https://nsrcel.org/portfolio/,
