@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,7 +16,7 @@ jobs:
       - name: Wikidata facts (matched by official website)
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-          BUDGET_MINUTES: "6"      # oldest first; each company every 14 days once caught up
+          BUDGET_MINUTES: "20"     # oldest first; each company every 14 days once caught up
         run: python fetchers/fetch_wikidata.py
       - name: Funding rounds from headlines
         env:
