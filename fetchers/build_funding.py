@@ -20,9 +20,10 @@ from intel.funding import SCHEMA, build_prompt, check_item, round_text  # noqa: 
 FIELD = "funding_round"
 
 
-def main() -> int:
+def main(only: list[str] | None = None) -> int:
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
-        companies = db.execute("select id, name from companies order by name").fetchall()
+        companies = db.execute("select id, name from companies where %s::text[] is null or slug = any(%s) order by name",
+                               (only or None, only or None)).fetchall()
         for company_id, name in companies:
             news = db.execute(
                 """select title, url, outlet, published_at from news_items
@@ -69,4 +70,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

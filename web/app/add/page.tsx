@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { fileRequest, getCompany, listCompanies } from "@/lib/db";
+import { fileRequest, getCompany, listCompanies, startProcessing } from "@/lib/db";
 import { baseDomain, findCompany, titleScore } from "@/lib/lookup";
 
 export const metadata: Metadata = { title: "Add a company" };
@@ -29,6 +29,7 @@ async function submit(form: FormData) {
     role_title: title || null,
     posting_url: /^https?:\/\//.test(url) ? url : null,
   });
+  await startProcessing();
   redirect(`/add/${id}`);
 }
 
@@ -56,7 +57,7 @@ export default async function AddPage({ searchParams }: Props) {
       <h1>{company ? `Add ${company} to startup-intel` : "Add a company to startup-intel"}</h1>
       <p className="lead">
         We&apos;ll check it&apos;s a startup we cover, find its website and public job board, build its sourced brief, and
-        look for this role. It usually takes about an hour.
+        look for this role. It usually takes a few minutes.
       </p>
       {q.error === "name" && <p className="warn">Please enter the company&apos;s name.</p>}
       <section>
