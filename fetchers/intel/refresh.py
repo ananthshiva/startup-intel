@@ -25,15 +25,20 @@ def read_companies(only: list[str] | None = None) -> list[dict]:
 
 
 def upsert_companies(db, rows: list[dict]) -> dict[str, int]:
-    """slug -> company id, adding or renaming companies as needed."""
-    ids = {}
+    """slug -> company id, adding or renaming companies as needed.
+    Only new or changed rows are written, so fetchers whose runs overlap don't
+    wait on each other's row locks (and hit Supabase's statement timeout)."""
+    have = {slug: (cid, name, website) for cid, slug, name, website in
+            db.execute("select id, slug, name, website from companies").fetchall()}
+    ids = {slug: v[0] for slug, v in have.items()}
+    stale = [c for c in rows if have.get(c["slug"], (None, None, None))[1:] != (c["name"], c["website"])]
     with db.transaction():
-        for c in rows:
+        for c in stale:
             ids[c["slug"]] = db.execute(
                 """insert into companies (slug, name, website) values (%s, %s, %s)
                    on conflict (slug) do update set name = excluded.name, website = excluded.website
                    returning id""", (c["slug"], c["name"], c["website"])).fetchone()[0]
-    return ids
+    return {c["slug"]: ids[c["slug"]] for c in rows}
 
 
 def due(db, task: str, ids: dict[str, int], min_age: timedelta = timedelta(0)) -> list[str]:
