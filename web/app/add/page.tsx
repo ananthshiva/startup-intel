@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { fileRequest, getCompany, listCompanies, startProcessing } from "@/lib/db";
 import { baseDomain, findCompany, titleScore } from "@/lib/lookup";
+import { withTracked } from "@/lib/tracked";
 import OwnKeyField from "./OwnKeyField";
 
 export const metadata: Metadata = { title: "Add a company" };
@@ -45,9 +46,9 @@ export default async function AddPage({ searchParams }: Props) {
 
   // Already covered: go straight to the role, or the brief.
   if (company || domain) {
-    const hit = findCompany(await listCompanies(), company ? [company] : [], domain || null);
+    const hit = findCompany(withTracked(await listCompanies()), company ? [company] : [], domain || null);
     if (hit) {
-      const data = await getCompany(hit.slug);
+      const data = "tracked" in hit ? null : await getCompany(hit.slug);
       const role = title && data ? data.jobs.find((j) => titleScore(title, j.title) >= 0.75) : null;
       redirect(role ? `/c/${hit.slug}/jobs/${role.id}` : `/c/${hit.slug}`);
     }
