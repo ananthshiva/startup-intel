@@ -51,7 +51,7 @@ SEED_CITY = {
 
 FIELDS = ["name", "website", "city", "sector", "careers_url", "ats", "slug", "board_url",
           "api_confirmed", "open_jobs", "bengaluru_jobs", "schema_jobposting", "confidence",
-          "source", "notes"]
+          "source", "source_url", "notes"]
 
 
 def clean_url(u):
@@ -97,6 +97,10 @@ def main():
         rows.append({k: r.get(k, "") for k in FIELDS})
 
     out = ROOT / "data/startups_india.csv"
+    # Keep the rows added by discovery/finalize.py (they have their own source).
+    sources = {"seed list", "public knowledge; website checked by probe"}
+    rows += [{k: r.get(k, "") for k in FIELDS} for r in csv.DictReader(open(out, encoding="utf-8"))
+             if r["source"] not in sources]
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()

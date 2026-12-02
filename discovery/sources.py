@@ -1,0 +1,211 @@
+"""Discovery sources for Indian startups beyond the well-known names.
+
+Every source here is free and public, and allowed by docs/trust-model.md:
+  * Y Combinator's company directory (open dataset at github.com/yc-oss/api),
+  * accelerator and early-stage fund portfolio pages, where the investor itself
+    lists the companies it backed, with a link to each company's website.
+No LinkedIn, Naukri, Crunchbase, Tracxn or Wellfound pages are read.
+
+The parsers are pure functions (tested in tests/test_discovery.py); fetch()
+is the only network call. A source only proposes a name and a website: the
+probe then visits that website to confirm it and find its careers page.
+"""
+
+from __future__ import annotations
+
+import html as htmllib
+import json
+import re
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fetchers"))
+from intel.requests import base_domain, usable_website  # noqa: E402
+
+UA = "startup-intel/0.1 (open-source research project)"
+# The `source` values of rows written by expansion/finalize.py (everything else came from here).
+EXISTING_SOURCES = {"seed list", "public knowledge; website checked by probe"}
+YC_URL = "https://yc-oss.github.io/api/companies/all.json"
+ANTLER_URL = "https://www.antler.co/portfolio"
+
+# Early-stage Indian investors whose portfolio page lists company websites in plain HTML.
+PORTFOLIOS = {
+    "India Quotient": "https://www.indiaquotient.in/portfolio",
+    "First Cheque": "https://www.firstcheque.vc/portfolio",
+    "Axilor Ventures": "https://www.axilor.com/portfolio",
+    "Prime Venture Partners": "https://www.primevp.in/portfolio",
+    "LetsVenture": "https://www.letsventure.com/portfolio",
+    "Huddle": "https://www.huddle.work/portfolio",
+    "NSRCEL (IIM Bangalore)": "https://nsrcel.org/portfolio/",
+}
+
+CITY = [
+    ("Bengaluru", r"bengaluru|bangalore"),
+    ("Delhi NCR", r"gurugram|gurgaon|noida|new delhi|delhi"),
+    ("Mumbai", r"mumbai|navi mumbai|thane"),
+    ("Pune", r"pune"), ("Hyderabad", r"hyderabad|secunderabad"), ("Chennai", r"chennai"),
+    ("Kolkata", r"kolkata"), ("Ahmedabad", r"ahmedabad|gandhinagar"), ("Jaipur", r"jaipur"),
+    ("Kochi", r"kochi|cochin"), ("Indore", r"indore"), ("Chandigarh", r"chandigarh|mohali"),
+    ("Coimbatore", r"coimbatore"), ("Thiruvananthapuram", r"thiruvananthapuram|trivandrum"),
+    ("Bhubaneswar", r"bhubaneswar"), ("Lucknow", r"lucknow"), ("Surat", r"surat"),
+    ("Vadodara", r"vadodara"), ("Mysuru", r"mysuru|mysore"), ("Guwahati", r"guwahati"),
+]
+
+# Links on portfolio pages that are never a portfolio company.
+NOISE = re.compile(
+    r"(^|\.)(gov\.in|nic\.in|gmpg\.org|goo\.gl|typeform\.com|docsend\.com|zohopublic\.in|zohoexternal\.com|"
+    r"cloudfront\.net|cloudinary\.com|supabase\.co|lvxventures\.com|trica\.co|almashines\.com|"
+    r"indiatimes\.com|livemint\.com|techcrunch\.com|yourstory\.com|inc42\.com|"
+    r"entrackr\.com|moneycontrol\.com|business-standard\.com|forbes\.com|forbesindia\.com|thehindu\.com|"
+    r"vccircle\.com|tinyurl\.com|lnkd\.in|bit\.ly|linkedin\.com|twitter\.com|x\.com|facebook\.com|"
+    r"instagram\.com|youtube\.com|youtu\.be|medium\.com|github\.com|google\.com|apple\.com|"
+    r"wa\.me|whatsapp\.com|t\.me|crunchbase\.com|tracxn\.com|wellfound\.com|angel\.co|notion\.site|"
+    r"calendly\.com|webflow\.com|webflow\.io|wordpress\.com|wordpress\.org|w3\.org|schema\.org|"
+    r"website-files\.com|framer\.com|framer\.website|wix\.com|squarespace\.com|hubspot\.com|"
+    r"amazonaws\.com|substack\.com|spotify\.com|bitly\.com|forms\.gle|"
+    r"peppersquare\.com|pixelesq\.com|everything\.design)$", re.I)
+GENERIC = re.compile(r"^(visit|website|visit website|read more|learn more|know more|view|more|link|"
+                     r"open|go|explore|→|↗|>|arrow|logo|image|icon)\b", re.I)
+
+YC_SECTOR = {"Fintech": "fintech", "Education": "edtech", "Healthcare": "healthtech", "B2B": "saas",
+             "Consumer": "consumer", "Industrials": "industrial", "Real Estate and Construction": "proptech",
+             "Government": "govtech"}
+ANTLER_SECTOR = [("fintech", r"fintech|financial"), ("healthtech", r"health"), ("edtech", r"educat|edtech"),
+                 ("ai", r"\bai\b|artificial|machine"), ("saas", r"saas|enterprise|software"),
+                 ("climate", r"climate|energy|sustainab"), ("d2c", r"consumer|commerce|retail"),
+                 ("logistics", r"logistic|mobility|supply"), ("agritech", r"agri|food")]
+
+
+def fetch(url: str, timeout: int = 90) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(60_000_000).decode("utf-8", "replace")
+
+
+def city_of(text: str) -> str:
+    """The Indian city named most often in the text (the earlier one in CITY on a tie)."""
+    best, n = "", 0
+    low = (text or "").lower()
+    for city, pat in CITY:
+        k = len(re.findall(rf"\b(?:{pat})\b", low))
+        if k > n:
+            best, n = city, k
+    return best
+
+
+def _text(s: str) -> str:
+    return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", s)).split()).strip()
+
+
+# ---- Y Combinator ---------------------------------------------------------
+
+def parse_yc(companies: list[dict]) -> list[dict]:
+    """Active YC companies with a location in India."""
+    out = []
+    for c in companies:
+        india = "India" in (c.get("regions") or []) or "India" in (c.get("all_locations") or "")
+        site = usable_website(c.get("website") or "")
+        if not india or (c.get("status") or "").lower() != "active" or not site:
+            continue
+        locs = [x.strip() for x in (c.get("all_locations") or "").split(";")]
+        india_locs = [x for x in locs if "India" in x] or locs
+        out.append({"name": c["name"].strip(), "website": site, "city": city_of(india_locs[0]),
+                    "sector": YC_SECTOR.get(c.get("industry") or "", ""),
+                    "source": f"Y Combinator ({c.get('batch') or 'batch unknown'})",
+                    "source_url": c.get("url") or "https://www.ycombinator.com/companies"})
+    return out
+
+
+# ---- Antler ---------------------------------------------------------------
+
+ANTLER_CARD = re.compile(r"<article\b([^>]*\bdata-filter-country=[^>]*)>(.*?)</article>", re.S)
+
+
+def parse_antler(page: str) -> list[dict]:
+    """Antler's global portfolio page: one <article> per company, with its country as a data attribute."""
+    out = []
+    for attrs, body in ANTLER_CARD.findall(page):
+        a = dict(re.findall(r'(data-[\w-]+)="([^"]*)"', attrs))
+        if "india" not in a.get("data-filter-country", "").lower():
+            continue
+        href = re.search(r'href="(https?://[^"]+)"', body)
+        site = usable_website(href.group(1)) if href else ""
+        name = htmllib.unescape(a.get("data-ph-capture-attribute-company", "")).strip()
+        if not site or not name:
+            continue
+        sectors = htmllib.unescape(a.get("data-filter-sectors", "")).lower()
+        sector = next((s for s, p in ANTLER_SECTOR if re.search(p, sectors)), "")
+        out.append({"name": name, "website": site, "city": "", "sector": sector,
+                    "source": "Antler portfolio (India)", "source_url": ANTLER_URL})
+    return out
+
+
+# ---- Fund portfolio pages -------------------------------------------------
+
+LINK = re.compile(r"<a\b([^>]*?\bhref\s*=\s*[\"'](https?://[^\"'\s>]+)[\"'][^>]*)>(.*?)</a>", re.S | re.I)
+
+
+def _anchor_name(attrs: str, inner: str) -> str:
+    for pat in (r'aria-label\s*=\s*"([^"]+)"', r'title\s*=\s*"([^"]+)"'):
+        m = re.search(pat, attrs, re.I)
+        if m and not GENERIC.match(m.group(1).strip()):
+            return htmllib.unescape(m.group(1)).strip()
+    t = _text(inner)
+    if t and not GENERIC.match(t) and len(t) <= 40:
+        return t
+    m = re.search(r'alt\s*=\s*"([^"]+)"', inner, re.I)
+    if m:
+        alt = re.sub(r"[\s_-]*(logo|image|icon)\s*$", "", htmllib.unescape(m.group(1)), flags=re.I).strip()
+        if alt and not GENERIC.match(alt) and len(alt) <= 40:
+            return alt
+    return ""
+
+
+def parse_portfolio(page: str, fund: str, page_url: str) -> list[dict]:
+    """Company homepages linked from a fund's portfolio page.
+
+    Keeps only links to a site's homepage (no path), on another domain than the
+    fund's, and not a social, news or tooling site. The name comes from the link
+    (aria-label, title, text or logo alt); when the page gives none the probe
+    reads it from the company's own homepage."""
+    own = base_domain(page_url)
+    seen: dict[str, dict] = {}
+    for attrs, href, inner in LINK.findall(page):
+        u = urllib.parse.urlparse(htmllib.unescape(href))
+        if u.path not in ("", "/") or "@" in u.netloc:
+            continue
+        site = usable_website(u.netloc)
+        if not site or site == own or NOISE.search(site) or NOISE.search(u.netloc.lower()):
+            continue
+        name = _anchor_name(attrs, inner)
+        row = seen.setdefault(site, {"name": "", "website": site, "city": "", "sector": "",
+                                     "source": f"{fund} portfolio", "source_url": page_url})
+        row["name"] = row["name"] or name
+    return list(seen.values())
+
+
+def collect(log=print) -> list[dict]:
+    """All sources; a source that fails is reported and skipped."""
+    rows: list[dict] = []
+    try:
+        got = parse_yc(json.loads(fetch(YC_URL)))
+        log(f"Y Combinator: {len(got)}")
+        rows += got
+    except Exception as e:  # noqa: BLE001
+        log(f"Y Combinator unavailable: {e}")
+    try:
+        got = parse_antler(fetch(ANTLER_URL))
+        log(f"Antler: {len(got)}")
+        rows += got
+    except Exception as e:  # noqa: BLE001
+        log(f"Antler unavailable: {e}")
+    for fund, url in PORTFOLIOS.items():
+        try:
+            got = parse_portfolio(fetch(url), fund, url)
+            log(f"{fund}: {len(got)}")
+            rows += got
+        except Exception as e:  # noqa: BLE001
+            log(f"{fund} unavailable: {e}")
+    return rows
