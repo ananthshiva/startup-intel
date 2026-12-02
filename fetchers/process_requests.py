@@ -1,8 +1,9 @@
 """Work through "add this company" requests filed from the browser extension.
 
 For each pending request:
-  1. find the company's own website (given on the form, else Wikidata's
-     official-website property for an item with the same name),
+  1. find the company's own website (given on the form, else Y Combinator's
+     public directory, else Wikidata's official website for an item with the
+     same name),
   2. if a company with that website or name is already covered, point to it,
   3. check it is a startup that fits (turned away only on clear public
      evidence: listed, dissolved, founded over 20 years ago, 10,000+ staff,
@@ -36,10 +37,26 @@ sys.path.insert(0, str(ROOT / "expansion"))
 import build_profiles  # noqa: E402
 import fetch_jobs  # noqa: E402
 from intel import wikidata  # noqa: E402
-from intel.requests import FETCHABLE, base_domain, best_role, fit_check, norm_name, slugify, usable_website  # noqa: E402
+from intel.requests import (FETCHABLE, base_domain, best_role, clean_name, fit_check, norm_name, slugify,  # noqa: E402
+                            usable_website, yc_fit, yc_match)
 
 CSV = ROOT / "data/companies.csv"
 UA = "startup-intel/0.1 (open-source research project)"
+# Y Combinator's public company directory, as an open dataset (github.com/yc-oss/api).
+YC_URL = "https://yc-oss.github.io/api/companies/all.json"
+_yc: list[dict] | None = None
+
+
+def yc_companies() -> list[dict]:
+    global _yc
+    if _yc is None:
+        try:
+            req = urllib.request.Request(YC_URL, headers={"User-Agent": UA})
+            _yc = json.load(urllib.request.urlopen(req, timeout=60))
+        except Exception as e:  # noqa: BLE001
+            print(f"YC directory unavailable: {e}")
+            _yc = []
+    return _yc
 ATS_NAMES = {"greenhouse": "Greenhouse", "lever": "Lever", "ashby": "Ashby"}
 
 
@@ -90,11 +107,15 @@ def find_role(db, slug: str, title: str | None) -> int | None:
 
 
 def process(db, req) -> None:
-    rid, name, website, title = req
-    name = " ".join(name.split())
+    rid, raw_name, website, title = req
+    name, batch = clean_name(raw_name)          # "Weekday AI (YC W21)" -> "Weekday AI", "Winter 2021"
     fields, rows = read_csv()
 
     site = usable_website(website)
+    yc = yc_match(yc_companies(), name, batch, site)
+    if yc:
+        name = yc["name"]                        # the company's own spelling
+        site = site or usable_website(yc.get("website") or "")
     if not site:
         try:
             site = wikidata_website(name)
@@ -122,6 +143,8 @@ def process(db, req) -> None:
         print(f"wikidata facts failed for {site}: {e}")
     india_jobs = int(probe.get("bengaluru_jobs") or 0)
     fits, why = fit_check(facts, where, india_jobs, site, datetime.date.today().year)
+    if fits and yc:
+        fits, why = yc_fit(yc, india_jobs)
     if not fits:
         return finish(db, rid, "not_a_fit", note=why)
 

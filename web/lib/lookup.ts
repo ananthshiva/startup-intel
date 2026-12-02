@@ -6,6 +6,7 @@ const SUFFIXES = /\b(private|pvt|limited|ltd|llp|inc|corp(oration)?|co|company|t
 
 export function normName(s: string): string {
   return s
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, " ") // "Weekday AI (YC W21)"
     .toLowerCase()
     .replace(/&/g, " and ")
     .replace(/\.(com|in|io|ai|co)\b/g, "")
