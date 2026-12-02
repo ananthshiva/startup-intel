@@ -214,6 +214,8 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 .company .name { font-weight: 650; display: block; }
 .company .sub { font-size: 13px; color: var(--muted); }
 .company .sub.none { color: var(--faint); }
+.empty p { margin: 0 0 10px; }
+.empty p:last-child { margin: 0; }
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
 
 /* Brief header */
