@@ -19,8 +19,9 @@ from intel.news import fetch_feed, names_company, parse_feed  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def main() -> int:
-    companies = list(csv.DictReader(open(ROOT / "data/companies.csv", encoding="utf-8")))
+def main(only: list[str] | None = None) -> int:
+    companies = [c for c in csv.DictReader(open(ROOT / "data/companies.csv", encoding="utf-8"))
+                 if not only or c["slug"] in only]
     with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as db:
         for c in companies:
             row = db.execute("select id from companies where slug = %s", (c["slug"],)).fetchone()
@@ -53,4 +54,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

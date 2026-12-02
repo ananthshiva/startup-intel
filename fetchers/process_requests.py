@@ -34,8 +34,11 @@ import psycopg
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(ROOT / "expansion"))
+import build_funding  # noqa: E402
 import build_profiles  # noqa: E402
 import fetch_jobs  # noqa: E402
+import fetch_news  # noqa: E402
+import fetch_wikidata  # noqa: E402
 from intel import wikidata  # noqa: E402
 from intel.requests import (FETCHABLE, base_domain, best_role, clean_name, fit_check, norm_name, slugify,  # noqa: E402
                             usable_website, yc_fit, yc_match)
@@ -161,16 +164,25 @@ def process(db, req) -> None:
                   on conflict (slug) do nothing""", (slug, name, site))
     db.commit()
 
+    # The brief first, so the request page can link to it as soon as possible.
+    for step in (fetch_wikidata.main, fetch_news.main, *((build_profiles.main, build_funding.main)
+                                                          if os.environ.get("GEMINI_API_KEY") else ())):
+        try:
+            step([slug])
+        except Exception as e:  # noqa: BLE001  one missing section shouldn't stop the rest
+            print(f"{step.__module__} failed for {slug}: {e}")
     if ats:
-        fetch_jobs.main([slug])
         note = f"Found its public job board on {ATS_NAMES[ats]} ({probe.get('open_jobs') or 0} open roles)."
     elif probe.get("ats"):
         note = f"Its jobs are on {probe['ats'].title()}, which we can't read yet, so no roles are listed."
     else:
         note = "We found no public job board, so no roles are listed. The brief comes from its own website."
-    if os.environ.get("GEMINI_API_KEY"):
-        build_profiles.main([slug])
-    finish(db, rid, "added", slug, find_role(db, slug, title), note)
+    finish(db, rid, "added", slug, None, note + (" Roles are still loading." if ats else ""))
+
+    # Then its jobs, and the requested role among them.
+    if ats:
+        fetch_jobs.main([slug])
+        finish(db, rid, "added", slug, find_role(db, slug, title), note)
 
 
 def main(limit: int = 10) -> int:

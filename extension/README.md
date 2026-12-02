@@ -9,7 +9,7 @@ careers page). The extension reads the role title and company name on screen and
 - if not, offers **Add to startup-intel**, which opens the site's add page
   pre-filled. After you confirm there, startup-intel finds the company's website
   and public job board, builds its brief and looks for the role
-  (`fetchers/process_requests.py`, hourly). The page shows the progress.
+  (`fetchers/process_requests.py`, started at once, with an hourly backstop). The page shows the progress.
 
 The company name is editable in case the extension guessed wrong.
 
