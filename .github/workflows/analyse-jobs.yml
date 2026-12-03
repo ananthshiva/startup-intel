@@ -6,8 +6,9 @@ on:
         description: "Most jobs to analyse in this run"
         required: false
         default: "100"
-  schedule:
-    - cron: "15 1 * * *"   # daily, 6:45 AM IST, after the job fetch
+  workflow_run:            # after each job fetch, so new postings are there
+    workflows: ["Fetch jobs"]
+    types: [completed]
 jobs:
   analyse:
     runs-on: ubuntu-latest

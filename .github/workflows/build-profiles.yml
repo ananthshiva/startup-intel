@@ -6,8 +6,7 @@ on:
         description: "Company slugs, space-separated (blank = all)"
         required: false
         default: ""
-  schedule:
-    - cron: "0 1 * * *"   # daily, 6:30 AM IST
+  # Started daily by the site's Vercel Cron (web/app/api/cron/daily).
 jobs:
   build:
     runs-on: ubuntu-latest

@@ -1,8 +1,9 @@
 name: Build funding and founders
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 2 * * *"   # daily, 7:30 AM IST, after news
+  workflow_run:            # after each news fetch, so funding headlines are there
+    workflows: ["Fetch news"]
+    types: [completed]
 jobs:
   build:
     runs-on: ubuntu-latest

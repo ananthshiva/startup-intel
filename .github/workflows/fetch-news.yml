@@ -1,8 +1,7 @@
 name: Fetch news
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "45 0 * * *"   # daily, 6:15 AM IST
+  # Started daily by the site's Vercel Cron (web/app/api/cron/daily).
 jobs:
   fetch:
     runs-on: ubuntu-latest
