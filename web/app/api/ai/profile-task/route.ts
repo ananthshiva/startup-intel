@@ -6,8 +6,15 @@ import { getCompany } from "@/lib/db";
 import { hasRecentAiProfile } from "@/lib/ai-profile";
 import { profilePrompt } from "@/lib/ai-prompts";
 import { fetchCompanyPages } from "@/lib/pages";
+import { clientIp, hit as rateLimit } from "@/lib/ratelimit";
 
 export async function GET(req: Request) {
+  const limit = rateLimit("ai-profile-task", clientIp(req.headers), 20, 10 * 60_000);
+  if (!limit.ok)
+    return Response.json(
+      { error: "Too many requests from this address. Please wait a few minutes." },
+      { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": String(limit.retryAfter) } },
+    );
   const slug = new URL(req.url).searchParams.get("slug")?.slice(0, 120) ?? "";
   if (!/^[a-z0-9-]+$/.test(slug)) return Response.json({ error: "Pass a company slug." }, { status: 400 });
   try {

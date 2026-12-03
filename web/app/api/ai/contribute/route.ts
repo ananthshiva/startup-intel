@@ -5,10 +5,17 @@
 
 import { revalidatePath } from "next/cache";
 import { fileContribution, getContribution } from "@/lib/db";
+import { clientIp, hit as rateLimit } from "@/lib/ratelimit";
 
 const MAX_BYTES = 100_000;
 
 export async function POST(req: Request) {
+  const limit = rateLimit("ai-contribute", clientIp(req.headers), 20, 10 * 60_000);
+  if (!limit.ok)
+    return Response.json(
+      { error: "Too many results from this address. Please wait a few minutes." },
+      { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": String(limit.retryAfter) } },
+    );
   const raw = await req.text();
   if (raw.length > MAX_BYTES) return Response.json({ error: "Result too large." }, { status: 413 });
   let body: { kind?: unknown; slug?: unknown; job_id?: unknown; model?: unknown; result?: unknown };
@@ -37,6 +44,12 @@ export async function POST(req: Request) {
 }
 
 export async function GET(req: Request) {
+  const limit = rateLimit("ai-status", clientIp(req.headers), 60, 60_000);
+  if (!limit.ok)
+    return Response.json(
+      { error: "Too many status checks. Please wait a minute." },
+      { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": String(limit.retryAfter) } },
+    );
   const q = new URL(req.url).searchParams;
   const id = q.get("id") ?? "";
   try {
