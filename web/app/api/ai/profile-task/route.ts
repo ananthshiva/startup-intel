@@ -1,5 +1,5 @@
 // What a visitor's browser needs to build a company's AI profile with the
-// visitor's own Gemini key: the prompt, made from the company's own pages,
+// visitor's own AI key: the prompt, made from the company's own pages,
 // which we fetch here. The key itself never comes to this server.
 
 import { getCompany } from "@/lib/db";

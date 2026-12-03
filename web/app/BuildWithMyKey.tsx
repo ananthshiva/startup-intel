@@ -1,10 +1,11 @@
 "use client";
 
-// Run one piece of AI work with the visitor's own Gemini key, from this
-// browser, and send only the answer to us for checking. See lib/gemini.ts.
+// Run one piece of AI work with the visitor's own AI key (Anthropic, OpenAI
+// or Gemini), from this browser, and send only the answer to us for checking.
+// See lib/ai-key.ts.
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { generateJson, loadKey } from "@/lib/gemini";
+import { PROVIDERS, type SavedKey, generateJson, loadKey } from "@/lib/ai-key";
 import { FUNDING_SCHEMA, JOB_SCHEMA, PROFILE_SCHEMA, jobPrompt } from "@/lib/ai-prompts";
 
 type Task =
@@ -32,7 +33,7 @@ export default function BuildWithMyKey({
   autoStart?: boolean;
   reload?: boolean; // reload the page once the result is published, to show it
 }) {
-  const [key, setKey] = useState<string | null | undefined>(undefined);
+  const [key, setKey] = useState<SavedKey | null | undefined>(undefined);
   const [phase, setPhase] = useState<Phase>({ at: "idle" });
   const started = useRef(false);
 
@@ -80,7 +81,7 @@ export default function BuildWithMyKey({
         prompt = jobPrompt(task.title, task.description);
         schema = JOB_SCHEMA;
       }
-      setPhase({ at: "working", step: "Asking Gemini with your key…" });
+      setPhase({ at: "working", step: `Asking ${PROVIDERS[key.provider].name} with your key…` });
       const answer = await generateJson(key, prompt, schema);
       const model = answer.model;
       // Funding answers number the headlines; send which URL each number was.
@@ -140,8 +141,8 @@ export default function BuildWithMyKey({
   if (!key)
     return (
       <p className="muted small">
-        Have a free Gemini API key? <a href="/ai-key">Add it</a> to {label.toLowerCase()} now instead of waiting for
-        our daily run.
+        Have a Claude, GPT or Gemini API key? <a href="/ai-key">Add it</a> to {label.toLowerCase()} now instead of
+        waiting for our daily run.
       </p>
     );
   return (
@@ -149,11 +150,14 @@ export default function BuildWithMyKey({
       {phase.at === "idle" && (
         <>
           <button className="button" onClick={run}>
-            {label} with your Gemini key
+            {label} with your {PROVIDERS[key.provider].name} key
           </button>
           <p className="muted small">
-            Uses one request from your key&apos;s free quota. Your key goes only to Google; we receive the answer, check
-            every quote against the source ourselves, and publish only what passes.
+            {PROVIDERS[key.provider].free
+              ? "Uses one request from your key's free quota."
+              : "Uses one request on your account, usually a few cents."}{" "}
+            Your key goes only to {PROVIDERS[key.provider].company}; we receive the answer, check every quote against the
+            source ourselves, and publish only what passes.
           </p>
         </>
       )}
