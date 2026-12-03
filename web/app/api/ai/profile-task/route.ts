@@ -6,10 +6,10 @@ import { getCompany } from "@/lib/db";
 import { hasRecentAiProfile } from "@/lib/ai-profile";
 import { profilePrompt } from "@/lib/ai-prompts";
 import { fetchCompanyPages } from "@/lib/pages";
-import { clientIp, hit } from "@/lib/ratelimit";
+import { clientIp, hit as rateLimit } from "@/lib/ratelimit";
 
 export async function GET(req: Request) {
-  const limit = hit("ai-profile-task", clientIp(req.headers), 20, 10 * 60_000);
+  const limit = rateLimit("ai-profile-task", clientIp(req.headers), 20, 10 * 60_000);
   if (!limit.ok)
     return Response.json(
       { error: "Too many requests from this address. Please wait a few minutes." },

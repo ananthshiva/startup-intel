@@ -4,12 +4,12 @@
 
 import { getCompany } from "@/lib/db";
 import { fundingPrompt } from "@/lib/ai-prompts";
-import { clientIp, hit } from "@/lib/ratelimit";
+import { clientIp, hit as rateLimit } from "@/lib/ratelimit";
 
 const FUNDING_CATEGORIES = ["funding", "financials", "acquisition"];
 
 export async function GET(req: Request) {
-  const limit = hit("ai-funding-task", clientIp(req.headers), 30, 10 * 60_000);
+  const limit = rateLimit("ai-funding-task", clientIp(req.headers), 30, 10 * 60_000);
   if (!limit.ok)
     return Response.json(
       { error: "Too many requests from this address. Please wait a few minutes." },

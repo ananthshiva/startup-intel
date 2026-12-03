@@ -60,7 +60,10 @@ function result(data, site, job, company) {
       link(addUrl(site, job, company), `Add ${company || "this company"} to startup-intel ↗`, "btn"));
   return h("div", { class: "card" },
     h("strong", {}, data.company.name),
-    h("div", { class: "muted small" }, `${data.open_roles} open roles on its public board · ${data.headlines} recent headlines`),
+    h("div", { class: "muted small" }, data.jobs_synced === false
+      ? `Jobs not synced yet · ${data.headlines} recent headlines`
+      : `${data.open_roles} open roles on its public board · ${data.headlines} recent headlines`),
+    !data.brief.length && h("p", { class: "small" }, "Its brief is still being built from public sources. Open it to see what's known so far, or build the full profile with your own free AI key."),
     data.brief.map((c) =>
       h("details", {},
         h("summary", {}, h("span", { class: `label ${c.label}` }, LABEL[c.label] ?? c.label), " ", FIELD[c.field] ?? c.field, ": ", c.value),
@@ -69,7 +72,7 @@ function result(data, site, job, company) {
     data.roles.length > 0
       ? h("div", {}, h("h2", {}, "This role on startup-intel"),
           h("ul", {}, data.roles.map((r) => h("li", {}, link(r.url, r.title), r.location ? h("span", { class: "muted" }, ` · ${r.location}`) : null))))
-      : job.title && h("p", { class: "muted small" }, "This role isn't on the company's public job board, so it isn't on startup-intel."),
+      : job.title && data.jobs_synced !== false && h("p", { class: "muted small" }, "This role isn't on the company's public job board, so it isn't on startup-intel."),
     link(data.brief_url, "Open the full brief ↗", "btn"));
 }
 

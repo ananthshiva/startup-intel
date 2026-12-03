@@ -5,7 +5,8 @@
 
 import { getCompany, listCompanies } from "@/lib/db";
 import { findCompany, titleScore } from "@/lib/lookup";
-import { clientIp, hit } from "@/lib/ratelimit";
+import { clientIp, hit as rateLimit } from "@/lib/ratelimit";
+import { bySlug, withTracked } from "@/lib/tracked";
 
 export const revalidate = 600;
 
@@ -24,7 +25,7 @@ const LOOKUP_LIMIT = 30;
 const LOOKUP_WINDOW_MS = 60_000;
 
 export async function GET(req: Request) {
-  const limit = hit("lookup", clientIp(req.headers), LOOKUP_LIMIT, LOOKUP_WINDOW_MS);
+  const limit = rateLimit("lookup", clientIp(req.headers), LOOKUP_LIMIT, LOOKUP_WINDOW_MS);
   if (!limit.ok)
     return Response.json(
       { error: "Too many lookups from this address. Please wait a minute and try again." },
@@ -39,12 +40,27 @@ export async function GET(req: Request) {
     return Response.json({ error: "Pass company and/or domain." }, { status: 400, headers: NO_STORE });
 
   try {
-    const hit = findCompany(await listCompanies(), names, domain);
+    const hit = findCompany(withTracked(await listCompanies()), names, domain);
     if (!hit) return Response.json({ found: false }, { headers: HEADERS });
-    const data = await getCompany(hit.slug);
-    if (!data) return Response.json({ found: false }, { headers: HEADERS });
-
     const base = new URL(req.url).origin;
+    const synced = bySlug.get(hit.slug)?.y !== 0;
+    const data = await getCompany(hit.slug);
+    // Tracked, but the fetchers haven't reached it yet: its brief page exists, with little on it so far.
+    if (!data)
+      return Response.json(
+        {
+          found: true,
+          company: { name: hit.name, slug: hit.slug, website: hit.website },
+          brief_url: `${base}/c/${hit.slug}`,
+          brief: [],
+          open_roles: 0,
+          jobs_synced: false,
+          headlines: 0,
+          roles: [],
+        },
+        { headers: HEADERS },
+      );
+
     const brief = data.claims
       .filter((c) => BRIEF_FIELDS.includes(c.field) && c.label !== "unavailable" && c.value)
       .map((c) => ({
@@ -76,6 +92,7 @@ export async function GET(req: Request) {
         brief_url: `${base}/c/${data.company.slug}`,
         brief,
         open_roles: data.jobs.length,
+        jobs_synced: synced,
         headlines: data.news.length,
         roles,
       },

@@ -178,7 +178,7 @@ export async function getRequest(id: string): Promise<RequestStatus | null> {
 // Without it, requests are still picked up by the hourly run.
 export const startProcessing = () => dispatch("process-requests.yml");
 
-async function dispatch(workflow: string): Promise<boolean> {
+export async function dispatch(workflow: string): Promise<boolean> {
   const token = process.env.GITHUB_DISPATCH_TOKEN?.trim();
   const repo = process.env.GITHUB_REPOSITORY?.trim() || "ananthshiva/startup-intel";
   if (!token) return false;

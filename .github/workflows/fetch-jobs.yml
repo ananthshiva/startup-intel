@@ -1,8 +1,8 @@
 name: Fetch jobs
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "30 0 * * *"   # daily, 6:00 AM IST
+  # Started daily by the site's Vercel Cron (web/app/api/cron/daily), because
+  # GitHub never ran this repository's schedules.
 jobs:
   fetch:
     runs-on: ubuntu-latest

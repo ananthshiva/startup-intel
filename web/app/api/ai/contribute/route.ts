@@ -5,12 +5,12 @@
 
 import { revalidatePath } from "next/cache";
 import { fileContribution, getContribution } from "@/lib/db";
-import { clientIp, hit } from "@/lib/ratelimit";
+import { clientIp, hit as rateLimit } from "@/lib/ratelimit";
 
 const MAX_BYTES = 100_000;
 
 export async function POST(req: Request) {
-  const limit = hit("ai-contribute", clientIp(req.headers), 20, 10 * 60_000);
+  const limit = rateLimit("ai-contribute", clientIp(req.headers), 20, 10 * 60_000);
   if (!limit.ok)
     return Response.json(
       { error: "Too many results from this address. Please wait a few minutes." },
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
 }
 
 export async function GET(req: Request) {
-  const limit = hit("ai-status", clientIp(req.headers), 60, 60_000);
+  const limit = rateLimit("ai-status", clientIp(req.headers), 60, 60_000);
   if (!limit.ok)
     return Response.json(
       { error: "Too many status checks. Please wait a minute." },

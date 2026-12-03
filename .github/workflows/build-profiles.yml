@@ -6,12 +6,11 @@ on:
         description: "Company slugs, space-separated (blank = all)"
         required: false
         default: ""
-  schedule:
-    - cron: "0 1 * * *"   # daily, 6:30 AM IST
+  # Started daily by the site's Vercel Cron (web/app/api/cron/daily).
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +22,6 @@ jobs:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SLUGS: ${{ github.event.inputs.companies }}
-          BUDGET_MINUTES: "8"      # AI-free homepage descriptions fill the rest of the time
+          BUDGET_MINUTES: "30"     # AI-free homepage descriptions fill the rest of the time
           MAX_COMPANIES: "15"      # AI profiles a day: the Gemini free tier allows only a few dozen calls
         run: python fetchers/build_profiles.py $SLUGS

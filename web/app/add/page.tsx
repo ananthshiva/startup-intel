@@ -3,7 +3,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { fileRequest, getCompany, listCompanies, startProcessing } from "@/lib/db";
 import { baseDomain, findCompany, titleScore } from "@/lib/lookup";
-import { clientIp, hit } from "@/lib/ratelimit";
+import { clientIp, hit as rateLimit } from "@/lib/ratelimit";
+import { withTracked } from "@/lib/tracked";
 import OwnKeyField from "./OwnKeyField";
 
 export const metadata: Metadata = { title: "Add a company" };
@@ -18,7 +19,7 @@ const JOB_SITE = /(^|\.)(linkedin\.com|naukri\.com|indeed\.(com|co\.in)|glassdoo
 async function submit(form: FormData) {
   "use server";
   // Each request starts a GitHub Actions run, so one address gets a handful.
-  if (!hit("add", clientIp(await headers()), 5, 10 * 60_000).ok) redirect("/add?error=busy");
+  if (!rateLimit("add", clientIp(await headers()), 5, 10 * 60_000).ok) redirect("/add?error=busy");
   const company = String(form.get("company") ?? "").trim().slice(0, 120);
   if (company.length < 2) redirect("/add?error=name");
   let website = String(form.get("website") ?? "").trim().slice(0, 200);
@@ -55,9 +56,9 @@ export default async function AddPage({ searchParams }: Props) {
 
   // Already covered: go straight to the role, or the brief.
   if (company || domain) {
-    const hit = findCompany(await listCompanies(), company ? [company] : [], domain || null);
+    const hit = findCompany(withTracked(await listCompanies()), company ? [company] : [], domain || null);
     if (hit) {
-      const data = await getCompany(hit.slug);
+      const data = "tracked" in hit ? null : await getCompany(hit.slug);
       const role = title && data ? data.jobs.find((j) => titleScore(title, j.title) >= 0.75) : null;
       redirect(role ? `/c/${hit.slug}/jobs/${role.id}` : `/c/${hit.slug}`);
     }

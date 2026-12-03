@@ -7,6 +7,11 @@ export type CompanyItem = { slug: string; name: string; website: string | null; 
 
 const PAGE = 60;
 
+// "Observe AI" finds Observe.AI and "bengaluru fintech" finds fintechs in Bengaluru:
+// punctuation is ignored and every word must match the name, website, city or sector.
+const flat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+const words = (s: string) => s.toLowerCase().split(/\s+/).map(flat).filter(Boolean);
+
 const initials = (name: string) =>
   name
     .split(/[\s.]+/)
@@ -28,18 +33,18 @@ export function CompanyList({ companies }: { companies: CompanyItem[] }) {
   const [limit, setLimit] = useState(PAGE);
 
   const shown = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    const xs = companies.filter(
-      (c) =>
-        (!hiringOnly || c.roles > 0) &&
-        (!needle ||
-          c.name.toLowerCase().includes(needle) ||
-          (c.website ?? "").toLowerCase().includes(needle) ||
-          c.place.toLowerCase().includes(needle)),
-    );
+    const needle = flat(q);
+    const terms = words(q);
+    const xs = companies.filter((c) => {
+      if (hiringOnly && !c.roles) return false;
+      if (!needle) return true;
+      const name = flat(c.name);
+      const hay = `${name} ${flat(c.website ?? "")} ${c.place.toLowerCase().split(/\s*·\s*/).map(flat).join(" ")}`;
+      return name.includes(needle) || terms.every((t) => hay.includes(t));
+    });
     // Exact and prefix name matches first, so "zepto" finds Zepto before "Zeptonow"-style namesakes.
     const rank = (c: CompanyItem) => {
-      const n = c.name.toLowerCase();
+      const n = flat(c.name);
       return !needle ? 0 : n === needle ? 0 : n.startsWith(needle) ? 1 : 2;
     };
     return [...xs].sort(
@@ -89,7 +94,20 @@ export function CompanyList({ companies }: { companies: CompanyItem[] }) {
         {shown.length.toLocaleString("en-IN")} startup{shown.length === 1 ? "" : "s"}
       </p>
       {shown.length === 0 ? (
-        <p className="empty">No startups match &ldquo;{q}&rdquo;.</p>
+        <div className="empty">
+          <p>
+            No startups match &ldquo;{q}&rdquo;{hiringOnly ? " among those hiring now" : ""}.
+          </p>
+          {q.trim().length >= 2 && (
+            <p>
+              Know it&apos;s a startup in India?{" "}
+              <a className="button" href={`/add?company=${encodeURIComponent(q.trim())}`}>
+                Add {q.trim()} to startup-intel
+              </a>
+            </p>
+          )}
+          <p className="muted small">We build its sourced brief from public sources, usually within a few minutes.</p>
+        </div>
       ) : (
         <ul className="companies">
           {shown.slice(0, limit).map((c) => (

@@ -1,12 +1,11 @@
 name: Fetch news
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "45 0 * * *"   # daily, 6:15 AM IST
+  # Started daily by the site's Vercel Cron (web/app/api/cron/daily).
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,5 +15,5 @@ jobs:
       - name: Pull headlines from Google News RSS
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-          BUDGET_MINUTES: "6"      # ~150 companies a day, stalest first: each refreshed every ~week
+          BUDGET_MINUTES: "30"     # ~600 companies a day, stalest first: all ~1,000 every 2 days (Actions minutes are free on a public repo)
         run: python fetchers/fetch_news.py
