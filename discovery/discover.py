@@ -24,14 +24,26 @@ FIELDS = ["name", "website", "city", "sector", "source", "source_url", "yc_jobs"
           *BSM_KEYS]
 
 
-def known() -> tuple[set[str], set[str]]:
-    sites, names = set(), set()
-    for f in ("data/startups_india.csv", "data/companies.csv"):
-        for r in csv.DictReader(open(ROOT / f, encoding="utf-8")):
-            if r.get("source", "") and r["source"] not in sources.EXISTING_SOURCES:
-                continue    # an earlier discovery row: rediscover it so its facts stay current
-            sites.add(usable_website(r.get("website", "")))
-            names.add(norm_name(r.get("name", "")))
+def known(root: Path = ROOT) -> tuple[set[str], set[str]]:
+    """Websites and names the list already covers, not counting earlier discoveries.
+
+    Earlier discovery rows are rediscovered so their facts stay current. to_site.py
+    also copies them into data/companies.csv (without a source), so a companies.csv
+    row with the website of a discovery row counts as a discovery too."""
+    sites, names, found = set(), set(), set()
+    for r in csv.DictReader(open(root / "data/startups_india.csv", encoding="utf-8")):
+        site = usable_website(r.get("website", ""))
+        if r.get("source", "") and r["source"] not in sources.EXISTING_SOURCES:
+            found.add(site)
+            continue
+        sites.add(site)
+        names.add(norm_name(r.get("name", "")))
+    for r in csv.DictReader(open(root / "data/companies.csv", encoding="utf-8")):
+        site = usable_website(r.get("website", ""))
+        if site in found and site not in sites:
+            continue
+        sites.add(site)
+        names.add(norm_name(r.get("name", "")))
     sites.discard("")
     names.discard("")
     return sites, names

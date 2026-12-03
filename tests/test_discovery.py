@@ -229,3 +229,14 @@ def test_bangalore_startup_map_keeps_startups_with_hiring_info():
 def test_bangalore_startup_map_hiring_goes_into_notes():
     row, _ = finalize.decide(_probed(source="Bangalore Startup Map", bsm_hiring="3 open roles: 3 engineering"))
     assert "Bangalore Startup Map lists 3 open roles: 3 engineering" in row["notes"]
+
+
+def test_known_does_not_count_earlier_discoveries_copied_to_the_site(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/startups_india.csv").write_text(
+        "name,website,source\nRazorpay,razorpay.com,seed list\nConvin,convin.ai,Antler portfolio (India)\n")
+    (tmp_path / "data/companies.csv").write_text(
+        "slug,name,website\nrazorpay,Razorpay,razorpay.com\nconvin,Convin,convin.ai\nzerodha,Zerodha,zerodha.com\n")
+    sites, names = discover.known(tmp_path)
+    assert sites == {"razorpay.com", "zerodha.com"}
+    assert "convin" not in names
