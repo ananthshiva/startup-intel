@@ -1,6 +1,6 @@
 name: Discover startups
-# Finds Indian startups the list doesn't cover yet (Y Combinator's directory, Antler and
-# early-stage fund portfolios; see discovery/README.md), probes their own websites for a
+# Finds Indian startups the list doesn't cover yet (Y Combinator's directory, the Bangalore
+# Startup Map, Antler and early-stage fund portfolios; see discovery/README.md), probes their own websites for a
 # careers page and job board, puts those with a job board the site can sync on the site
 # (data/companies.csv), lists the rest on /startups, and commits the result to the branch it ran on.
 on:

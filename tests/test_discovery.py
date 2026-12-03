@@ -187,3 +187,45 @@ def test_to_site_adds_every_startup_but_syncs_only_trusted_boards():
 def test_one_word_names_get_a_narrower_news_search():
     assert to_site.news_query("Swift") == '"Swift" (startup OR founder OR funding OR raises)'
     assert to_site.news_query("Huddle Up") == ""
+
+
+def _bsm_page(companies: list[dict], roles: dict) -> str:
+    """The homepage's shape: the data streamed as escaped self.__next_f chunks, split mid-object."""
+    import json
+    payload = '9:["$","div",null,{"initial":' + json.dumps({"companies": companies, "roles": roles}) + "}]\n"
+    half = len(payload) // 2
+    chunks = [payload[:half], payload[half:]]
+    return "<html><body>" + "".join(
+        f"<script>self.__next_f.push([1,{json.dumps(c)}])</script>" for c in chunks) + "</body></html>"
+
+
+def test_bangalore_startup_map_keeps_startups_with_hiring_info():
+    co = lambda **k: {"name": "X", "slug": "x", "kind": "startup", "stage": "Seed", "sector": "SaaS",
+                      "tags": [], "area": "HSR Layout", "website": "https://x.com", "founded_year": "$undefined", **k}
+    companies = [
+        co(name="Quiet", slug="quiet", website="https://www.quiet.in", sector="Edtech"),
+        co(name="Atlan", slug="atlan", website="https://atlan.com/?ref=map"),
+        co(name="Accel India", slug="accel-india", kind="vc", website="https://accel.com"),
+        co(name="Old Co", slug="old-co", stage="Acquired", website="https://old.co"),
+        co(name="ABB India", slug="abb-india", stage="Public", website="https://abb.com"),
+        co(name="Bosch GCC", slug="bosch", stage="$undefined", tags=["GCC", "captive centre"], website="https://bosch.in"),
+        co(name="No Site", slug="no-site", website=""),
+    ]
+    roles = {"atlan": [{"track": "engineering", "seniority": "lead"}, {"track": "engineering", "seniority": "mid"},
+                       {"track": "data_ai", "seniority": "senior"}, {"track": "gtm", "seniority": "mid"}],
+             "quiet": [{"track": "ops", "seniority": "junior"}],
+             "bosch": [{"track": "engineering"}] * 5}
+    got = sources.parse_bsm(_bsm_page(companies, roles))
+    assert [(r["name"], r["website"]) for r in got] == [("Atlan", "atlan.com"), ("Quiet", "quiet.in")]
+    atlan = got[0]
+    assert atlan["city"] == "Bengaluru" and atlan["sector"] == "saas"
+    assert atlan["source"] == "Bangalore Startup Map"
+    assert atlan["source_url"] == "https://www.bangalorestartupmap.com/company/atlan"
+    assert (atlan["bsm_roles"], atlan["bsm_engineering_roles"]) == (4, 2)
+    assert atlan["bsm_hiring"] == "4 open roles: 2 engineering, 1 data & AI"
+    assert got[1]["bsm_hiring"] == "1 open role" and got[1]["bsm_engineering_roles"] == ""
+
+
+def test_bangalore_startup_map_hiring_goes_into_notes():
+    row, _ = finalize.decide(_probed(source="Bangalore Startup Map", bsm_hiring="3 open roles: 3 engineering"))
+    assert "Bangalore Startup Map lists 3 open roles: 3 engineering" in row["notes"]

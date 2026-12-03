@@ -13,7 +13,14 @@ Crunchbase, Tracxn or Wellfound):
 |---|---|---|
 | Y Combinator's directory ([yc-oss/api](https://github.com/yc-oss/api)) | name, website, city, batch, industry, hiring flag | active, located in India, not a nonprofit |
 | [Antler portfolio](https://www.antler.co/portfolio) | name, website, sectors | country India |
+| [Bangalore Startup Map](https://www.bangalorestartupmap.com/) | name, website, sector, open roles by field (engineering, data & AI, product, design...) | startups only: no investors, listed or acquired companies, or big companies' captive centres (GCCs) |
 | Portfolio pages of early-stage Indian investors: India Quotient, First Cheque, Axilor Ventures, Prime Venture Partners, LetsVenture, Huddle, NSRCEL (IIM Bangalore) | company websites linked by the investor | not tagged acquired, exited or closed |
+
+The Bangalore Startup Map is read with one request to its homepage, which embeds every
+company and the count of its open roles (robots.txt allows it; its `/api/` is disallowed
+and never called). It gives no job titles or links, so the hiring counts go into the
+row's `notes` ("Bangalore Startup Map lists 12 open roles: 5 engineering") and the probe
+still finds the company's own careers page. Companies hiring engineers are probed first.
 
 A source is a "Reported" claim (the investor or accelerator says it backed the
 company). Every row keeps its `source` and `source_url`; a company found by

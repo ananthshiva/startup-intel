@@ -19,7 +19,9 @@ sys.path.insert(0, str(HERE))
 import sources  # noqa: E402
 from intel.requests import norm_name, usable_website  # noqa: E402
 
-FIELDS = ["name", "website", "city", "sector", "source", "source_url", "yc_jobs"]
+BSM_KEYS = ("bsm_roles", "bsm_engineering_roles", "bsm_hiring")
+FIELDS = ["name", "website", "city", "sector", "source", "source_url", "yc_jobs",
+          *BSM_KEYS]
 
 
 def known() -> tuple[set[str], set[str]]:
@@ -49,6 +51,9 @@ def merge(rows: list[dict], sites: set[str], names: set[str]) -> list[dict]:
             continue
         for k in ("name", "city", "sector", "yc_jobs"):
             cur[k] = cur.get(k) or r.get(k, "")
+        for k in BSM_KEYS:
+            if r.get(k) and not cur.get(k):
+                cur[k] = r[k]
         if r["source"] not in cur["source"].split("; "):
             cur["source"] += "; " + r["source"]
             cur["source_url"] += " " + r["source_url"]
