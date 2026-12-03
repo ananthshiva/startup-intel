@@ -4,6 +4,8 @@ import { getCompany, type Claim, type JobWithAnalysisFlag as Job, type News } fr
 import { bySlug, sectorName, type DirectoryItem } from "@/lib/tracked";
 import { Label, Legend } from "../../Label";
 import FundingAndFounders from "./Funding";
+import AtAGlance, { searchUrl } from "./AtAGlance";
+import { mapProfile, mapRetrieved } from "@/lib/map-profiles";
 import BuildWithMyKey from "../../BuildWithMyKey";
 import { describeModel, hasRecentAiProfile } from "@/lib/ai-profile";
 
@@ -230,6 +232,7 @@ export default async function CompanyPage({ params }: Props) {
     .map((w) => w[0]!.toUpperCase())
     .join("");
   const verified = claims.filter((c) => c.label === "verified").length;
+  const map = mapProfile(company.slug);
 
   return (
     <article>
@@ -241,17 +244,37 @@ export default async function CompanyPage({ params }: Props) {
           {initials}
         </span>
         <div>
-          <h1>{company.name}</h1>
-          {company.website && (
+          <h1>
+            {company.name}
+            {map?.stage && (
+              <span className="stage-badge" title="Stage on the Bangalore Startup Map (Reported)">
+                {map.stage}
+              </span>
+            )}
+          </h1>
+          {(company.website || place) && (
             <p>
-              <a href={`https://${company.website}`} rel="noopener" target="_blank">
-                {company.website} ↗
-              </a>
-              {place && <span className="muted"> · {place}</span>}
+              {company.website && (
+                <a href={`https://${company.website}`} rel="noopener" target="_blank">
+                  {company.website} ↗
+                </a>
+              )}
+              {place && <span className="muted">{company.website ? " · " : ""}{place}</span>}
             </p>
           )}
         </div>
       </div>
+      <p className="brief-actions">
+        {company.website ? (
+          <a className="button" href={`https://${company.website}`} rel="noopener" target="_blank">
+            Visit website ↗
+          </a>
+        ) : (
+          <a className="button" href={searchUrl(company.name)} rel="noopener" target="_blank" title="We don't have its website, so this searches the web for it">
+            Find its website ↗
+          </a>
+        )}
+      </p>
       <div className="facts-row">
         <span className="pill">{synced ? <><strong>{jobs.length}</strong> open roles</> : "Jobs not synced"}</span>
         <span className="pill">
@@ -269,6 +292,14 @@ export default async function CompanyPage({ params }: Props) {
           Unavailable.
         </p>
       )}
+
+      <AtAGlance
+        company={company.name}
+        claims={claims}
+        sector={listed ? sectorName(listed.s) : ""}
+        map={map}
+        mapRetrieved={mapRetrieved}
+      />
 
       <nav className="toc" aria-label="On this page">
         <a href="#business">The business</a>

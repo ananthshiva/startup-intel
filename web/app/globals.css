@@ -286,3 +286,15 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 
 .byok { margin: 8px 0 16px; }
 .byok .button { margin-bottom: 6px; }
+
+/* Brief: stage badge, website button and the at-a-glance facts list. */
+.stage-badge { display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 999px; background: var(--unavailable-soft); color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0; vertical-align: 6px; }
+.brief-actions { margin: 0 0 12px; }
+.glance dl { margin: 0 0 10px; }
+.glance-row { padding: 10px 0; border-top: 1px solid var(--line); }
+.glance-row:first-child { border-top: 0; padding-top: 0; }
+.glance dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.glance dd { margin: 2px 0 0; display: flex; gap: 10px; align-items: baseline; justify-content: space-between; }
+.glance-value { min-width: 0; }
+.glance dd .label { flex: none; font-size: 11px; padding: 3px 7px 3px 6px; }
+.people { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
