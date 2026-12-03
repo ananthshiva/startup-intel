@@ -286,3 +286,4 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 
 .byok { margin: 8px 0 16px; }
 .byok .button { margin-bottom: 6px; }
+.roles-search { margin-top: 10px; }
