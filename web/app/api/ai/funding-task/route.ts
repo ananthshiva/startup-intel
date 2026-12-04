@@ -1,5 +1,5 @@
 // What a visitor's browser needs to read a company's funding headlines with
-// the visitor's own Gemini key: the prompt, and each numbered headline's URL
+// the visitor's own AI key: the prompt, and each numbered headline's URL
 // so the checker can line the answer up with the headlines it holds.
 
 import { getCompany } from "@/lib/db";

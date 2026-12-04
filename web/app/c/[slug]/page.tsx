@@ -85,7 +85,7 @@ function ClaimRow({ c }: { c: Claim }) {
             {c.extraction_method.startsWith("llm:") ? (
               <>
                 Extracted by {describeModel(c.extraction_method).model}
-                {describeModel(c.extraction_method).visitor ? ", run with a visitor's own Gemini key" : ""}; checked
+                {describeModel(c.extraction_method).visitor ? ", run with a visitor's own AI key" : ""}; checked
                 against the quoted text.
               </>
             ) : (
@@ -163,6 +163,11 @@ function NewsSection({ news }: { news: News[] }) {
   );
 }
 
+// With no job board or careers page on file, fall back to a web search for the
+// company's openings, as startup maps do.
+const rolesSearchUrl = (c: DirectoryItem) =>
+  `https://www.google.com/search?q=${encodeURIComponent([c.n, c.c, "careers open jobs"].filter(Boolean).join(" "))}`;
+
 function JobsSection({ jobs, slug, listed }: { jobs: Job[]; slug: string; listed: DirectoryItem | null }) {
   if (!jobs.length && listed && !listed.y)
     return (
@@ -173,7 +178,13 @@ function JobsSection({ jobs, slug, listed }: { jobs: Job[]; slug: string; listed
             {listed.b ? `See its jobs on ${listed.b} ↗` : "See its careers page ↗"}
           </a>
         ) : (
-          "We didn't find a careers page on its website."
+          <>
+            We didn&apos;t find a careers page on its website, so this searches the web for its openings.
+            <br />
+            <a className="button roles-search" href={rolesSearchUrl(listed)} rel="noopener" target="_blank">
+              View open roles ↗
+            </a>
+          </>
         )}
       </p>
     );

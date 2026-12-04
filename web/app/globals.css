@@ -257,6 +257,10 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 }
 .add-form input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .add-form .button { justify-self: start; }
+.add-form .provider-pick { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.add-form .provider-pick legend { color: var(--muted); padding: 0; margin-bottom: 6px; }
+.add-form .provider-pick label { display: inline-flex; align-items: center; gap: 6px; }
+.add-form .provider-pick input { padding: 0; accent-color: var(--accent); }
 
 /* /startups directory */
 .dir-count { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
@@ -286,6 +290,7 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 
 .byok { margin: 8px 0 16px; }
 .byok .button { margin-bottom: 6px; }
+.roles-search { margin-top: 10px; }
 
 /* Brief: stage badge, website button and the at-a-glance facts list. */
 .stage-badge { display: inline-block; margin-left: 10px; padding: 2px 9px; border-radius: 999px; background: var(--unavailable-soft); color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0; vertical-align: 6px; }

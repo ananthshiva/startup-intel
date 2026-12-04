@@ -94,6 +94,8 @@ def decide(r: dict) -> tuple[dict | None, str]:
         r = {**r, "ats": "ycombinator", "board_url": r["yc_jobs"], "careers_url": r.get("careers_url") or r["yc_jobs"]}
         notes = "; ".join(x for x in (notes.replace("site reachable; no careers page or job board found", "").strip("; "),
                                        "hiring on Y Combinator's job board") if x)
+    if r.get("bsm_hiring"):
+        notes = "; ".join(x for x in (notes, f"Bangalore Startup Map lists {r['bsm_hiring']}") if x)
     row = {**r, "name": name, "city": city, "notes": notes,
            "careers_url": re.sub(r":443(?=/|$)", "", r.get("careers_url") or "")}
     return {k: row.get(k, "") for k in FIELDS}, ""

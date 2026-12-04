@@ -1,4 +1,5 @@
-"""Check AI results that a visitor's browser made with the visitor's own Gemini key.
+"""Check AI results that a visitor's browser made with the visitor's own AI key
+(Anthropic, OpenAI or Gemini).
 
 The visitor controls everything their browser sends, so nothing in a
 contribution is trusted: not the model's name, not the quotes, not the values.
@@ -24,7 +25,7 @@ from .jobmatch import check_analysis
 from .profile import FIELDS, to_claims
 
 VISITOR = "visitor-key"            # appended to extraction_method / model for these results
-MODEL_RE = re.compile(r"^gemini-[a-z0-9.\-]{1,60}$")
+MODEL_RE = re.compile(r"^(gemini|claude|gpt)-[a-z0-9.\-]{1,60}$")  # same as the ai_contributions check
 MAX_ITEMS = {f: (10 if f == "investors" else 6) for f in FIELDS}
 MAX_VALUE = 300
 

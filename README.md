@@ -32,8 +32,8 @@ budgets, recorded in the `refresh_log` table, so they fit GitHub Actions' and Ge
 tiers: news, Wikidata and Wikipedia, and each homepage's own description need no AI; the
 fuller AI profile and funding rounds take about 15 and 10 Gemini calls a day.
 
-Visitors can add their own free Gemini key on the site's [AI key](web/app/ai-key/page.tsx) page.
-It stays in their browser and goes only to Google; their browser builds a company's full profile
+Visitors can add their own Anthropic, OpenAI or free Gemini key on the site's [AI key](web/app/ai-key/page.tsx) page.
+It stays in their browser and goes only to that provider; their browser builds a company's full profile
 or analyses a posting on their quota, and sends us just the answer, which
 `fetchers/accept_contributions.py` checks against sources it fetches itself before publishing.
 

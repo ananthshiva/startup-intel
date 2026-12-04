@@ -1,5 +1,5 @@
 // Server only. Fetch a company's own pages and reduce them to text, like
-// fetchers/intel/pages.py, so a visitor's browser can send them to Gemini.
+// fetchers/intel/pages.py, so a visitor's browser can send them to the visitor's model.
 // Only websites from our own company list are fetched, never a URL a visitor
 // supplies. When a result comes back, the checker fetches the pages again
 // itself rather than trusting this text.

@@ -3,7 +3,9 @@
 Every source here is free and public, and allowed by docs/trust-model.md:
   * Y Combinator's company directory (open dataset at github.com/yc-oss/api),
   * accelerator and early-stage fund portfolio pages, where the investor itself
-    lists the companies it backed, with a link to each company's website.
+    lists the companies it backed, with a link to each company's website,
+  * the Bangalore Startup Map (bangalorestartupmap.com), a curated directory of
+    Bengaluru startups that also counts each company's open roles by field.
 No LinkedIn, Naukri, Crunchbase, Tracxn or Wellfound pages are read.
 
 The parsers are pure functions (tested in tests/test_discovery.py); fetch()
@@ -29,6 +31,9 @@ UA = "startup-intel/0.1 (open-source research project)"
 EXISTING_SOURCES = {"seed list", "public knowledge; website checked by probe"}
 YC_URL = "https://yc-oss.github.io/api/companies/all.json"
 ANTLER_URL = "https://www.antler.co/portfolio"
+# One request for the whole map: the homepage embeds every company and its open roles.
+# robots.txt allows it; /api/ is disallowed and never called.
+BSM_URL = "https://www.bangalorestartupmap.com/"
 
 # Early-stage Indian investors whose portfolio page lists company websites in plain HTML.
 PORTFOLIOS = {
@@ -237,6 +242,75 @@ def parse_portfolio(page: str, fund: str, page_url: str) -> list[dict]:
     return [r for s, r in seen.items() if s not in exited]
 
 
+# ---- Bangalore Startup Map ------------------------------------------------
+
+BSM_SECTOR = {"SaaS": "saas", "Fintech": "fintech", "AI": "ai", "Consumer": "consumer", "D2C": "d2c",
+              "Deeptech": "deeptech", "Edtech": "edtech", "Healthtech": "healthtech",
+              "Logistics": "logistics", "Gaming": "gaming"}
+# Listed on the map, but not startups: listed companies, acquired ones, and big companies' Indian offices.
+BSM_SKIP_STAGES = {"Public", "Acquired"}
+BSM_SKIP_TAGS = {"gcc", "captive centre", "captive center"}
+BSM_TRACKS = {"engineering": "engineering", "data_ai": "data & AI", "product": "product", "design": "design"}
+RSC_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
+
+
+def _rsc_payload(page: str) -> str:
+    """The data a Next.js page streams into its HTML (self.__next_f chunks), decoded and joined."""
+    return "".join(json.loads(f'"{m}"') for m in RSC_CHUNK.findall(page))
+
+
+def _json_at(text: str, i: int):
+    try:
+        return json.JSONDecoder().raw_decode(text, i)[0]
+    except ValueError:
+        return None
+
+
+def bsm_roles(roles: list[dict]) -> tuple[int, int, str]:
+    """(open roles, engineering roles, summary such as '12 open roles: 5 engineering, 2 data & AI')."""
+    n = len(roles)
+    eng = sum(1 for r in roles if r.get("track") == "engineering")
+    parts = [f"{k} {label}" for t, label in BSM_TRACKS.items()
+             if (k := sum(1 for r in roles if r.get("track") == t))]
+    summary = f"{n} open role{'s' * (n != 1)}" + (f": {', '.join(parts)}" if parts else "") if n else ""
+    return n, eng, summary
+
+
+def parse_bsm(page: str) -> list[dict]:
+    """Startups on the Bangalore Startup Map homepage, with their open-role counts by field.
+
+    The page embeds each company as {"name", "slug", "kind", "stage", "sector", "tags",
+    "area", "website", ...} and the open roles as "roles": {slug: [{"track", "seniority", ...}]}.
+    Investors (kind "vc"), listed or acquired companies and big companies' captive
+    centres are skipped. Companies hiring engineers come first."""
+    data = _rsc_payload(page) or page
+    roles: dict = {}
+    m = re.search(r'"roles":\s*\{', data)
+    if m:
+        roles = _json_at(data, m.end() - 1) or {}
+    out, seen = [], set()
+    for m in re.finditer(r'\{"name":', data):
+        c = _json_at(data, m.start())
+        if not isinstance(c, dict) or "slug" not in c or "website" not in c or c["slug"] in seen:
+            continue
+        seen.add(c["slug"])
+        tags = {str(t).lower() for t in c.get("tags") or []}
+        if c.get("kind") != "startup" or c.get("stage") in BSM_SKIP_STAGES or tags & BSM_SKIP_TAGS:
+            continue
+        site = usable_website(urllib.parse.urlparse(c.get("website") or "").netloc or c.get("website") or "")
+        name = (c.get("name") or "").strip()
+        if not site or not name:
+            continue
+        n, eng, summary = bsm_roles(roles.get(c["slug"]) or [])
+        out.append({"name": name, "website": site, "city": "Bengaluru",
+                    "sector": BSM_SECTOR.get(c.get("sector") or "", ""),
+                    "source": "Bangalore Startup Map",
+                    "source_url": f"{BSM_URL}company/{c['slug']}",
+                    "bsm_roles": n or "", "bsm_engineering_roles": eng or "", "bsm_hiring": summary})
+    out.sort(key=lambda r: (-(r["bsm_engineering_roles"] or 0), -(r["bsm_roles"] or 0)))
+    return out
+
+
 def collect(log=print) -> list[dict]:
     """All sources; a source that fails is reported and skipped."""
     rows: list[dict] = []
@@ -246,6 +320,12 @@ def collect(log=print) -> list[dict]:
         rows += got
     except Exception as e:  # noqa: BLE001
         log(f"Y Combinator unavailable: {e}")
+    try:
+        got = parse_bsm(fetch(BSM_URL))
+        log(f"Bangalore Startup Map: {len(got)} ({sum(1 for r in got if r['bsm_engineering_roles'])} hiring engineers)")
+        rows += got
+    except Exception as e:  # noqa: BLE001
+        log(f"Bangalore Startup Map unavailable: {e}")
     try:
         got = parse_antler(fetch(ANTLER_URL))
         log(f"Antler: {len(got)}")

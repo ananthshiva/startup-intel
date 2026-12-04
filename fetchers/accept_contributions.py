@@ -1,7 +1,8 @@
-"""Check and publish AI results that visitors made with their own Gemini key.
+"""Check and publish AI results that visitors made with their own AI key
+(Anthropic, OpenAI or Gemini).
 
 Usage: SUPABASE_DB_URL=... python fetchers/accept_contributions.py [max]
-No Gemini key is needed here: the model already ran in the visitor's browser.
+No AI key is needed here: the model already ran in the visitor's browser.
 For each pending contribution, oldest first:
   profile       fetch the company's own pages ourselves, keep only items whose
                 quote is on a page and whose every word is in its quote, then
