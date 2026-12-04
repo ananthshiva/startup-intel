@@ -1,0 +1,129 @@
+// The company's key facts in one list, like a startup directory's profile card:
+// sector, tags, area, founded, size, investors and founders. Only rows we have
+// data for are shown. Each row carries its label; facts from our own sources
+// (the company's site, Wikidata, Wikipedia) come first, then the Bangalore
+// Startup Map's listing, which is Reported. Founder and investor names open a
+// web search for that name with the company's, built here from the names.
+
+import type { Claim } from "@/lib/db";
+import type { MapProfile } from "@/lib/map-profiles";
+import { Label } from "../../Label";
+
+type L = Claim["label"];
+type Row = { title: string; label: L; source: string; value: React.ReactNode };
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+export const searchUrl = (q: string) => `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+
+const LABEL_ORDER: L[] = ["verified", "reported", "estimate", "unavailable"];
+
+function People({ names, company }: { names: string[]; company: string }) {
+  return (
+    <span className="people">
+      {names.map((n) => (
+        <a key={n} href={searchUrl(`${n} ${company}`)} rel="nofollow noopener" target="_blank" title={`Search the web for ${n} ${company}`}>
+          {n} ↗
+        </a>
+      ))}
+    </span>
+  );
+}
+
+export default function AtAGlance({
+  company,
+  claims,
+  sector,
+  map,
+  mapRetrieved,
+}: {
+  company: string;
+  claims: Claim[];
+  sector: string;
+  map: MapProfile | null;
+  mapRetrieved: string;
+}) {
+  const f = (...fields: string[]) =>
+    claims
+      .filter((c) => fields.includes(c.field) && c.label !== "unavailable" && c.value)
+      .sort((a, b) => LABEL_ORDER.indexOf(a.label) - LABEL_ORDER.indexOf(b.label));
+  const ours = (c: Claim) => c.sources?.source_name ?? "our sources";
+  const mapSrc = `Bangalore Startup Map${mapRetrieved ? `, retrieved ${mapRetrieved}` : ""}`;
+  const rows: Row[] = [];
+
+  if (map?.sector) rows.push({ title: "Sector", label: "reported", source: mapSrc, value: map.sector });
+  else if (sector) rows.push({ title: "Sector", label: "estimate", source: "our own grouping of the startup list", value: sector });
+  if (map?.tags?.length) rows.push({ title: "Tags", label: "reported", source: mapSrc, value: map.tags.join(", ") });
+  if (map?.area) rows.push({ title: "Area", label: "reported", source: mapSrc, value: map.area });
+  if (map?.location) rows.push({ title: "Location", label: "reported", source: mapSrc, value: map.location });
+
+  const founded = f("founded", "wd_founded", "wp_founded")[0];
+  if (founded) rows.push({ title: "Founded", label: founded.label, source: ours(founded), value: founded.value });
+  else if (map?.founded) rows.push({ title: "Founded", label: "reported", source: mapSrc, value: String(map.founded) });
+
+  const size = f("team_size", "wd_employees", "wp_employees")[0];
+  if (size) rows.push({ title: "Team size", label: size.label, source: ours(size), value: size.value });
+
+  // Investors named by the company or Wikidata, one per name.
+  const investors = new Map<string, { name: string; label: L }>();
+  for (const c of f("investors", "wd_investor")) if (!investors.has(norm(c.value!))) investors.set(norm(c.value!), { name: c.value!, label: c.label });
+  if (investors.size) {
+    const best = [...investors.values()].some((i) => i.label === "verified") ? "verified" : "reported";
+    rows.push({
+      title: "Investors",
+      label: best,
+      source: "the company's site and Wikidata",
+      value: <People names={[...investors.values()].map((i) => i.name)} company={company} />,
+    });
+  }
+
+  // Founders from our sources first, then any more the map lists.
+  const founders = new Map<string, { name: string; label: L }>();
+  for (const c of f("founders", "wd_founder", "wp_founder")) if (!founders.has(norm(c.value!))) founders.set(norm(c.value!), { name: c.value!, label: c.label });
+  const fromMap = (map?.founders ?? []).filter((n) => !founders.has(norm(n)));
+  for (const n of fromMap) founders.set(norm(n), { name: n, label: "reported" });
+  if (founders.size) {
+    const all = [...founders.values()];
+    const best = all.some((p) => p.label === "verified") ? "verified" : "reported";
+    const onlyMap = fromMap.length === all.length;
+    rows.push({
+      title: "Founders",
+      label: best,
+      source: onlyMap ? mapSrc : fromMap.length ? "the company's site, Wikidata and the Bangalore Startup Map" : "the company's site and Wikidata",
+      value: <People names={all.map((p) => p.name)} company={company} />,
+    });
+  }
+
+  if (!rows.length) return null;
+  return (
+    <section id="glance" className="glance">
+      <h2>At a glance</h2>
+      <dl>
+        {rows.map((r) => (
+          <div key={r.title} className="glance-row">
+            <dt>{r.title}</dt>
+            <dd>
+              <span className="glance-value">{r.value}</span>
+              <span title={`Source: ${r.source}`}>
+                <Label label={r.label} />
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="muted small">
+        Hover a label for its source. Names open a web search in a new tab.
+        {map && (
+          <>
+            {" "}
+            Stage, tags, area and location are from{" "}
+            <a href={`https://www.bangalorestartupmap.com/company/${map.map_slug}`} rel="nofollow noopener" target="_blank">
+              its Bangalore Startup Map listing ↗
+            </a>
+            .
+          </>
+        )}
+      </p>
+    </section>
+  );
+}
