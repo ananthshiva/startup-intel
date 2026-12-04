@@ -62,7 +62,8 @@ def test_job_analysis_text_must_use_posting_words():
 
 def test_model_names():
     assert valid_model("gemini-2.5-flash-lite")
-    assert not valid_model("gpt-4o") and not valid_model("gemini-2.5'; drop table") and not valid_model(None)
+    assert valid_model("claude-opus-5-5") and valid_model("gpt-6.2-sol") and valid_model("gpt-5.4-mini")
+    assert not valid_model("o3") and not valid_model("llama-4") and not valid_model("gemini-2.5'; drop table") and not valid_model(None)
 
 
 def test_funding_rows_use_our_headlines_only():

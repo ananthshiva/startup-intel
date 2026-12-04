@@ -83,7 +83,7 @@ function ClaimRow({ c }: { c: Claim }) {
             {c.extraction_method.startsWith("llm:") ? (
               <>
                 Extracted by {describeModel(c.extraction_method).model}
-                {describeModel(c.extraction_method).visitor ? ", run with a visitor's own Gemini key" : ""}; checked
+                {describeModel(c.extraction_method).visitor ? ", run with a visitor's own AI key" : ""}; checked
                 against the quoted text.
               </>
             ) : (

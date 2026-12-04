@@ -24,7 +24,7 @@ function Src({ c }: { c: Claim }) {
         {c.sources.url}
       </a>
       {describeModel(c.extraction_method).visitor && (
-        <div className="small">Read with a visitor&apos;s own Gemini key; checked against the headline.</div>
+        <div className="small">Read with a visitor&apos;s own AI key; checked against the headline.</div>
       )}
     </details>
   );

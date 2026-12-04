@@ -1,5 +1,5 @@
-// Receives the answer a visitor's browser got from Gemini with the visitor's
-// own key (never the key itself) and queues it. Nothing is published here:
+// Receives the answer a visitor's browser got from Claude, GPT or Gemini with
+// the visitor's own key (never the key itself) and queues it. Nothing is published here:
 // fetchers/accept_contributions.py checks every item against sources it
 // fetches itself, then writes what passes. GET reports a result's status.
 
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "Not JSON." }, { status: 400 });
   }
   const { kind, slug, job_id, model, result } = body;
-  if (typeof model !== "string" || !/^gemini-[a-z0-9.-]{1,60}$/.test(model))
+  if (typeof model !== "string" || !/^(gemini|claude|gpt)-[a-z0-9.-]{1,60}$/.test(model))
     return Response.json({ error: "Unknown model." }, { status: 400 });
   if (!result || typeof result !== "object" || Array.isArray(result))
     return Response.json({ error: "Missing result." }, { status: 400 });

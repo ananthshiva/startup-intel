@@ -197,7 +197,7 @@ export async function dispatch(workflow: string): Promise<boolean> {
   }
 }
 
-// ---- AI results made with a visitor's own Gemini key ---------------------
+// ---- AI results made with a visitor's own AI key ---------------------
 // The anon key may insert one and read its status back by id, nothing else.
 // fetchers/accept_contributions.py checks it before anything is published.
 

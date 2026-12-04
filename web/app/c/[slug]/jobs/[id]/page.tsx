@@ -115,7 +115,7 @@ export default async function JobPage({ params }: Props) {
             )}
             <p className="muted small">
               <Label label="verified" /> Taken from the posting by {describeModel(a.model).model}
-              {describeModel(a.model).visitor ? ", run with a visitor's own Gemini key" : ""}. Tap a skill to see the
+              {describeModel(a.model).visitor ? ", run with a visitor's own AI key" : ""}. Tap a skill to see the
               exact words it came from.
             </p>
           </section>
