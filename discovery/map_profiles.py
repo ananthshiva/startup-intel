@@ -24,23 +24,7 @@ import sources  # noqa: E402
 from intel.requests import usable_website  # noqa: E402
 
 OUT = ROOT / "web/lib/map-profiles.json"
-MAP_URL = "https://www.bangalorestartupmap.com/"
-
-# The page streams its data into the HTML as escaped self.__next_f chunks (Next.js).
-# The same reader is in sources.py on the branch that adds the map as a discovery
-# source; once that lands, these two helpers can come from there.
-RSC_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
-
-
-def _rsc_payload(page: str) -> str:
-    return "".join(json.loads(f'"{m}"') for m in RSC_CHUNK.findall(page))
-
-
-def _json_at(text: str, i: int):
-    try:
-        return json.JSONDecoder().raw_decode(text, i)[0]
-    except ValueError:
-        return None
+MAP_URL = sources.BSM_URL
 
 
 def _bsm_companies(data: str):
@@ -48,7 +32,7 @@ def _bsm_companies(data: str):
     (company objects have a name, a map slug and a website)."""
     seen = set()
     for m in re.finditer(r'\{"name":', data):
-        c = _json_at(data, m.start())
+        c = sources._json_at(data, m.start())
         if not isinstance(c, dict) or "slug" not in c or "website" not in c or c["slug"] in seen:
             continue
         seen.add(c["slug"])
@@ -68,7 +52,7 @@ def profiles(page: str) -> dict[str, dict]:
     stage, sector, tags, area, location, founders and founding year (whatever it has).
     Where the map lists one website twice, the fuller entry wins. Investors (kind "vc")
     are skipped; listed and acquired companies are kept, since their stage is a fact too."""
-    data = _rsc_payload(page) or page
+    data = sources._rsc_payload(page) or page
     out: dict[str, dict] = {}
     for c in _bsm_companies(data):
         if c.get("kind") != "startup":
