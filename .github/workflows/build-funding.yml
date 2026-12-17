@@ -4,6 +4,8 @@ on:
   workflow_run:            # after each news fetch, so funding headlines are there
     workflows: ["Fetch news"]
     types: [completed]
+env:
+  PYTHONUNBUFFERED: "1"      # print lines as they happen, so log timestamps show where time goes
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,6 +25,6 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          BUDGET_MINUTES: "5"      # only companies with new funding headlines
+          BUDGET_MINUTES: "15"     # long enough to reach MAX_COMPANIES through free-tier 429 back-offs
           MAX_COMPANIES: "10"      # Gemini free tier: a few dozen requests a day in all
         run: python fetchers/build_funding.py
