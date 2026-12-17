@@ -6,6 +6,7 @@ import { Label, Legend } from "../../Label";
 import FundingAndFounders from "./Funding";
 import AtAGlance, { searchUrl } from "./AtAGlance";
 import { mapProfile, mapRetrieved } from "@/lib/map-profiles";
+import { researchedClaims } from "@/lib/researched-facts";
 import BuildWithMyKey from "../../BuildWithMyKey";
 import { describeModel, hasRecentAiProfile } from "@/lib/ai-profile";
 
@@ -43,9 +44,9 @@ async function load(slug: string) {
     console.error(`Could not load ${slug}:`, e);
     return null;
   });
-  if (data) return { ...data, listed };
+  if (data) return { ...data, claims: [...data.claims, ...researchedClaims(slug, data.claims)], listed };
   if (!listed) return null;
-  return { company: { id: 0, slug, name: listed.n, website: listed.w }, claims: [], jobs: [], news: [], listed };
+  return { company: { id: 0, slug, name: listed.n, website: listed.w }, claims: researchedClaims(slug), jobs: [], news: [], listed };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
