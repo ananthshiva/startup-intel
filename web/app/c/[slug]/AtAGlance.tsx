@@ -51,6 +51,16 @@ export default function AtAGlance({
   const mapSrc = `Bangalore Startup Map${mapRetrieved ? `, retrieved ${mapRetrieved}` : ""}`;
   const rows: Row[] = [];
 
+  // A company winding down or changing course, from a headline (data/researched_facts.csv).
+  const status = f("status")[0];
+  if (status) {
+    const when = status.sources?.published_at
+      ? new Date(status.sources.published_at).toLocaleDateString("en-IN", { month: "short", year: "numeric" })
+      : "";
+    const text = status.value!.charAt(0).toUpperCase() + status.value!.slice(1);
+    rows.push({ title: "Status", label: status.label, source: ours(status), value: when ? `${text} (${when})` : text });
+  }
+
   if (map?.sector) rows.push({ title: "Sector", label: "reported", source: mapSrc, value: map.sector });
   else if (sector) rows.push({ title: "Sector", label: "estimate", source: "our own grouping of the startup list", value: sector });
   if (map?.tags?.length) rows.push({ title: "Tags", label: "reported", source: mapSrc, value: map.tags.join(", ") });

@@ -117,7 +117,7 @@ export default function FundingAndFounders({ claims, openRoles }: { claims: Clai
   };
 
   // Stage: listed (Wikidata) > latest named round in a headline. Labelled Estimate.
-  const listed = f("wd_listed");
+  const listed = [...f("wd_listed"), ...f("listed")];
   const ROUND = /^(Pre-seed|Seed|Pre-Series A|Series [A-H]|Pre-IPO|Debt|Bridge)/;
   const named = raised.find((g) => ROUND.test(g[0].value!));
 
