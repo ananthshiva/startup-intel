@@ -1,0 +1,280 @@
+{
+ "source": "data/researched_facts.csv",
+ "companies": {
+  "razorpay": [
+   {
+    "field": "funding_round",
+    "value": "IPO: ₹2,700 Cr",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/razorpay-files-udrhp-eyes-₹2700-cr-fresh-issue-in-ipo/",
+    "published": "2026-12-03",
+    "retrieved": "2026-12-17",
+    "quote": "Razorpay Files UDRHP, Eyes ₹2,700 Cr Fresh Issue In IPO"
+   }
+  ],
+  "cred": [
+   {
+    "field": "funding_round",
+    "value": "$900 Mn · Meta",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/cred-raises-900-mn-from-meta/",
+    "published": "2026-06-22",
+    "retrieved": "2026-12-17",
+    "quote": "CRED Raises $900 Mn In Round Led By Meta"
+   }
+  ],
+  "meesho": [
+   {
+    "field": "listed",
+    "value": "listed on NSE and BSE",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/amp/companies/news/prosus-says-meesho-lists-on-nse-bse-retains-11-2-pc-stake-worth-about-1-bn-125121000485_1.html",
+    "published": "2025-12-10",
+    "retrieved": "2026-12-17",
+    "quote": "Meesho debuts on NSE, BSE; Prosus to hold 11.2% stake after listing"
+   }
+  ],
+  "groww": [
+   {
+    "field": "listed",
+    "value": "listed on the stock market",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2025/11/groww-shares-hit-public-markets-14-percent-premium-debut",
+    "published": "2025-11-12",
+    "retrieved": "2026-12-17",
+    "quote": "Groww shares hit public markets at 14% premium on debut"
+   }
+  ],
+  "fi": [
+   {
+    "field": "status",
+    "value": "winds down banking services on its platform",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2026/03/11/india-neobank-fi-winds-down-banking-services-on-its-platform",
+    "published": "2026-03-11",
+    "retrieved": "2026-12-17",
+    "quote": "India neobank Fi winds down banking services on its platform"
+   }
+  ],
+  "sarvam-ai": [
+   {
+    "field": "funding_round",
+    "value": "Series B $234M",
+    "source_name": "exchange4media",
+    "source_url": "https://www.exchange4media.com/industry-briefing-news/sarvam-raises-234m-in-first-close-of-300m-series-b-at-15b-valuation-155498.html",
+    "published": "2026-06-16",
+    "retrieved": "2026-12-17",
+    "quote": "Sarvam raises $234M in first close of $300M Series B at $1.5B valuation"
+   }
+  ],
+  "pocket-fm": [
+   {
+    "field": "funding_round",
+    "value": "In talks: $120 mn",
+    "source_name": "Inshorts",
+    "source_url": "https://inshorts.com/en/news/pocket-fm-seeks-to-raise--120-mn-at--2-bn-valuation--report-1777547867162",
+    "published": "2026-04-30",
+    "retrieved": "2026-12-17",
+    "quote": "Pocket FM seeks to raise $120 mn at $2-bn valuation: Report"
+   }
+  ],
+  "composio": [
+   {
+    "field": "funding_round",
+    "value": "$25M",
+    "source_name": "SiliconANGLE",
+    "source_url": "https://siliconangle.com/?p=704588",
+    "published": "2025-07-22",
+    "retrieved": "2026-12-17",
+    "quote": "Composio raises $25M in funding to ease AI agent development"
+   }
+  ],
+  "smallest-ai": [
+   {
+    "field": "funding_round",
+    "value": "Series A $13 Mn · Seligman Ventures",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/smallest-ai-raises-usd-13-mn-in-series-a-funding-led-by-seligman-ventures",
+    "published": "2026-08-08",
+    "retrieved": "2026-12-17",
+    "quote": "Smallest.ai Raises USD 13 Mn in Series A Funding Led by Seligman Ventures"
+   }
+  ],
+  "lyzr": [
+   {
+    "field": "funding_round",
+    "value": "Raise at $250 Million valuation",
+    "source_name": "Bloomberg",
+    "source_url": "https://www.bloomberg.com/news/articles/2026-03-09/agentic-ai-startup-lyzr-raises-funds-at-250-million-valuation",
+    "published": "2026-03-09",
+    "retrieved": "2026-12-17",
+    "quote": "Agentic AI Startup Lyzr Raises Funds at $250 Million Valuation"
+   }
+  ],
+  "bolna-ai": [
+   {
+    "field": "funding_round",
+    "value": "Seed $6.3 Mn · General Catalyst",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/snippets/voice-ai-startup-bolna-raises-63-mn-in-seed-round-led-by-general-catalyst-11017620",
+    "published": "2026-01-21",
+    "retrieved": "2026-12-17",
+    "quote": "Voice AI startup Bolna raises $6.3 Mn in seed round led by General Catalyst"
+   }
+  ],
+  "truefoundry": [
+   {
+    "field": "funding_round",
+    "value": "$19M · Intel Capital",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2025/02/06/intel-capital-fuels-truefoundrys-19m-funding-to-help-boost-ai-deployments-at-scale",
+    "published": "2025-02-06",
+    "retrieved": "2026-12-17",
+    "quote": "Intel Capital fuels TrueFoundry's $19M funding to help boost AI deployments at scale"
+   }
+  ],
+  "giga-ml": [
+   {
+    "field": "funding_round",
+    "value": "Series A $61M · Redpoint Ventures",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2025/11/giga-raises-61m-series-round-redpoint-ventures",
+    "published": "2025-11-05",
+    "retrieved": "2026-12-17",
+    "quote": "Giga raises $61M in Series A round led by Redpoint Ventures"
+   }
+  ],
+  "cloudsek": [
+   {
+    "field": "funding_round",
+    "value": "$10 Mn",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/cloudsek-raises-10-mn-to-accelerate-us-expansion",
+    "published": "2026-01-14",
+    "retrieved": "2026-12-17",
+    "quote": "CloudSEK Raises $10 Mn To Accelerate US Expansion"
+   }
+  ],
+  "spotdraft": [
+   {
+    "field": "funding_round",
+    "value": "Series B extension $8 Mn · Qualcomm Ventures",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/spotdraft-raises-usd-8-mn-in-series-b-extension-from/502230",
+    "published": "2026-01-28",
+    "retrieved": "2026-12-17",
+    "quote": "SpotDraft Raises USD 8 Mn in Series B Extension from Qualcomm Ventures"
+   }
+  ],
+  "atlys": [
+   {
+    "field": "funding_round",
+    "value": "Series C $36 Mn",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/atlys-raises-usd-36-mn-in-series-c-round/503468",
+    "published": "2026-03-17",
+    "retrieved": "2026-12-17",
+    "quote": "Atlys Raises USD 36 Mn in Series C Round"
+   }
+  ],
+  "airbound": [
+   {
+    "field": "funding_round",
+    "value": "Series A $37 Mn",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/airbound-raises-usd-37-mn-series-a",
+    "published": "2026-08-25",
+    "retrieved": "2026-12-17",
+    "quote": "Airbound Raises USD 37 Mn Series A"
+   }
+  ],
+  "gushwork": [
+   {
+    "field": "funding_round",
+    "value": "Seed $9 Mn · Susquehanna Asia VC",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/gushwork-bags-usd-9-mn-seed-round-led-by-susquehanna-asia-vc/503025",
+    "published": "2026-02-26",
+    "retrieved": "2026-12-17",
+    "quote": "Gushwork Bags USD 9 Mn Seed Round Led by Susquehanna Asia VC"
+   }
+  ],
+  "metaforms-ai": [
+   {
+    "field": "funding_round",
+    "value": "Series A $9 Mn · Peak XV Partners",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/peak-xv-partners-leads-usd-9-mn-series-a-funding-round-in/495337",
+    "published": "2025-08-01",
+    "retrieved": "2026-12-17",
+    "quote": "Peak XV Partners Leads USD 9 Mn Series A Funding Round in Metaforms"
+   }
+  ],
+  "clueso": [
+   {
+    "field": "funding_round",
+    "value": "$10 Mn",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/clueso-bags-10-mn-to-automate-enterprise-video-creation-with-ai-agents/",
+    "published": "2026-10-13",
+    "retrieved": "2026-12-17",
+    "quote": "Clueso Bags $10 Mn To Automate Enterprise Video Creation With AI Agents"
+   }
+  ],
+  "reo": [
+   {
+    "field": "funding_round",
+    "value": "$11.3 Mn",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/exclusive-ai-sales-intelligence-startup-reo-dev-raises-11-3-mn-to-expand-in-us/",
+    "published": "2026-07-16",
+    "retrieved": "2026-12-17",
+    "quote": "Exclusive: AI Sales Intelligence Startup Reo.Dev Raises $11.3 Mn To Expand In US"
+   }
+  ],
+  "parspec": [
+   {
+    "field": "funding_round",
+    "value": "$20M",
+    "source_name": "Built In",
+    "source_url": "https://builtin.com/articles/parspec-raises-20m-series-a-20250709",
+    "published": "2025-07-09",
+    "retrieved": "2026-12-17",
+    "quote": "Parspec Secures $20M to Expand Its AI-Native Procurement Platform"
+   }
+  ],
+  "zeta": [
+   {
+    "field": "funding_round",
+    "value": "$50 Mn",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/banking-tech-innovator-zeta-hits-usd-2-bn-valuation-with/486904",
+    "published": "2025-02-11",
+    "retrieved": "2026-12-17",
+    "quote": "Banking Tech Innovator Zeta Hits USD 2 Bn Valuation with USD 50 Mn Fund Raise"
+   }
+  ],
+  "netradyne": [
+   {
+    "field": "funding_round",
+    "value": "Series D $90 Million · Point72 Private Investments",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20250116342580/en",
+    "published": "2025-01-16",
+    "retrieved": "2026-12-17",
+    "quote": "Netradyne® Raises $90 Million in Series D Funding Led by Point72 Private Investments"
+   }
+  ],
+  "nanonets": [
+   {
+    "field": "funding_round",
+    "value": "Series B $29M",
+    "source_name": "Built In",
+    "source_url": "https://builtin.com/articles/nanonets-raises-29m-series-b-20240312",
+    "published": "2024-03-12",
+    "retrieved": "2026-12-17",
+    "quote": "Nanonets Raises $29M Series B to Automate Back-Office Tasks"
+   }
+  ]
+ }
+}
