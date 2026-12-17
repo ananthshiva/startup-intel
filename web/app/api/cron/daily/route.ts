@@ -11,7 +11,7 @@ import { dispatch } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-const DAILY = ["fetch-jobs.yml", "fetch-news.yml", "build-profiles.yml", "process-requests.yml", "accept-contributions.yml"];
+const DAILY = ["fetch-jobs.yml", "fetch-news.yml", "build-profiles.yml", "process-requests.yml"];
 
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET?.trim();

@@ -17,7 +17,6 @@
 5. Founder links to past companies need two matching identifiers (for example name plus DIN).
 6. Every card has "Report an error"; the correction log is public.
 7. Resume suggestions may only reorder, reword or emphasise what the user already has.
-8. AI results made with a visitor's own AI key, from Anthropic, OpenAI or Google (see [/ai-key](../web/app/ai-key/page.tsx)) are
-   checked by `fetchers/accept_contributions.py` against sources it fetches itself, never text
-   the visitor sends, and must pass a stricter rule: every meaningful word of a value must be
-   in its quote. They are marked as run with a visitor's key wherever they are shown.
+8. All AI work runs on the project's own key. Results made earlier with a visitor's own AI key
+   (a feature since removed) passed a stricter quote check and stay marked as run with a
+   visitor's key wherever they are shown.

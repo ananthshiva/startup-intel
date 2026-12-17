@@ -288,8 +288,6 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 }
 @media (max-width: 420px) { .brand-text { display: none; } }
 
-.byok { margin: 8px 0 16px; }
-.byok .button { margin-bottom: 6px; }
 .roles-search { margin-top: 10px; }
 
 /* Brief: stage badge, website button and the at-a-glance facts list. */

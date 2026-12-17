@@ -5,7 +5,6 @@ import { fileRequest, getCompany, listCompanies, startProcessing } from "@/lib/d
 import { baseDomain, findCompany, titleScore } from "@/lib/lookup";
 import { clientIp, hit as rateLimit } from "@/lib/ratelimit";
 import { withTracked } from "@/lib/tracked";
-import OwnKeyField from "./OwnKeyField";
 
 export const metadata: Metadata = { title: "Add a company" };
 export const dynamic = "force-dynamic";
@@ -35,7 +34,6 @@ async function submit(form: FormData) {
       website: website || null,
       role_title: title || null,
       posting_url: /^https?:\/\//.test(url) ? url : null,
-      own_key: form.get("own_key") === "1",
     });
   } catch (e) {
     // The database caps new requests per hour (migration 0013).
@@ -91,7 +89,6 @@ export default async function AddPage({ searchParams }: Props) {
             <input name="title" defaultValue={title} maxLength={200} />
           </label>
           <input type="hidden" name="url" value={url} />
-          <OwnKeyField />
           <button type="submit" className="button">Add to startup-intel</button>
         </form>
       </section>

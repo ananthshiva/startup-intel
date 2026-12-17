@@ -4,7 +4,6 @@ import { getJob } from "@/lib/db";
 import { Label } from "../../../../Label";
 import { highlights, resumeTips } from "./advice";
 import ResumeMatch from "./ResumeMatch";
-import BuildWithMyKey from "../../../../BuildWithMyKey";
 import { describeModel } from "@/lib/ai-profile";
 
 export const revalidate = 600;
@@ -52,18 +51,6 @@ export default async function JobPage({ params }: Props) {
       {!a ? (
         <section>
           <p className="muted">This posting hasn&apos;t been analysed yet. New postings are analysed each morning.</p>
-          {!job.closed_at && job.description_text && (
-            <BuildWithMyKey
-              task={{
-                kind: "job_analysis",
-                jobId: job.id,
-                title: job.title,
-                description: job.description_text,
-                page: `/c/${company.slug}/jobs/${job.id}`,
-              }}
-              label="Analyse it"
-            />
-          )}
         </section>
       ) : (
         <>

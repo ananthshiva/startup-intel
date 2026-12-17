@@ -134,7 +134,7 @@ def basic_profile(db, c: dict, company_id: int) -> None:
 
 def main(only: list[str], ai: bool = True) -> int:
     """Named companies get a full AI profile (or, with ai=False, the homepage's
-    description, leaving the AI profile to the visitor's own Gemini key).
+    description, for when there is no Gemini key).
     With none named, two passes:
     1. AI profiles for up to MAX_COMPANIES (default 15) companies that are due:
        never profiled first, then the oldest, each at most weekly. The Gemini
