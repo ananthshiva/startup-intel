@@ -70,7 +70,12 @@ def store_funding(db, company_id: int, kept: list, method: str) -> None:
 
 
 def due_companies(db) -> list[tuple[int, str]]:
-    """Companies whose newest funding headline arrived after their last check."""
+    """Companies whose newest funding headline arrived after their last check.
+
+    Never-checked companies come first, then those with the most funding
+    headlines: the Gemini free tier allows only a few companies a day, so the
+    ones most likely to have rounds go before the long tail of one-headline
+    mentions (the queue used to run alphabetically)."""
     try:
         return db.execute(
             """select c.id, c.name from companies c
@@ -79,7 +84,7 @@ def due_companies(db) -> list[tuple[int, str]]:
                left join refresh_log r on r.company_id = c.id and r.task = 'funding'
                group by c.id, c.name, r.checked_at
                having r.checked_at is null or max(n.retrieved_at) > r.checked_at
-               order by r.checked_at nulls first, c.name""").fetchall()
+               order by r.checked_at is not null, count(*) desc, max(n.retrieved_at) desc, c.name""").fetchall()
     except Exception as e:  # noqa: BLE001  (migration 0010 not applied yet)
         db.rollback()
         print(f"refresh_log unavailable, checking every company: {e}")
