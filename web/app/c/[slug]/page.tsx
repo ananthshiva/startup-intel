@@ -6,8 +6,7 @@ import { Label, Legend } from "../../Label";
 import FundingAndFounders from "./Funding";
 import AtAGlance, { searchUrl } from "./AtAGlance";
 import { mapProfile, mapRetrieved } from "@/lib/map-profiles";
-import BuildWithMyKey from "../../BuildWithMyKey";
-import { describeModel, hasRecentAiProfile } from "@/lib/ai-profile";
+import { describeModel } from "@/lib/ai-profile";
 
 export const revalidate = 600;
 
@@ -321,9 +320,6 @@ export default async function CompanyPage({ params }: Props) {
 
       <section id="business">
         <h2>The business</h2>
-        {company.id !== 0 && company.website && !hasRecentAiProfile(claims, 36500) && (
-          <BuildWithMyKey task={{ kind: "profile", slug: company.slug }} label="Build the full profile" />
-        )}
         {Object.entries(FIELD_TITLES).map(([field, title]) => {
           const rows = byField.get(field) ?? [{ field, label: "unavailable" } as Claim];
           const chips = SHORT_FIELDS.has(field) && rows.every((c) => c.label !== "unavailable" && (c.value ?? "").length < 40);
@@ -341,11 +337,6 @@ export default async function CompanyPage({ params }: Props) {
       </section>
 
       <FundingAndFounders claims={claims} openRoles={jobs.length} />
-      {company.id !== 0 &&
-        news.some((n) => ["funding", "financials", "acquisition"].includes(n.category)) &&
-        !claims.some((c) => c.field === "funding_round") && (
-          <BuildWithMyKey task={{ kind: "funding", slug: company.slug }} label="Read its funding news" />
-        )}
 
       <section id="news">
         <h2>Recent news</h2>

@@ -145,14 +145,12 @@ export async function fileRequest(r: {
   website: string | null;
   role_title: string | null;
   posting_url: string | null;
-  own_key: boolean;
 }) {
   if (configProblem) throw new Error(configProblem);
   const res = await fetch(`${URL}/rest/v1/company_requests`, {
     method: "POST",
     headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-    // own_key is sent only when true, so filing works before migration 0011 is applied.
-    body: JSON.stringify(r.own_key ? r : { ...r, own_key: undefined }),
+    body: JSON.stringify(r),
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
@@ -195,51 +193,4 @@ export async function dispatch(workflow: string): Promise<boolean> {
     console.error("Workflow dispatch failed", e);
     return false;
   }
-}
-
-// ---- AI results made with a visitor's own AI key ---------------------
-// The anon key may insert one and read its status back by id, nothing else.
-// fetchers/accept_contributions.py checks it before anything is published.
-
-export type ContributionStatus = {
-  kind: "profile" | "job_analysis" | "funding";
-  company_slug: string | null;
-  job_id: number | null;
-  status: "pending" | "accepted" | "rejected" | "skipped";
-  kept: number | null;
-  rejected: number | null;
-  note: string | null;
-};
-
-export async function fileContribution(c: {
-  id: string;
-  kind: "profile" | "job_analysis" | "funding";
-  company_slug: string | null;
-  job_id: number | null;
-  model: string;
-  result: unknown;
-}) {
-  if (configProblem) throw new Error(configProblem);
-  const res = await fetch(`${URL}/rest/v1/ai_contributions`, {
-    method: "POST",
-    headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify(c),
-    cache: "no-store",
-  });
-  if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  await dispatch("accept-contributions.yml");
-}
-
-export async function getContribution(id: string): Promise<ContributionStatus | null> {
-  if (configProblem) throw new Error(configProblem);
-  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
-  const res = await fetch(`${URL}/rest/v1/rpc/contribution_status`, {
-    method: "POST",
-    headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ contribution_id: id }),
-    cache: "no-store",
-  });
-  if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const rows: ContributionStatus[] = await res.json();
-  return rows[0] ?? null;
 }

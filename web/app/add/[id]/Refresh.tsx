@@ -2,12 +2,11 @@
 
 import { useEffect } from "react";
 
-// Reload the page every few seconds, except while a "with your key"
-// run is in progress on it (a reload would throw that run away).
+// Reload the page every few seconds.
 export default function Refresh({ seconds }: { seconds: number }) {
   useEffect(() => {
     const t = setInterval(() => {
-      if (!document.querySelector("[data-byok-busy]")) window.location.reload();
+      window.location.reload();
     }, seconds * 1000);
     return () => clearInterval(t);
   }, [seconds]);
