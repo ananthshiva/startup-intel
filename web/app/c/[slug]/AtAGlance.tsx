@@ -68,7 +68,7 @@ export default function AtAGlance({
   if (map?.area) rows.push({ title: "Area", label: "reported", source: mapSrc, value: map.area });
   if (map?.location) rows.push({ title: "Location", label: "reported", source: mapSrc, value: map.location });
 
-  const founded = f("founded", "ld_founded", "wd_founded", "wp_founded")[0];
+  const founded = f("founded", "ld_founded", "wd_founded", "wp_founded", "news_founded")[0];
   if (founded) rows.push({ title: "Founded", label: founded.label, source: ours(founded), value: founded.value });
   else if (map?.founded) rows.push({ title: "Founded", label: "reported", source: mapSrc, value: String(map.founded) });
 
@@ -90,7 +90,7 @@ export default function AtAGlance({
 
   // Founders from our sources first, then any more the map lists.
   const founders = new Map<string, { name: string; label: L }>();
-  for (const c of f("founders", "ld_founder", "wd_founder", "wp_founder")) if (!founders.has(norm(c.value!))) founders.set(norm(c.value!), { name: c.value!, label: c.label });
+  for (const c of f("founders", "ld_founder", "wd_founder", "wp_founder", "news_founder")) if (!founders.has(norm(c.value!))) founders.set(norm(c.value!), { name: c.value!, label: c.label });
   const fromMap = (map?.founders ?? []).filter((n) => !founders.has(norm(n)));
   for (const n of fromMap) founders.set(norm(n), { name: n, label: "reported" });
   if (founders.size) {
@@ -100,7 +100,7 @@ export default function AtAGlance({
     rows.push({
       title: "Founders",
       label: best,
-      source: onlyMap ? mapSrc : fromMap.length ? "the company's site, Wikidata and the Bangalore Startup Map" : "the company's site and Wikidata",
+      source: onlyMap ? mapSrc : fromMap.length ? "the company's site, Wikidata, news articles and the Bangalore Startup Map" : "the company's site, Wikidata and news articles",
       value: <People names={all.map((p) => p.name)} company={company} />,
     });
   }

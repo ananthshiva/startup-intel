@@ -124,6 +124,15 @@ function NewsSection({ news }: { news: News[] }) {
         <Label label="unavailable" /> <span className="muted">No headlines naming this company in the last 6 months.</span>
       </p>
     );
+  // One story often arrives twice: from Google News and from the outlet's own feed or archive.
+  // Keep the first of each headline (the list is newest first).
+  const seen = new Set<string>();
+  news = news.filter((n) => {
+    const key = n.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   const groups = groupBy(news, (n) => n.category);
   const order = Object.keys(NEWS_TITLES).filter((k) => groups.has(k));
   return (
