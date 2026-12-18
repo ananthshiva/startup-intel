@@ -51,6 +51,7 @@ def test_entity_names():
     assert entity_names("services of Nexora Technologies Private Limited (CIN: U7...)") == [
         "Nexora Technologies Private Limited"]
     assert entity_names("We are limited by nothing") == []
+    assert entity_names("© 2025 Pvt. Ltd. All rights reserved") == []
 
 
 def test_candidate_links_prefers_footer_pages_on_the_same_site():
@@ -108,3 +109,9 @@ def test_cin_inside_script_data():
     assert by["cin"] == "U62099KA2021PTC145678"
     assert by["legal_name"] == "Zentro Labs Private Limited"
     assert not rejected
+
+
+def test_brand_in_legal_name_is_skipped():
+    from intel.sitefacts import ld_facts
+    assert ld_facts({"legalName": "Unacademy"}) == []
+    assert ld_facts({"legalName": "Fyle Inc."}) == [("ld_legal_name", "Fyle Inc.", "legalName: Fyle Inc.")]

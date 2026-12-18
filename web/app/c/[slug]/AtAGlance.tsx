@@ -107,7 +107,7 @@ export default function AtAGlance({
 
   // The registered company behind the brand: the legal name and CIN the site prints
   // (Indian companies must), and what the CIN itself encodes.
-  const legal = f("legal_name", "ld_legal_name")[0];
+  const legal = f("legal_name")[0] ?? f("ld_legal_name")[0];
   const cinClaim = f("cin")[0];
   const cin = cinClaim ? decodeCin(cinClaim.value!) : null;
   if (legal || cin) {

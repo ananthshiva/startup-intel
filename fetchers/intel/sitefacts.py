@@ -103,12 +103,14 @@ def entity_names(line: str) -> list[str]:
     for m in ENTITY_RE.finditer(line):
         name = _LEADING_NOISE.sub("", m.group(1)).strip(" ,|-").lstrip(".")
         name = re.sub(r"\s+", " ", name)
-        words = name.split()
-        if len(words) >= 2 and name not in out:
+        base = re.sub(r"(?i)\s*\b(?:private|pvt\.?|limited|ltd\.?|llp)\.?\s*$", "", name)
+        base = re.sub(r"(?i)\s*\b(?:private|pvt\.?)\s*$", "", base)
+        if base and not re.fullmatch(r"(?i)(?:private|pvt\.?|limited|ltd\.?|\W)*", base) and name not in out:
             out.append(name)
     return out
 
 
+LEGAL_SUFFIX = re.compile(r"(?i)\b(?:private limited|pvt\.? ?ltd|limited|ltd|llp|inc|llc|corp(?:oration)?|gmbh|pte)\b\.?\s*$")
 COPYRIGHT_RE = re.compile(r"(?:©|&copy;|\(c\)|copyright)", re.I)
 
 
@@ -191,7 +193,8 @@ def ld_facts(node: dict) -> list[tuple[str, str, str]]:
     if text and re.search(r"\d", text):
         out.append(("ld_employees", f"{text} employees", f"numberOfEmployees: {text}"))
     ln = node.get("legalName")
-    if isinstance(ln, str) and 3 <= len(ln.strip()) <= 120:
+    # Only a registered name: many sites put the brand in legalName.
+    if isinstance(ln, str) and 3 <= len(ln.strip()) <= 120 and LEGAL_SUFFIX.search(ln):
         out.append(("ld_legal_name", ln.strip(), f"legalName: {ln.strip()}"))
     return out
 
