@@ -260,7 +260,7 @@ export default function FundingAndFounders({ claims, openRoles }: { claims: Clai
           </ul>
         </div>
       ))}
-      <p className="muted small">From news headlines only; the amount and investors must appear in the headline itself.</p>
+      <p className="muted small">From news headlines and announcements only; the amount and investors must appear in the quoted words themselves.</p>
 
       <h3>Investors</h3>
       {inv.size ? (
