@@ -14,6 +14,7 @@ URL = API + "/models/{model}:generateContent"
 
 MODEL = "unselected"        # the model that produced the last successful answer
 _CANDIDATES: list[str] = []
+_SEARCH_OFF = ""            # set once search quota runs out, so later requests skip straight to guessing
 
 
 def _version_key(name: str) -> tuple:
@@ -78,3 +79,41 @@ def quota_exhausted(err: Exception) -> bool:
     """True when every model answered 429: the free tier's daily quota is used up."""
     parts = str(err).removeprefix("Gemini call failed: ").split("; ")
     return bool(parts) and all("HTTP 429" in p for p in parts)
+
+
+def search_text(prompt: str, tries_per_model: int = 2) -> str:
+    """Ask with Google Search turned on. Returns the answer's text followed by
+    the titles of the pages it drew on (usually their domains), for the caller
+    to check; nothing here is trusted as a fact."""
+    global _CANDIDATES, _SEARCH_OFF
+    if _SEARCH_OFF:
+        raise RuntimeError(f"Gemini search skipped: {_SEARCH_OFF}")
+    if not _CANDIDATES:
+        _CANDIDATES = pick_models()
+    body = json.dumps({
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0},
+    }).encode()
+    errors = []
+    for model in _CANDIDATES:
+        for i in range(tries_per_model):
+            req = urllib.request.Request(URL.format(model=model), data=body, method="POST", headers={
+                "Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    cand = json.loads(r.read())["candidates"][0]
+                text = " ".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
+                chunks = cand.get("groundingMetadata", {}).get("groundingChunks", [])
+                return "\n".join([text, *(c.get("web", {}).get("title", "") for c in chunks)])
+            except urllib.error.HTTPError as e:
+                errors.append(f"{model}: HTTP {e.code}")
+                if e.code not in (500, 503):
+                    break                       # 429 included: search has its own quota, a retry won't help
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{model}: {e!r}"[:200])
+            time.sleep(10 * (i + 1))
+    if errors and all("HTTP 429" in e for e in errors):
+        # Search quota used up (or never granted on a free key): don't wait on it again this run.
+        _SEARCH_OFF = "quota exceeded on every model"
+    raise RuntimeError("Gemini search failed: " + "; ".join(errors))
