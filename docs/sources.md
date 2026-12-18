@@ -13,7 +13,8 @@ its label and source, and conflicting sources side by side.
 | Company site, AI profile ([profile.py](../fetchers/intel/profile.py)) | What it sells, customers, products, founders, investors, team size, offices | Gemini extracts, a code check keeps only quoted values | 15 companies a day (free tier) |
 | Public ATS boards ([ats.py](../fetchers/intel/ats.py)) | Open roles | Greenhouse, Lever, Ashby and other public APIs | Companies with a public board |
 | Google News RSS ([news.py](../fetchers/intel/news.py)) | Headlines by category | Rules on the headline | All companies every 2 days |
-| Funding from headlines ([funding.py](../fetchers/intel/funding.py)) | Rounds, amounts, investors | Gemini reads headlines, a code check keeps only quoted values | 10 companies a day |
+| Full articles ([articles.py](../fetchers/intel/articles.py)) | The article's opening paragraphs naming the company; founding year and founders | Inc42's archive search and YourStory and Inc42 full-text feeds; a name that is also an ordinary word needs the company's website, legal name or a founder in the article; founding year by majority across articles; no AI | Every company every 14 days, feeds daily |
+| Funding ([funding.py](../fetchers/intel/funding.py)) | Rounds, amounts, investors | Gemini reads headlines and, where we have it, the article's opening; a code check keeps only values in that text | 10 companies a day |
 | Wikidata and Wikipedia | Founded, founders, headcount, investors, listing | Matched by official website only | Few young startups have an item |
 | Bangalore Startup Map | Stage, sector, tags, area, founders | One read of its page data | About 750 companies |
 | Researched by hand | Funding, listings, founders and more | Headline or page sentence as the quote | A few dozen facts |
@@ -23,10 +24,7 @@ its label and source, and conflicting sources side by side.
 1. **Registry by CIN.** The CIN read from a company's site ties the brand to one MCA entity.
    Look it up in the MCA master data published on the Open Government Data platform for
    status (active, struck off, under liquidation), paid-up capital and registered address.
-2. **Full funding articles.** Read the article text of funding stories from Indian startup
-   outlets' own RSS feeds, not just the headline; merge headlines about the same round; and
-   require the company's domain or a second identifier for names that are common words.
-3. **Web search for profile snippets.** Ask Gemini with Google Search turned on (as
+2. **Web search for profile snippets.** Ask Gemini with Google Search turned on (as
    [findsite.py](../fetchers/intel/findsite.py) does for websites) for a company's team size,
    headquarters, founding year and funding, reading the search snippets of its LinkedIn and
    Crunchbase pages without visiting those sites. A grounded answer is the model's summary of
@@ -34,8 +32,8 @@ its label and source, and conflicting sources side by side.
    against a page we fetched. These facts are therefore Reported, cite the page the answer
    names, and are shown as confirmed only when another source agrees. Searches are capped per
    day, since the free allowance for search grounding is small and changes often.
-4. **Pages that need JavaScript.** Load them in a headless browser when the plain fetch
+3. **Pages that need JavaScript.** Load them in a headless browser when the plain fetch
    returns too little text.
-5. **Cross-checking.** For each field, count the sources that agree and flag the ones that don't
+4. **Cross-checking.** For each field, count the sources that agree and flag the ones that don't
    (for example a CIN incorporated in 2019 against a site saying founded 2015).
-6. **AI only for gaps.** Spend the Gemini free tier on fields no rule-based source filled.
+5. **AI only for gaps.** Spend the Gemini free tier on fields no rule-based source filled.
