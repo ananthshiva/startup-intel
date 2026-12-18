@@ -1,0 +1,23 @@
+name: Probe site facts (temporary)
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["fetchers/intel/sitefacts.py", "fetchers/fetch_sitefacts.py", ".github/workflows/probe-sitefacts.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python fetchers/fetch_sitefacts.py --dry-run 100000 ${{ matrix.shard }} 20 | tee out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.shard }}
+          path: out.txt
