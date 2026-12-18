@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,3 +32,12 @@ jobs:
           BUDGET_MINUTES: "30"     # AI-free homepage descriptions fill the rest of the time
           MAX_COMPANIES: "15"      # AI profiles a day: the Gemini free tier allows only a few dozen calls
         run: python fetchers/build_profiles.py $SLUGS
+      - name: Team size, HQ, founding year and funding from LinkedIn and Crunchbase search results
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SLUGS: ${{ github.event.inputs.companies }}
+          MAX_SEARCHES: "20"       # search grounding has a small free allowance; stops early if it's used up
+          BUDGET_MINUTES: "10"
+        run: python fetchers/fetch_websearch.py $SLUGS
+        continue-on-error: true
