@@ -11,7 +11,10 @@ import { dispatch } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-const DAILY = ["fetch-jobs.yml", "fetch-news.yml", "build-profiles.yml", "process-requests.yml"];
+// gather-intel.yml is the intel service: every source for a few companies a day, and
+// it gets the Gemini quota. The others keep every listed company's jobs, news and
+// rule-based facts fresh without AI.
+const DAILY = ["fetch-jobs.yml", "fetch-news.yml", "build-profiles.yml", "process-requests.yml", "gather-intel.yml"];
 
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET?.trim();

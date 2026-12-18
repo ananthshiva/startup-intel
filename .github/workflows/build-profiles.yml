@@ -10,18 +10,25 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q -r fetchers/requirements.txt
+      - name: Site facts by rule, no AI (CIN, legal name, schema.org data, profile links)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SLUGS: ${{ github.event.inputs.companies }}
+          BUDGET_MINUTES: "25"     # ~7 s a company: ~200 a day, all ~1,500 in about a week, then each every 30 days
+        run: python fetchers/fetch_sitefacts.py $SLUGS
+        continue-on-error: true    # never hold up the AI profiles below
       - name: Extract checked claims from company websites
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SLUGS: ${{ github.event.inputs.companies }}
           BUDGET_MINUTES: "30"     # AI-free homepage descriptions fill the rest of the time
-          MAX_COMPANIES: "15"      # AI profiles a day: the Gemini free tier allows only a few dozen calls
+          MAX_COMPANIES: "0"       # AI profiles now come from the intel service (gather-intel.yml), which gets the Gemini quota
         run: python fetchers/build_profiles.py $SLUGS
