@@ -124,6 +124,7 @@ def main(only: list[str]) -> int:
 
 def dry_run(slugs: list[str]) -> int:
     for c in read_companies(slugs):
+        print(f"searching {c['name']} ...", flush=True)
         try:
             g = search(build_prompt(c["name"], c["website"]))
         except Exception as e:  # noqa: BLE001

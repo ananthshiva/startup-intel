@@ -95,15 +95,18 @@ def search(prompt: str, tries_per_model: int = 2) -> Grounded:
         for i in range(tries_per_model):
             req = urllib.request.Request(gemini.URL.format(model=model), data=body, method="POST", headers={
                 "Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+            t = time.monotonic()
             try:
-                with urllib.request.urlopen(req, timeout=120) as r:
+                with urllib.request.urlopen(req, timeout=90) as r:
                     return parse_response(json.loads(r.read()), model)
             except urllib.error.HTTPError as e:
                 errors.append(f"{model}: HTTP {e.code}")
+                print(f"  {model}: HTTP {e.code} after {time.monotonic() - t:.0f}s", flush=True)
                 if e.code not in (429, 500, 503):
                     break
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{model}: {e!r}"[:200])
+                print(f"  {model}: {e!r} after {time.monotonic() - t:.0f}s"[:200], flush=True)
             time.sleep(15 * (i + 1))
     raise RuntimeError("Gemini call failed: " + "; ".join(errors))
 
