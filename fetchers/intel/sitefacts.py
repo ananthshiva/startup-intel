@@ -289,6 +289,20 @@ def fetch_site(website: str, fetcher=fetch, pause: float = 0.5) -> list[tuple[st
     return pages
 
 
+def raw_snippets(raw: str, pattern: re.Pattern, width: int = 300) -> list[str]:
+    """Readable text around each match of `pattern` anywhere in the raw page,
+    script data included (JSON escapes and tags removed)."""
+    flat = raw.replace("\\u003c", "<").replace("\\u003e", ">").replace("\\u0026", "&").replace('\\"', '"')
+    flat = html.unescape(flat)
+    out = []
+    for m in pattern.finditer(flat):
+        chunk = flat[max(0, m.start() - width): m.end() + width]
+        chunk = re.sub(r"<[^>]+>", " ", chunk)
+        chunk = re.sub(r'\\n|["{}\[\]\\]', " ", chunk)
+        out.append(re.sub(r"\s+", " ", chunk).strip())
+    return out
+
+
 # ---------------------------------------------------------------- claims
 
 FIELDS = ("cin", "legal_name", "ld_founded", "ld_founder", "ld_employees", "ld_legal_name", "profile_link")
@@ -326,6 +340,18 @@ def site_claims(slug: str, name: str, pages: list[tuple[str, str]]) -> tuple[lis
             if c and not any(x.field == "cin" for x in claims):
                 cin_line = line_with(text, c.cin)
                 add("cin", c.cin, cin_line, url, text, "rule:cin")
+        if cin_line is None and not any(x.field == "cin" for x in claims):
+            # Sites built with JavaScript often carry their footer only inside script data.
+            for snippet in raw_snippets(raw, CIN_RE):
+                c = decode_cin(CIN_RE.search(snippet).group(0))
+                if c:
+                    cin_line = snippet
+                    add("cin", c.cin, snippet, url, snippet, "rule:cin")
+                    if not any(x.field == "legal_name" for x in claims):
+                        found = legal_name(snippet, snippet)
+                        if found:
+                            add("legal_name", found[0], found[1], url, snippet, "rule:cin-line")
+                    break
         if not any(x.field == "legal_name" for x in claims):
             found = legal_name(text, cin_line)
             if found:

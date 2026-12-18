@@ -37,6 +37,7 @@ def summary(c: dict, pages, claims, rejected) -> str:
     got = Counter(cl.field for cl in claims)
     cin = next((cl.value for cl in claims if cl.field == "cin"), None)
     bits = [f"{len(pages)} pages"] + [f"{k}×{v}" if v > 1 else k for k, v in got.items()]
+    bits += [f"{cl.field}={cl.value!r}" for cl in claims if cl.field in ("legal_name", "ld_legal_name", "ld_founded", "ld_employees")]
     if cin:
         bits.append(f"({decode_cin(cin).describe()})")
     bits += [f"warn: {w}" for w in check_consistency(claims)]

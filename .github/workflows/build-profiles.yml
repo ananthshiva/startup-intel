@@ -10,13 +10,20 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q -r fetchers/requirements.txt
+      - name: Site facts by rule, no AI (CIN, legal name, schema.org data, profile links)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SLUGS: ${{ github.event.inputs.companies }}
+          BUDGET_MINUTES: "15"     # stalest first, each company every 30 days; all ~1,500 in about a week
+        run: python fetchers/fetch_sitefacts.py $SLUGS
+        continue-on-error: true    # never hold up the AI profiles below
       - name: Extract checked claims from company websites
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}

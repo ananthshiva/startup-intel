@@ -1,0 +1,33 @@
+# Sources
+
+How the brief for each company is gathered, and where it is going. Every source writes
+claims under the rules in [trust-model.md](trust-model.md); a brief shows each fact with
+its label and source, and conflicting sources side by side.
+
+## Today
+
+| Source | What it gives | How | Coverage limit |
+|---|---|---|---|
+| Company site, by rule ([sitefacts.py](../fetchers/intel/sitefacts.py)) | CIN, legal name, schema.org founding date, founders and headcount, profile links | Homepage plus the footer and About pages it links to; no AI | Every company every 30 days |
+| Company site, homepage meta description | One line on what it sells | No AI | Every company every 30 days |
+| Company site, AI profile ([profile.py](../fetchers/intel/profile.py)) | What it sells, customers, products, founders, investors, team size, offices | Gemini extracts, a code check keeps only quoted values | 15 companies a day (free tier) |
+| Public ATS boards ([ats.py](../fetchers/intel/ats.py)) | Open roles | Greenhouse, Lever, Ashby and other public APIs | Companies with a public board |
+| Google News RSS ([news.py](../fetchers/intel/news.py)) | Headlines by category | Rules on the headline | All companies every 2 days |
+| Funding from headlines ([funding.py](../fetchers/intel/funding.py)) | Rounds, amounts, investors | Gemini reads headlines, a code check keeps only quoted values | 10 companies a day |
+| Wikidata and Wikipedia | Founded, founders, headcount, investors, listing | Matched by official website only | Few young startups have an item |
+| Bangalore Startup Map | Stage, sector, tags, area, founders | One read of its page data | About 750 companies |
+| Researched by hand | Funding, listings, founders and more | Headline or page sentence as the quote | A few dozen facts |
+
+## Next
+
+1. **Registry by CIN.** The CIN read from a company's site ties the brand to one MCA entity.
+   Look it up in the MCA master data published on the Open Government Data platform for
+   status (active, struck off, under liquidation), paid-up capital and registered address.
+2. **Full funding articles.** Read the article text of funding stories from Indian startup
+   outlets' own RSS feeds, not just the headline; merge headlines about the same round; and
+   require the company's domain or a second identifier for names that are common words.
+3. **Pages that need JavaScript.** Load them in a headless browser when the plain fetch
+   returns too little text.
+4. **Cross-checking.** For each field, count the sources that agree and flag the ones that don't
+   (for example a CIN incorporated in 2019 against a site saying founded 2015).
+5. **AI only for gaps.** Spend the Gemini free tier on fields no rule-based source filled.

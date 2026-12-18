@@ -98,3 +98,13 @@ def test_consistency_flags_a_mismatch():
 def test_no_site_no_claims():
     assert fetch_site("gone.in", fetcher=lambda u: None) == []
     assert site_claims("x", "X", [])[0] == []
+
+
+def test_cin_inside_script_data():
+    raw = ('<html><body><div id="root"></div><script>self.__next_f.push([1,"{\\"footer\\":\\"© 2025 Zentro Labs '
+           'Private Limited | CIN: U62099KA2021PTC145678\\"}"])</script></body></html>')
+    claims, rejected, _ = site_claims("zentro", "Zentro", [("https://zentro.in", raw)])
+    by = {c.field: c.value for c in claims}
+    assert by["cin"] == "U62099KA2021PTC145678"
+    assert by["legal_name"] == "Zentro Labs Private Limited"
+    assert not rejected
