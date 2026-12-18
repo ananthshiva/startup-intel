@@ -24,13 +24,27 @@ manifest.permissions.push("tabs");
 fs.writeFileSync(path.join(ext, "manifest.json"), JSON.stringify(manifest));
 const shots = process.argv[2];
 
-// A stand-in for the site's /api/lookup that knows one company.
+// A stand-in for the site's /api/lookup that knows one company, and its
+// /api/linkedin that takes a company page's details.
 const seen = [];
+const saved = [];
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, "http://x");
+  const cors = { "access-control-allow-origin": "*", "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type" };
+  if (u.pathname === "/api/linkedin") {
+    if (req.method === "OPTIONS") return res.writeHead(204, cors).end();
+    let body = "";
+    req.on("data", (d) => (body += d));
+    req.on("end", () => {
+      saved.push(JSON.parse(body));
+      res.writeHead(202, { "content-type": "application/json", ...cors });
+      res.end(JSON.stringify({ queued: true }));
+    });
+    return;
+  }
   seen.push(Object.fromEntries([...u.searchParams.keys()].map((k) => [k, u.searchParams.getAll(k)])));
   const names = u.searchParams.getAll("company").map((s) => s.toLowerCase());
-  const body = names.includes("acmepay")
+  const body = names.includes("acmepay") || u.searchParams.get("domain") === "acmepay.com"
     ? { found: true, company: { name: "Acmepay", slug: "acmepay" }, brief_url: "http://127.0.0.1/c/acmepay", open_roles: 12, headlines: 4,
         brief: [{ field: "what_it_sells", value: "Payment gateway and business banking for Indian companies", label: "verified",
           quote: "Acmepay offers a payment gateway and business banking", source: { name: "acmepay.com", url: "https://acmepay.com/about" } }],
@@ -49,6 +63,9 @@ const PAGES = {
   "https://www.naukri.com/job-listings-data-analyst-zestmoney-bengaluru-2-to-4-years-011225000123": "naukri.html",
   "https://careers.grocerly.in/jobs/product-designer": "careers-jsonld.html",
   "https://kitekart.com/careers/senior-frontend-engineer": "careers-plain.html",
+  "https://in.linkedin.com/company/acmepay?trk=public_jobs": "linkedin-company-guest.html",
+  "https://www.linkedin.com/company/grocerly/about/": "linkedin-company-about.html",
+  "https://www.linkedin.com/company/kitekart/": "linkedin-company-home.html",
 };
 
 const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "si-ext-")), {
@@ -86,9 +103,14 @@ for (const [url, file] of Object.entries(PAGES)) {
   popup.on("pageerror", (e) => console.log("popup error:", e.message));
   await popup.goto(`chrome-extension://${id}/popup.html?tab=${tabId}`);
   await popup.waitForFunction(() => !document.body.innerText.includes("Looking up the company") && !document.body.innerText.includes("Reading this page"), null, { timeout: 10000 });
+  const save = popup.locator("button", { hasText: /^Save to / });
+  if (await save.count()) {
+    await save.click();
+    await popup.waitForFunction(() => /Saved\.|Couldn't save/.test(document.body.innerText), null, { timeout: 10000 });
+  }
   results[file] = {
     title: await popup.locator("h1").innerText(),
-    company: await popup.locator("input[aria-label=Company]").inputValue(),
+    company: await popup.locator("input[aria-label=Company]").inputValue({ timeout: 500 }).catch(() => null),
     add: await popup.locator("a.btn", { hasText: /^Add / }).getAttribute("href").catch(() => null),
     text: await popup.locator("main").innerText(),
   };
@@ -136,6 +158,36 @@ assert.deepEqual(params(gj.add), { company: "Grocerly", title: "Product Designer
 const kk = results["careers-plain.html"];
 assert.equal(kk.company, "Kitekart");
 assert.equal(params(kk.add).domain, "kitekart.com");
+
+const cg = results["linkedin-company-guest.html"];
+assert.equal(cg.title, "Acmepay");
+assert.match(cg.text, /Founded\s+2014/);
+assert.match(cg.text, /Team size\s+1,001-5,000 employees/);
+assert.match(cg.text, /Saved\. startup-intel checks the details/);
+assert.equal(saved.length, 1, "one save, from the company page whose company is covered");
+assert.deepEqual(saved[0], {
+  company_slug: "acmepay",
+  linkedin_url: "https://www.linkedin.com/company/acmepay/",
+  name: "Acmepay",
+  facts: {
+    website: { value: "https://acmepay.com", quote: "Website: https://acmepay.com" },
+    industry: { value: "Financial Services", quote: "Industry: Financial Services" },
+    team_size: { value: "1,001-5,000 employees", quote: "Company size: 1,001-5,000 employees" },
+    headquarters: { value: "Bengaluru, Karnataka", quote: "Headquarters: Bengaluru, Karnataka" },
+    founded: { value: "2014", quote: "Founded: 2014" },
+    specialties: { value: "Payments, Payment Gateway, Business Banking, and Payroll", quote: "Specialties: Payments, Payment Gateway, Business Banking, and Payroll" },
+  },
+});
+
+const ca = results["linkedin-company-about.html"];
+assert.equal(ca.title, "Grocerly");
+assert.match(ca.text, /Team size\s+201-500 employees/);
+assert.doesNotMatch(ca.text, /associated members/);
+assert.match(ca.text, /Grocerly isn't on startup-intel yet/);
+assert.deepEqual(params(ca.add), { company: "Grocerly", domain: "grocerly.in" }, "no LinkedIn URL passed on");
+
+const ch = results["linkedin-company-home.html"];
+assert.match(ch.text, /Open the About tab/);
 
 // Privacy: only company, domain and title ever leave the browser.
 for (const q of seen) assert.ok(q.company?.some(Boolean) || q.domain, "lookup sent without a company");

@@ -1,4 +1,4 @@
-import { interpret } from "./lib/parse.js";
+import { interpret, interpretCompanyPage } from "./lib/parse.js";
 import { getSettings } from "./lib/settings.js";
 
 const app = document.getElementById("app");
@@ -76,6 +76,74 @@ function result(data, site, job, company) {
     link(data.brief_url, "Open the full brief ↗", "btn"));
 }
 
+// ---- A LinkedIn company page ----------------------------------------------
+const FACT_TITLE = { founded: "Founded", team_size: "Team size", headquarters: "Headquarters", industry: "Industry",
+  specialties: "Specialties", website: "Website" };
+const FACT_ORDER = ["founded", "team_size", "headquarters", "industry", "specialties", "website"];
+
+async function save(site, slug, page) {
+  const res = await fetch(`${site}/api/linkedin`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ company_slug: slug, linkedin_url: page.linkedinUrl, name: page.name, facts: page.facts }),
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(body?.error || `startup-intel answered ${res.status}`);
+  return body;
+}
+
+function companyResult(data, site, page) {
+  if (!data) return h("p", { class: "muted" }, "Looking up the company…");
+  if (data.needName) return h("p", { class: "muted" }, "Couldn't tell the company's name from this page.");
+  if (data.error) return h("p", { class: "muted" }, `Couldn't reach startup-intel (${data.error}).`);
+  const job = { title: "", domain: page.domain, postingUrl: null };
+  if (!data.found)
+    return h("div", { class: "card" },
+      h("strong", {}, `${page.name || "This company"} isn't on startup-intel yet`),
+      h("p", { class: "small" }, "Add it first. Once its brief exists, open this page again to save these details to it."),
+      link(addUrl(site, job, page.name), `Add ${page.name || "this company"} to startup-intel ↗`, "btn"));
+  if (!Object.keys(page.facts).length)
+    return h("div", { class: "card" }, h("strong", {}, data.company.name), " is on startup-intel. ", link(data.brief_url, "Open its brief ↗"));
+  const status = h("p", { class: "small muted" },
+    "Saved details show on the brief as Reported, with this LinkedIn page as the source, once startup-intel has checked they match the company.");
+  const button = h("button", { type: "button", class: "primary" }, `Save to ${data.company.name}'s brief`);
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    button.textContent = "Saving…";
+    try {
+      await save(site, data.company.slug, page);
+      button.remove();
+      status.className = "small";
+      status.textContent = "Saved. startup-intel checks the details and adds them to the brief, usually within a few minutes.";
+    } catch (e) {
+      button.disabled = false;
+      button.textContent = "Try again";
+      status.className = "small";
+      status.textContent = `Couldn't save: ${e.message}`;
+    }
+  });
+  return h("div", { class: "card" },
+    h("strong", {}, data.company.name), h("span", { class: "muted small" }, " is on startup-intel"),
+    h("div", {}, button), status, link(data.brief_url, "Open the brief ↗", "small"));
+}
+
+function companyMain(site, page) {
+  const rows = FACT_ORDER.filter((f) => page.facts[f]).map((f) =>
+    h("div", { class: "fact" }, h("dt", {}, FACT_TITLE[f]), h("dd", {}, page.facts[f].value)));
+  const slot = h("div", {}, companyResult(null, site, page));
+  app.replaceChildren(
+    h("div", { class: "muted small" }, "Read from a LinkedIn company page"),
+    h("h1", {}, page.name || "Company page"),
+    rows.length
+      ? h("dl", { class: "facts" }, rows)
+      : h("p", { class: "small" }, "No company details on this view. ", link(`${page.linkedinUrl}about/`, "Open the About tab"), " and click the extension again."),
+    h("h2", {}, "On startup-intel"),
+    slot);
+  lookup(site, { companies: page.name ? [page.name] : [], domain: page.domain, title: "" })
+    .catch((e) => ({ error: e.message }))
+    .then((data) => slot.replaceChildren(companyResult(data, site, page)));
+}
+
 async function main() {
   const { site } = await getSettings();
   let raw;
@@ -85,6 +153,8 @@ async function main() {
     app.replaceChildren(h("p", {}, e.message));
     return;
   }
+  const page = interpretCompanyPage(raw);
+  if (page) return companyMain(site, page);
   const job = interpret(raw);
   const slot = h("div", {});
   const companyInput = h("input", { type: "text", value: job.company, placeholder: "Company name", "aria-label": "Company" });
