@@ -3,7 +3,9 @@
 For each pending request:
   1. find the company's own website (given on the form, else Y Combinator's
      public directory, else Wikidata's official website for an item with the
-     same name),
+     same name, else a web search, else the domains startups usually take;
+     a searched or guessed site is used only once its homepage names the
+     company, see intel/findsite.py),
   2. if a company with that website or name is already covered, point to it,
   3. check it is a startup that fits (turned away only on clear public
      evidence: listed, dissolved, founded over 20 years ago, 10,000+ staff,
@@ -39,7 +41,7 @@ import build_profiles  # noqa: E402
 import fetch_jobs  # noqa: E402
 import fetch_news  # noqa: E402
 import fetch_wikidata  # noqa: E402
-from intel import wikidata  # noqa: E402
+from intel import findsite, gemini, wikidata  # noqa: E402
 from intel.requests import (FETCHABLE, base_domain, best_role, clean_name, fit_check, norm_name, slugify,  # noqa: E402
                             usable_website, yc_fit, yc_match)
 
@@ -110,6 +112,19 @@ def find_role(db, slug: str, title: str | None) -> int | None:
     return best_role(title, jobs)
 
 
+def seen_before(db, rid, rows, name, site, title) -> bool:
+    """Finish the request if the company was turned away before or is already covered."""
+    for x in csv.DictReader(open(EXCLUDED, encoding="utf-8")):
+        if (site and base_domain(x["website"]) == site) or norm_name(x["name"]) == norm_name(name):
+            finish(db, rid, "not_a_fit", note=x["reason"])
+            return True
+    for c in rows:
+        if (site and base_domain(c["website"]) == site) or norm_name(c["name"]) == norm_name(name):
+            finish(db, rid, "exists", c["slug"], find_role(db, c["slug"], title))
+            return True
+    return False
+
+
 def process(db, req) -> None:
     rid, raw_name, website, title = req
     name, batch = clean_name(raw_name)          # "Weekday AI (YC W21)" -> "Weekday AI", "Winter 2021"
@@ -125,16 +140,18 @@ def process(db, req) -> None:
             site = wikidata_website(name)
         except Exception as e:  # noqa: BLE001
             print(f"wikidata lookup failed for {name}: {e}")
-    # Reviewed by hand and turned away before?
-    for x in csv.DictReader(open(EXCLUDED, encoding="utf-8")):
-        if (site and base_domain(x["website"]) == site) or norm_name(x["name"]) == norm_name(name):
-            return finish(db, rid, "not_a_fit", note=x["reason"])
-    # Already covered, by website or by name?
-    for c in rows:
-        if (site and base_domain(c["website"]) == site) or norm_name(c["name"]) == norm_name(name):
-            return finish(db, rid, "exists", c["slug"], find_role(db, c["slug"], title))
+    if seen_before(db, rid, rows, name, site, title):
+        return
     if not site:
-        return finish(db, rid, "no_website", note=f"We couldn't find {name}'s own website in public records.")
+        # No public record gives it: search the web, then try the usual startup domains.
+        search = gemini.search_text if os.environ.get("GEMINI_API_KEY") else None
+        site, how = findsite.find_website(name, title, search)
+        if site:
+            print(f"found {name}'s website by {how}: {site}")
+            if seen_before(db, rid, rows, name, site, title):
+                return
+    if not site:
+        return finish(db, rid, "no_website", note=f"We searched but couldn't find a website we could confirm is {name}'s.")
 
     import probe_expansion  # network-heavy; imported only when needed
     probe = probe_expansion.probe({"name": name, "website": site})

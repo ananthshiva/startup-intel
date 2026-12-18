@@ -78,3 +78,36 @@ def quota_exhausted(err: Exception) -> bool:
     """True when every model answered 429: the free tier's daily quota is used up."""
     parts = str(err).removeprefix("Gemini call failed: ").split("; ")
     return bool(parts) and all("HTTP 429" in p for p in parts)
+
+
+def search_text(prompt: str, tries_per_model: int = 2) -> str:
+    """Ask with Google Search turned on. Returns the answer's text followed by
+    the titles of the pages it drew on (usually their domains), for the caller
+    to check; nothing here is trusted as a fact."""
+    global _CANDIDATES
+    if not _CANDIDATES:
+        _CANDIDATES = pick_models()
+    body = json.dumps({
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0},
+    }).encode()
+    errors = []
+    for model in _CANDIDATES:
+        for i in range(tries_per_model):
+            req = urllib.request.Request(URL.format(model=model), data=body, method="POST", headers={
+                "Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    cand = json.loads(r.read())["candidates"][0]
+                text = " ".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
+                chunks = cand.get("groundingMetadata", {}).get("groundingChunks", [])
+                return "\n".join([text, *(c.get("web", {}).get("title", "") for c in chunks)])
+            except urllib.error.HTTPError as e:
+                errors.append(f"{model}: HTTP {e.code}")
+                if e.code not in (429, 500, 503):
+                    break
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{model}: {e!r}"[:200])
+            time.sleep(10 * (i + 1))
+    raise RuntimeError("Gemini search failed: " + "; ".join(errors))
