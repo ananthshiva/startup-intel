@@ -6,13 +6,36 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          PYTHONUNBUFFERED: "1"
-        run: python fetchers/fetch_websearch.py --dry-run zepto zenoti hasura
+        run: |
+          cat > p.py <<'PY'
+          import json, os, urllib.request, urllib.error
+          key = os.environ["GEMINI_API_KEY"]
+          models = [m["name"].split("/")[1] for m in json.load(urllib.request.urlopen(urllib.request.Request(
+              "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": key})))["models"]
+              if "generateContent" in m.get("supportedGenerationMethods", [])]
+          flash = [m for m in models if "flash" in m and "preview" not in m and "exp" not in m][:6]
+          print("models:", flash)
+          for model in flash[:3]:
+              for tools in ([], [{"google_search": {}}]):
+                  body = {"contents": [{"role": "user", "parts": [{"text": "Zenoti company LinkedIn size? One line."}]}]}
+                  if tools: body["tools"] = tools
+                  req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                      data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                  try:
+                      d = json.load(urllib.request.urlopen(req, timeout=60))
+                      c = d["candidates"][0]
+                      print(model, "search" if tools else "plain", "OK:", c["content"]["parts"][0].get("text", "")[:150].replace("\n", " "),
+                            "| chunks:", [x.get("web", {}).get("title") for x in c.get("groundingMetadata", {}).get("groundingChunks", [])])
+                  except urllib.error.HTTPError as e:
+                      msg = json.loads(e.read() or b"{}").get("error", {})
+                      print(model, "search" if tools else "plain", "HTTP", e.code, msg.get("message", "")[:300],
+                            [v.get("quotaId") for d in msg.get("details", []) for v in d.get("violations", [])])
+          PY
+          python p.py
