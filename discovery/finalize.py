@@ -96,6 +96,10 @@ def decide(r: dict) -> tuple[dict | None, str]:
                                        "hiring on Y Combinator's job board") if x)
     if r.get("bsm_hiring"):
         notes = "; ".join(x for x in (notes, f"Bangalore Startup Map lists {r['bsm_hiring']}") if x)
+    if r.get("funding_news"):
+        guessed = all(s.startswith("Funding news") for s in (r.get("source") or "").split("; "))
+        notes = "; ".join(x for x in (notes, r["funding_news"],
+                                       guessed and "website guessed from the name and checked on its homepage") if x)
     row = {**r, "name": name, "city": city, "notes": notes,
            "careers_url": re.sub(r":443(?=/|$)", "", r.get("careers_url") or "")}
     return {k: row.get(k, "") for k in FIELDS}, ""

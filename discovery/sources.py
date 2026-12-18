@@ -5,7 +5,9 @@ Every source here is free and public, and allowed by docs/trust-model.md:
   * accelerator and early-stage fund portfolio pages, where the investor itself
     lists the companies it backed, with a link to each company's website,
   * the Bangalore Startup Map (bangalorestartupmap.com), a curated directory of
-    Bengaluru startups that also counts each company's open roles by field.
+    Bengaluru startups that also counts each company's open roles by field,
+  * Entrackr and Inc42 headlines about small funding rounds, read through Google
+    News RSS (funding_news.py), with each website found and checked by rules.
 No LinkedIn, Naukri, Crunchbase, Tracxn or Wellfound pages are read.
 
 The parsers are pure functions (tested in tests/test_discovery.py); fetch()
@@ -25,6 +27,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fetchers"))
 from intel.requests import base_domain, usable_website  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import funding_news  # noqa: E402
 
 UA = "startup-intel/0.1 (open-source research project)"
 # The `source` values of rows written by expansion/finalize.py (everything else came from here).
@@ -339,4 +344,9 @@ def collect(log=print) -> list[dict]:
             rows += got
         except Exception as e:  # noqa: BLE001
             log(f"{fund} unavailable: {e}")
+    # Last: a funding headline names the company, but its website is our own guess.
+    try:
+        rows += funding_news.collect(log)
+    except Exception as e:  # noqa: BLE001
+        log(f"Funding news unavailable: {e}")
     return rows
