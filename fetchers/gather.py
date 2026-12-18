@@ -113,9 +113,11 @@ def gather(db, c: dict, company_id: int, reason: str) -> float:
         task = AI_TASKS.get(name)
         if task and AI and not ran(db, company_id, task, started) and not (name == "funding" and not has_funding_news(db, company_id)):
             steps[-1].update(ok=False, error="not run: Gemini quota used up or the call failed")
-            if name == "profile" or name == "web search":
+            if name == "profile":          # the core AI step: stop, and take this company first next time
                 quota = True
                 break
+            # Funding and web search have their own limits (search grounding may not be on the
+            # project's plan at all): record the gap in coverage and carry on.
     cov, score = report(db, company_id, bool(c.get("ats")))
     db.execute("""update intel_runs set finished_at = now(), steps = %s, coverage = %s, score = %s, complete = %s
                   where id = %s""", (json.dumps(steps), json.dumps(cov), score, not quota, run_id))

@@ -1,6 +1,18 @@
 # Sources
 
-How the brief for each company is gathered, and where it is going. Every source writes
+How the brief for each company is gathered, and where it is going.
+
+## Two services
+
+* **Discovery** finds startups (`discovery/`, plus the ones people add from the browser extension)
+  and adds a set number per run (`DISCOVER_COUNT`, default 50) to `data/companies.csv`.
+* **Intel** (`fetchers/gather.py`, daily Gather intel workflow) takes one company at a time
+  and runs every source below in order, each using what the earlier ones found (the legal
+  name and founders from the company's site tell namesakes apart in news articles, for
+  example). Each run is stored in `intel_runs` with what every step did and which items the
+  brief still lacks. Requests from the extension go first and get a run at once; then
+  companies with no full run, then the stalest. The free Gemini tier allows about 10 runs a day.
+* The daily sweeps (jobs, news, articles, site facts) keep every company fresh without AI. Every source writes
 claims under the rules in [trust-model.md](trust-model.md); a brief shows each fact with
 its label and source, and conflicting sources side by side.
 
@@ -24,7 +36,8 @@ its label and source, and conflicting sources side by side.
 1. **Registry by CIN.** The CIN read from a company's site ties the brand to one MCA entity.
    Look it up in the MCA master data published on the Open Government Data platform for
    status (active, struck off, under liquidation), paid-up capital and registered address.
-2. **Web search for profile snippets.** Ask Gemini with Google Search turned on (as
+2. **Web search for profile snippets** (built: `fetchers/intel/websearch.py`; needs search
+   grounding on the Gemini key, which the free tier answered with "quota exceeded" in testing). Ask Gemini with Google Search turned on (as
    [findsite.py](../fetchers/intel/findsite.py) does for websites) for a company's team size,
    headquarters, founding year and funding, reading the search snippets of its LinkedIn and
    Crunchbase pages without visiting those sites. A grounded answer is the model's summary of

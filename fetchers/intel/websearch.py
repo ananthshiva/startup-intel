@@ -102,6 +102,10 @@ def search(prompt: str, tries_per_model: int = 2) -> Grounded:
             except urllib.error.HTTPError as e:
                 errors.append(f"{model}: HTTP {e.code}")
                 print(f"  {model}: HTTP {e.code} after {time.monotonic() - t:.0f}s", flush=True)
+                if e.code == 429 and b"exceeded your current quota" in (e.read() or b""):
+                    # Search grounding's own quota (on a free-tier key it may be zero): no model will
+                    # answer, so don't spend minutes retrying each one.
+                    raise RuntimeError("Gemini call failed: " + "; ".join(errors)) from None
                 if e.code not in (429, 500, 503):
                     break
             except Exception as e:  # noqa: BLE001
