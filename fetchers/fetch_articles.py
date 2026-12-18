@@ -157,7 +157,7 @@ def main(only: list[str]) -> int:
             line = describe(c, ms, facts)
             mark(db, ids[slug], TASK, f"{len(ms)} articles, {new} new")
             print(f"ok   {line}")
-            time.sleep(1)
+            time.sleep(2)      # one runner, one request at a time: Inc42 rate-limits bursts
     return 0
 
 

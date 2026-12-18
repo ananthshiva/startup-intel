@@ -24,6 +24,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -80,10 +81,18 @@ def clean_title(t: str) -> str:
 
 # ---------------------------------------------------------------- sources
 
-def _get(url: str, timeout: int = 30) -> str:
+def _get(url: str, timeout: int = 30, tries: int = 3) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(8_000_000).decode("utf-8", "replace")
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read(8_000_000).decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == tries - 1:
+                raise
+            wait = int(e.headers.get("Retry-After") or 0) or 30 * (i + 1)
+            time.sleep(min(wait, 120))      # the outlet asked us to slow down
+    raise RuntimeError("unreachable")
 
 
 def parse_inc42(payload: str) -> list[Article]:
@@ -199,7 +208,9 @@ def match(article: Article, name: str, website: str, legal_names: list[str], fou
 
 # ---------------------------------------------------------------- founders and founding year
 
-_NAMES = r"(?:[A-Z][\w.'-]+(?: [A-Z][\w.'-]+){1,3})(?:(?:,| and|, and) (?:[A-Z][\w.'-]+(?: [A-Z][\w.'-]+){1,3}))*"
+_TOKEN = r"(?:[A-Z]\.|[A-Z][\w'-]+)"          # 'Harshil' or an initial 'K.', never 'Goyal.' ending a sentence
+_PERSON = rf"{_TOKEN}(?: {_TOKEN}){{1,3}}"
+_NAMES = rf"{_PERSON}(?:(?:,| and|, and) {_PERSON})*"
 _VERB = r"(?:[Ff]ounded|[Ss]tarted|[Ee]stablished|[Ii]ncorporated)"
 
 

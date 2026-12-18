@@ -84,3 +84,8 @@ def test_agreed_founding_takes_the_majority_year():
            [("news_founded", "2014", "c")], [("news_founder", "Shashank Kumar", "d")]]
     got = [(i, f, v) for i, f, v, _ in agreed_founding(per)]
     assert got == [(1, "news_founded", "2014"), (1, "news_founder", "Harshil Mathur"), (3, "news_founder", "Shashank Kumar")]
+
+
+def test_founder_names_stop_at_the_sentence_end():
+    got = founding_facts("Leena AI was founded in 2015 by Adit Jain and Mayank Goyal. The startup", "Leena AI")
+    assert [v for f, v, _ in got if f == "news_founder"] == ["Adit Jain", "Mayank Goyal"]
