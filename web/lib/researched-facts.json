@@ -275,6 +275,670 @@
     "retrieved": "2026-12-17",
     "quote": "Nanonets Raises $29M Series B to Automate Back-Office Tasks"
    }
+  ],
+  "mindtickle": [
+   {
+    "field": "founders",
+    "value": "Krishna Depura",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/three-pivots-and-a-billion-dollar-valuation-later/417448",
+    "published": "2022-02-08",
+    "retrieved": "2026-12-18",
+    "quote": "On its own, it was meaningful and had a purpose, but the founders, Krishna Depura, Nishant Mungali, Mohit Garg and Deepak Diwakar realized that they could address additional customer pain points, so they moved on to tackle employee on-boarding."
+   },
+   {
+    "field": "founders",
+    "value": "Nishant Mungali",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/three-pivots-and-a-billion-dollar-valuation-later/417448",
+    "published": "2022-02-08",
+    "retrieved": "2026-12-18",
+    "quote": "On its own, it was meaningful and had a purpose, but the founders, Krishna Depura, Nishant Mungali, Mohit Garg and Deepak Diwakar realized that they could address additional customer pain points, so they moved on to tackle employee on-boarding."
+   },
+   {
+    "field": "founders",
+    "value": "Mohit Garg",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/three-pivots-and-a-billion-dollar-valuation-later/417448",
+    "published": "2022-02-08",
+    "retrieved": "2026-12-18",
+    "quote": "On its own, it was meaningful and had a purpose, but the founders, Krishna Depura, Nishant Mungali, Mohit Garg and Deepak Diwakar realized that they could address additional customer pain points, so they moved on to tackle employee on-boarding."
+   },
+   {
+    "field": "founders",
+    "value": "Deepak Diwakar",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/three-pivots-and-a-billion-dollar-valuation-later/417448",
+    "published": "2022-02-08",
+    "retrieved": "2026-12-18",
+    "quote": "On its own, it was meaningful and had a purpose, but the founders, Krishna Depura, Nishant Mungali, Mohit Garg and Deepak Diwakar realized that they could address additional customer pain points, so they moved on to tackle employee on-boarding."
+   },
+   {
+    "field": "founded",
+    "value": "2011",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/three-pivots-and-a-billion-dollar-valuation-later/417448",
+    "published": "2022-02-08",
+    "retrieved": "2026-12-18",
+    "quote": "When it started in 2011, Mindtickle was more like a gamification platform."
+   },
+   {
+    "field": "funding_round",
+    "value": "$100 Million · SoftBank Vision Fund 2",
+    "source_name": "Mindtickle",
+    "source_url": "https://www.mindtickle.com/news/mindtickle-raises-an-additional-100-million-led-by-softbank-vision-fund-2/",
+    "published": "2021-08-05",
+    "retrieved": "2026-12-18",
+    "quote": "Mindtickle Raises An Additional $100 Million Led by SoftBank Vision Fund 2"
+   },
+   {
+    "field": "what_it_sells",
+    "value": "A sales readiness platform: sales enablement, content management, conversation intelligence, performance analytics and coaching in one place",
+    "source_name": "Mindtickle",
+    "source_url": "https://www.mindtickle.com/news/mindtickle-raises-an-additional-100-million-led-by-softbank-vision-fund-2/",
+    "published": "2021-08-05",
+    "retrieved": "2026-12-18",
+    "quote": "The Mindtickle sales readiness platform empowers revenue teams to enhance organizational performance with industry-leading sales enablement, content management, conversation intelligence, performance analytics, and coaching solutions – all in one place."
+   },
+   {
+    "field": "named_customers",
+    "value": "Johnson & Johnson",
+    "source_name": "Mindtickle",
+    "source_url": "https://www.mindtickle.com/news/mindtickle-raises-an-additional-100-million-led-by-softbank-vision-fund-2/",
+    "published": "2021-08-05",
+    "retrieved": "2026-12-18",
+    "quote": "Mindtickle is the market-leading sales readiness platform, helping revenue leaders at world-class companies like Johnson & Johnson, Splunk, and Wipro be ready to grow revenue by increasing knowledge, understanding ideal sales behaviors, and adapting to change."
+   },
+   {
+    "field": "named_customers",
+    "value": "Splunk",
+    "source_name": "Mindtickle",
+    "source_url": "https://www.mindtickle.com/news/mindtickle-raises-an-additional-100-million-led-by-softbank-vision-fund-2/",
+    "published": "2021-08-05",
+    "retrieved": "2026-12-18",
+    "quote": "Mindtickle is the market-leading sales readiness platform, helping revenue leaders at world-class companies like Johnson & Johnson, Splunk, and Wipro be ready to grow revenue by increasing knowledge, understanding ideal sales behaviors, and adapting to change."
+   },
+   {
+    "field": "named_customers",
+    "value": "Wipro",
+    "source_name": "Mindtickle",
+    "source_url": "https://www.mindtickle.com/news/mindtickle-raises-an-additional-100-million-led-by-softbank-vision-fund-2/",
+    "published": "2021-08-05",
+    "retrieved": "2026-12-18",
+    "quote": "Mindtickle is the market-leading sales readiness platform, helping revenue leaders at world-class companies like Johnson & Johnson, Splunk, and Wipro be ready to grow revenue by increasing knowledge, understanding ideal sales behaviors, and adapting to change."
+   }
+  ],
+  "zenoti": [
+   {
+    "field": "founded",
+    "value": "2010",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/saas-unicorn-zenoti-raises-80-mn-in-series-d-from-tpg/",
+    "published": "2021-06-09",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2010 by Sudheer Koneru and Dheeraj Koneru, Zenoti is an all-in-one, cloud-based software for salons, spas, and medi-spas."
+   },
+   {
+    "field": "founders",
+    "value": "Sudheer Koneru",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/saas-unicorn-zenoti-raises-80-mn-in-series-d-from-tpg/",
+    "published": "2021-06-09",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2010 by Sudheer Koneru and Dheeraj Koneru, Zenoti is an all-in-one, cloud-based software for salons, spas, and medi-spas."
+   },
+   {
+    "field": "founders",
+    "value": "Dheeraj Koneru",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/saas-unicorn-zenoti-raises-80-mn-in-series-d-from-tpg/",
+    "published": "2021-06-09",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2010 by Sudheer Koneru and Dheeraj Koneru, Zenoti is an all-in-one, cloud-based software for salons, spas, and medi-spas."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "All-in-one, cloud-based software for salons, spas and medi-spas",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/saas-unicorn-zenoti-raises-80-mn-in-series-d-from-tpg/",
+    "published": "2021-06-09",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2010 by Sudheer Koneru and Dheeraj Koneru, Zenoti is an all-in-one, cloud-based software for salons, spas, and medi-spas."
+   },
+   {
+    "field": "funding_round",
+    "value": "Series D $80 Mn · TPG",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/saas-unicorn-zenoti-raises-80-mn-in-series-d-from-tpg/",
+    "published": "2021-06-09",
+    "retrieved": "2026-12-18",
+    "quote": "SaaS Unicorn Zenoti Raises $80 Mn In Series D From TPG"
+   },
+   {
+    "field": "funding_round",
+    "value": "$160 million",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2020/12/14/zenoti-becomes-a-unicorn-with-160-million-funding-round/",
+    "published": "2020-12-14",
+    "retrieved": "2026-12-18",
+    "quote": "Zenoti becomes a unicorn with $160 million funding round"
+   },
+   {
+    "field": "customers",
+    "value": "More than 12,000 businesses in more than 50 countries, including Hand & Stone and Gene Juarez",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2020/12/14/zenoti-becomes-a-unicorn-with-160-million-funding-round/",
+    "published": "2020-12-14",
+    "retrieved": "2026-12-18",
+    "quote": "More than 12,000 businesses, including Hand & Stone and Gene Juarez, in more than 50 countries today use Zenoti’s offering."
+   }
+  ],
+  "browserstack": [
+   {
+    "field": "founded",
+    "value": "2011",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/company/fact-sheet",
+    "published": "2026-12-18",
+    "retrieved": "2026-12-18",
+    "quote": "It started in 2011 when Ritesh Arora and Nakul Aggarwal set out to launch a website for their tech consulting business."
+   },
+   {
+    "field": "founders",
+    "value": "Ritesh Arora",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/company/fact-sheet",
+    "published": "2026-12-18",
+    "retrieved": "2026-12-18",
+    "quote": "It started in 2011 when Ritesh Arora and Nakul Aggarwal set out to launch a website for their tech consulting business."
+   },
+   {
+    "field": "founders",
+    "value": "Nakul Aggarwal",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/company/fact-sheet",
+    "published": "2026-12-18",
+    "retrieved": "2026-12-18",
+    "quote": "It started in 2011 when Ritesh Arora and Nakul Aggarwal set out to launch a website for their tech consulting business."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "A cloud platform for testing websites and mobile apps for functionality, performance and visual appeal",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/company/fact-sheet",
+    "published": "2026-12-18",
+    "retrieved": "2026-12-18",
+    "quote": "BrowserStack provides developer teams instant access to a cloud platform that allows them to test their websites and mobile applications for functionality, performance, and visual appeal so they can release bug-free software faster and at scale."
+   },
+   {
+    "field": "team_size",
+    "value": "1000+ employees",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/company/fact-sheet",
+    "published": "2026-12-18",
+    "retrieved": "2026-12-18",
+    "quote": "Crossed the 1000-employee mark"
+   },
+   {
+    "field": "funding_round",
+    "value": "Series B $200 Million",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "BrowserStack Closes $200 Million in Series B Funding at a $4 Billion Valuation"
+   },
+   {
+    "field": "investors",
+    "value": "BOND",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "The round was led by BOND, with participation from Insight Partners and existing investor Accel."
+   },
+   {
+    "field": "investors",
+    "value": "Insight Partners",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "The round was led by BOND, with participation from Insight Partners and existing investor Accel."
+   },
+   {
+    "field": "investors",
+    "value": "Accel",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "The round was led by BOND, with participation from Insight Partners and existing investor Accel."
+   },
+   {
+    "field": "customers",
+    "value": "50,000+ customers and four million+ developer signups",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "BrowserStack is the global category leader in software testing on the cloud, with 50,000+ customers and four million+ developer signups."
+   },
+   {
+    "field": "named_customers",
+    "value": "Google",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "Its customers include leaders such as Google, Amazon, Microsoft, Twitter, Tesco, IKEA, Spotify, Expedia, and Trivago."
+   },
+   {
+    "field": "named_customers",
+    "value": "Amazon",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "Its customers include leaders such as Google, Amazon, Microsoft, Twitter, Tesco, IKEA, Spotify, Expedia, and Trivago."
+   },
+   {
+    "field": "named_customers",
+    "value": "Microsoft",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "Its customers include leaders such as Google, Amazon, Microsoft, Twitter, Tesco, IKEA, Spotify, Expedia, and Trivago."
+   },
+   {
+    "field": "named_customers",
+    "value": "Spotify",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "Its customers include leaders such as Google, Amazon, Microsoft, Twitter, Tesco, IKEA, Spotify, Expedia, and Trivago."
+   },
+   {
+    "field": "named_customers",
+    "value": "IKEA",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "Its customers include leaders such as Google, Amazon, Microsoft, Twitter, Tesco, IKEA, Spotify, Expedia, and Trivago."
+   },
+   {
+    "field": "named_customers",
+    "value": "Expedia",
+    "source_name": "BrowserStack",
+    "source_url": "https://www.browserstack.com/press/browserstack-closes-200-million-in-series-b-funding-at-a-4-billion-valuation",
+    "published": "2021-06-16",
+    "retrieved": "2026-12-18",
+    "quote": "Its customers include leaders such as Google, Amazon, Microsoft, Twitter, Tesco, IKEA, Spotify, Expedia, and Trivago."
+   }
+  ],
+  "juspay": [
+   {
+    "field": "founders",
+    "value": "Vimal Kumar",
+    "source_name": "Outlook Business",
+    "source_url": "https://www.outlookbusiness.com/news/juspay-nears-unicorn-status-with-150-mn-fundraise-amid-payment-gateway-exodus",
+    "published": "2025-01-27",
+    "retrieved": "2026-12-18",
+    "quote": "Founded by Vimal Kumar and Sheetal Lalwani in 2012, JusPay is the leading provider of payment orchestration software."
+   },
+   {
+    "field": "founders",
+    "value": "Sheetal Lalwani",
+    "source_name": "Outlook Business",
+    "source_url": "https://www.outlookbusiness.com/news/juspay-nears-unicorn-status-with-150-mn-fundraise-amid-payment-gateway-exodus",
+    "published": "2025-01-27",
+    "retrieved": "2026-12-18",
+    "quote": "Founded by Vimal Kumar and Sheetal Lalwani in 2012, JusPay is the leading provider of payment orchestration software."
+   },
+   {
+    "field": "founded",
+    "value": "2012",
+    "source_name": "Outlook Business",
+    "source_url": "https://www.outlookbusiness.com/news/juspay-nears-unicorn-status-with-150-mn-fundraise-amid-payment-gateway-exodus",
+    "published": "2025-01-27",
+    "retrieved": "2026-12-18",
+    "quote": "Founded by Vimal Kumar and Sheetal Lalwani in 2012, JusPay is the leading provider of payment orchestration software."
+   },
+   {
+    "field": "funding_round",
+    "value": "$60 Million · Kedaara Capital",
+    "source_name": "Juspay",
+    "source_url": "https://juspay.io/newsroom/juspay-secures-usd60-million-investment-round-led-by-kedaara-capital",
+    "published": "2025-04-07",
+    "retrieved": "2026-12-18",
+    "quote": "Juspay Secures $60 Million Investment Round Led by Kedaara Capital"
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Payment orchestration, checkout, 3DS authentication, tokenisation and analytics for enterprise merchants, and payments acceptance and real-time payments infrastructure for banks",
+    "source_name": "Juspay",
+    "source_url": "https://juspay.io/newsroom/juspay-secures-usd60-million-investment-round-led-by-kedaara-capital",
+    "published": "2025-04-07",
+    "retrieved": "2026-12-18",
+    "quote": "Juspay provides full-stack orchestration, checkout experience, 3DS authentication, tokenisation, unified analytics, and value-added services for enterprise merchants, as well as end-to-end payments acceptance and real-time payments infrastructure for leading banks."
+   },
+   {
+    "field": "customers",
+    "value": "Clients across the globe, processing more than 200Mn transactions daily",
+    "source_name": "Juspay",
+    "source_url": "https://juspay.io/newsroom/juspay-secures-usd60-million-investment-round-led-by-kedaara-capital",
+    "published": "2025-04-07",
+    "retrieved": "2026-12-18",
+    "quote": "Headquartered in Bengaluru, India, with offices in San Francisco, Sao Paulo, Dublin, and Singapore, Juspay supports market-leading clients across the globe, processing more than 200Mn transactions daily"
+   },
+   {
+    "field": "funding_round",
+    "value": "Series D follow-on $50m · WestBridge Capital",
+    "source_name": "FinTech Global",
+    "source_url": "https://fintech.global/2026/01/23/juspay-raises-50m-from-westbridge-capital-in-series-d-follow-on/",
+    "published": "2026-01-23",
+    "retrieved": "2026-12-18",
+    "quote": "Juspay raises $50m from WestBridge Capital in Series D follow-on"
+   }
+  ],
+  "druva": [
+   {
+    "field": "founded",
+    "value": "2008",
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Druva",
+    "published": "2026-12-11",
+    "retrieved": "2026-12-18",
+    "quote": "In 2008, Jaspreet Singh (CEO), Milind Borate (CTO), and Ramani Kothandaraman, who met while working at Veritas Software, founded Druva in Pune, India."
+   },
+   {
+    "field": "founders",
+    "value": "Jaspreet Singh",
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Druva",
+    "published": "2026-12-11",
+    "retrieved": "2026-12-18",
+    "quote": "In 2008, Jaspreet Singh (CEO), Milind Borate (CTO), and Ramani Kothandaraman, who met while working at Veritas Software, founded Druva in Pune, India."
+   },
+   {
+    "field": "founders",
+    "value": "Milind Borate",
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Druva",
+    "published": "2026-12-11",
+    "retrieved": "2026-12-18",
+    "quote": "In 2008, Jaspreet Singh (CEO), Milind Borate (CTO), and Ramani Kothandaraman, who met while working at Veritas Software, founded Druva in Pune, India."
+   },
+   {
+    "field": "founders",
+    "value": "Ramani Kothandaraman",
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Druva",
+    "published": "2026-12-11",
+    "retrieved": "2026-12-18",
+    "quote": "In 2008, Jaspreet Singh (CEO), Milind Borate (CTO), and Ramani Kothandaraman, who met while working at Veritas Software, founded Druva in Pune, India."
+   },
+   {
+    "field": "funding_round",
+    "value": "$147 Million",
+    "source_name": "StorageNewsletter",
+    "source_url": "https://www.storagenewsletter.com/2021/04/22/druva-secures-147-million-investment-total-at-475-million/",
+    "published": "2021-04-22",
+    "retrieved": "2026-12-18",
+    "quote": "Druva Secures $147 Million Investment, Total at $475 Million"
+   },
+   {
+    "field": "investors",
+    "value": "CDPQ",
+    "source_name": "StorageNewsletter",
+    "source_url": "https://www.storagenewsletter.com/2021/04/22/druva-secures-147-million-investment-total-at-475-million/",
+    "published": "2021-04-22",
+    "retrieved": "2026-12-18",
+    "quote": "The fundraise was led by Caisse de dépôt et placement du Québec (CDPQ), a global investment group, with a significant investment by Neuberger Berman Group LLC, each of which manage more than $300 billion in net assets."
+   },
+   {
+    "field": "investors",
+    "value": "Neuberger Berman",
+    "source_name": "StorageNewsletter",
+    "source_url": "https://www.storagenewsletter.com/2021/04/22/druva-secures-147-million-investment-total-at-475-million/",
+    "published": "2021-04-22",
+    "retrieved": "2026-12-18",
+    "quote": "The fundraise was led by Caisse de dépôt et placement du Québec (CDPQ), a global investment group, with a significant investment by Neuberger Berman Group LLC, each of which manage more than $300 billion in net assets."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Cloud data protection",
+    "source_name": "StorageNewsletter",
+    "source_url": "https://www.storagenewsletter.com/2021/04/22/druva-secures-147-million-investment-total-at-475-million/",
+    "published": "2021-04-22",
+    "retrieved": "2026-12-18",
+    "quote": "“Druva pioneered the cloud data protection category almost a decade ago and has led the way in defining the architecture, business model, and user experience our customers now expect."
+   }
+  ],
+  "dozee": [
+   {
+    "field": "founded",
+    "value": "2015",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2023/04/dozee-raises-6-million-in-series-a2-funding-round",
+    "published": "2023-04-04",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2015 by IIT graduates Mudit Dandwate and Gaurav Parchani, Dozee makes technology that automates patient monitoring."
+   },
+   {
+    "field": "founders",
+    "value": "Mudit Dandwate",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2023/04/dozee-raises-6-million-in-series-a2-funding-round",
+    "published": "2023-04-04",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2015 by IIT graduates Mudit Dandwate and Gaurav Parchani, Dozee makes technology that automates patient monitoring."
+   },
+   {
+    "field": "founders",
+    "value": "Gaurav Parchani",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2023/04/dozee-raises-6-million-in-series-a2-funding-round",
+    "published": "2023-04-04",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2015 by IIT graduates Mudit Dandwate and Gaurav Parchani, Dozee makes technology that automates patient monitoring."
+   },
+   {
+    "field": "funding_round",
+    "value": "Series A2 $6M",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2023/04/dozee-raises-6-million-in-series-a2-funding-round",
+    "published": "2023-04-04",
+    "retrieved": "2026-12-18",
+    "quote": "Healthtech startup Dozee raises $6M in Series A2 funding"
+   },
+   {
+    "field": "investors",
+    "value": "State Bank of India",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2023/04/dozee-raises-6-million-in-series-a2-funding-round",
+    "published": "2023-04-04",
+    "retrieved": "2026-12-18",
+    "quote": "The investment came from a mix of new and existing investors, including State Bank of India, J&A Partners Family office, and Dinesh Mody Ventures."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "AI-based contactless Remote Patient Monitoring (RPM) and an Early Warning System (EWS) for hospitals",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/growth-strategies/healthtech-startup-dozee-eyes-expansion-in-the-us-india/481454",
+    "published": "2024-10-17",
+    "retrieved": "2026-12-18",
+    "quote": "Dozee provides AI-based contactless Remote Patient Monitoring (RPM) and Early Warning System (EWS) for continuous patient monitoring with a mission to save lives."
+   },
+   {
+    "field": "customers",
+    "value": "300 hospitals in the US and India, covering 17,000 hospital beds",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/growth-strategies/healthtech-startup-dozee-eyes-expansion-in-the-us-india/481454",
+    "published": "2024-10-17",
+    "retrieved": "2026-12-18",
+    "quote": "Currently, it touches a million patients on an annualized basis across 300 hospitals in the US and India covering 17,000 hospital beds."
+   }
+  ],
+  "sigmoid": [
+   {
+    "field": "founded",
+    "value": "2013",
+    "source_name": "Sigmoid",
+    "source_url": "https://www.sigmoid.com/press-release/fundraise-from-sequoia-capital-india/",
+    "published": "2022-09-15",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2013 by IIT alumni Lokesh Anand (CEO), Mayur Rustagi (CTO) and Rahul Kumar Singh (CAO), Sigmoid helps enterprises organize and manage their data better, extract insights, build predictive systems, and extract the highest ROI from their data investments."
+   },
+   {
+    "field": "founders",
+    "value": "Lokesh Anand",
+    "source_name": "Sigmoid",
+    "source_url": "https://www.sigmoid.com/press-release/fundraise-from-sequoia-capital-india/",
+    "published": "2022-09-15",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2013 by IIT alumni Lokesh Anand (CEO), Mayur Rustagi (CTO) and Rahul Kumar Singh (CAO), Sigmoid helps enterprises organize and manage their data better, extract insights, build predictive systems, and extract the highest ROI from their data investments."
+   },
+   {
+    "field": "founders",
+    "value": "Mayur Rustagi",
+    "source_name": "Sigmoid",
+    "source_url": "https://www.sigmoid.com/press-release/fundraise-from-sequoia-capital-india/",
+    "published": "2022-09-15",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2013 by IIT alumni Lokesh Anand (CEO), Mayur Rustagi (CTO) and Rahul Kumar Singh (CAO), Sigmoid helps enterprises organize and manage their data better, extract insights, build predictive systems, and extract the highest ROI from their data investments."
+   },
+   {
+    "field": "founders",
+    "value": "Rahul Kumar Singh",
+    "source_name": "Sigmoid",
+    "source_url": "https://www.sigmoid.com/press-release/fundraise-from-sequoia-capital-india/",
+    "published": "2022-09-15",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2013 by IIT alumni Lokesh Anand (CEO), Mayur Rustagi (CTO) and Rahul Kumar Singh (CAO), Sigmoid helps enterprises organize and manage their data better, extract insights, build predictive systems, and extract the highest ROI from their data investments."
+   },
+   {
+    "field": "funding_round",
+    "value": "Series B $12 million · Sequoia Capital India",
+    "source_name": "Sigmoid",
+    "source_url": "https://www.sigmoid.com/press-release/fundraise-from-sequoia-capital-india/",
+    "published": "2022-09-15",
+    "retrieved": "2026-12-18",
+    "quote": "Sigmoid, a data engineering, analytics and AI solutions company, announced that it has closed a Series B investment of $12 million, in a mix of primary and secondary funding from Sequoia Capital India."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Data engineering, analytics and AI solutions for enterprises",
+    "source_name": "Sigmoid",
+    "source_url": "https://www.sigmoid.com/press-release/fundraise-from-sequoia-capital-india/",
+    "published": "2022-09-15",
+    "retrieved": "2026-12-18",
+    "quote": "Sigmoid, a data engineering, analytics and AI solutions company, announced that it has closed a Series B investment of $12 million, in a mix of primary and secondary funding from Sequoia Capital India."
+   },
+   {
+    "field": "team_size",
+    "value": "550+ data professionals",
+    "source_name": "Sigmoid",
+    "source_url": "https://www.sigmoid.com/press-release/fundraise-from-sequoia-capital-india/",
+    "published": "2022-09-15",
+    "retrieved": "2026-12-18",
+    "quote": "Sigmoid’s team of 550+ data professionals provide deep expertise in data engineering, cloud data modernization, artificial intelligence, and DataOps."
+   }
+  ],
+  "m2p-fintech": [
+   {
+    "field": "founded",
+    "value": "2014",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2014 by Muthukumar A, Prabhu R and Madhusudanan R, M2P offers fintech API solutions to companies like slice, CRED, Ola and Razorpay."
+   },
+   {
+    "field": "founders",
+    "value": "Muthukumar A",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2014 by Muthukumar A, Prabhu R and Madhusudanan R, M2P offers fintech API solutions to companies like slice, CRED, Ola and Razorpay."
+   },
+   {
+    "field": "founders",
+    "value": "Prabhu R",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2014 by Muthukumar A, Prabhu R and Madhusudanan R, M2P offers fintech API solutions to companies like slice, CRED, Ola and Razorpay."
+   },
+   {
+    "field": "founders",
+    "value": "Madhusudanan R",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2014 by Muthukumar A, Prabhu R and Madhusudanan R, M2P offers fintech API solutions to companies like slice, CRED, Ola and Razorpay."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Fintech API solutions",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2014 by Muthukumar A, Prabhu R and Madhusudanan R, M2P offers fintech API solutions to companies like slice, CRED, Ola and Razorpay."
+   },
+   {
+    "field": "named_customers",
+    "value": "slice",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2014 by Muthukumar A, Prabhu R and Madhusudanan R, M2P offers fintech API solutions to companies like slice, CRED, Ola and Razorpay."
+   },
+   {
+    "field": "named_customers",
+    "value": "CRED",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2014 by Muthukumar A, Prabhu R and Madhusudanan R, M2P offers fintech API solutions to companies like slice, CRED, Ola and Razorpay."
+   },
+   {
+    "field": "named_customers",
+    "value": "Ola",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2014 by Muthukumar A, Prabhu R and Madhusudanan R, M2P offers fintech API solutions to companies like slice, CRED, Ola and Razorpay."
+   },
+   {
+    "field": "named_customers",
+    "value": "Razorpay",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "Founded in 2014 by Muthukumar A, Prabhu R and Madhusudanan R, M2P offers fintech API solutions to companies like slice, CRED, Ola and Razorpay."
+   },
+   {
+    "field": "funding_round",
+    "value": "Series D ₹850 Cr ($101 Mn) · Helios Investment Partners",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/m2p-fintech-seeks-to-tap-pe-player-helios-for-80-mn-funding-closer-to-unicorn-tag/",
+    "published": "2024-09-24",
+    "retrieved": "2026-12-18",
+    "quote": "The Fintech startup has announced the first close of its Series D financing, raising INR 850 Cr ($101 Mn) through a combination of primary and secondary deal, led by Helios Investment Partners"
+   }
   ]
  }
 }

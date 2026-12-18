@@ -1,4 +1,4 @@
-// Facts researched by hand from public news headlines, by brief slug.
+// Facts researched by hand from public sources (headlines, articles, company pages), by brief slug.
 // Written by fetchers/researched_facts.py from data/researched_facts.csv after the
 // same quote check the fetchers use; server-only. Shown as Reported claims next to
 // what the fetchers store, so a brief is current even before they next run.
@@ -25,9 +25,10 @@ const staleAfter = (f: Fact) => {
 };
 
 export function researchedClaims(slug: string, existing: Claim[] = []): Claim[] {
-  const seen = new Set(existing.map((c) => c.sources?.url).filter(Boolean));
+  // Skip a fact the fetchers already stored from the same page for the same field.
+  const seen = new Set(existing.filter((c) => c.sources?.url).map((c) => `${c.field}|${c.sources!.url}`));
   return (facts[slug] ?? [])
-    .filter((f) => !seen.has(f.source_url))
+    .filter((f) => !seen.has(`${f.field}|${f.source_url}`))
     .map((f) => ({
       field: f.field,
       value: f.value,

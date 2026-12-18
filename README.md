@@ -32,8 +32,10 @@ budgets, recorded in the `refresh_log` table, so they fit GitHub Actions' and Ge
 tiers: news, Wikidata and Wikipedia, and each homepage's own description need no AI; the
 fuller AI profile and funding rounds take about 15 and 10 Gemini calls a day.
 
-Some facts are also researched by hand from public news headlines: `data/researched_facts.csv` lists each
-with its source, date and the headline as its quote. `python fetchers/researched_facts.py` runs them through the
+Some facts are also researched by hand from public sources: `data/researched_facts.csv` lists each with its
+source, date and the source's own words as its quote (a headline, or a sentence from an article or the company's
+site). It covers funding, listing and status, and the founding year, founders, investors, team size, what the
+company sells and its customers. `python fetchers/researched_facts.py` runs them through the
 same quote check as the fetchers and writes `web/lib/researched-facts.json`, which the brief pages show as Reported
 next to what the fetchers store.
 
