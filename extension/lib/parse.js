@@ -78,3 +78,67 @@ export function interpret(raw) {
 
   return { url: raw.url, postingUrl, kind: url.kind, source, title, company: companies[0] || "", companies, domain };
 }
+
+// ---- LinkedIn company pages ------------------------------------------------
+// The About details a company publishes on its own LinkedIn page, turned into
+// facts that startup-intel stores as Reported, with the page as their source.
+// Each fact keeps the page's own words as its quote ("Founded: 2014").
+
+// LinkedIn's label (in English) -> our field. "Industries" is the newer spelling.
+const ABOUT_FIELDS = {
+  website: "website",
+  industry: "industry",
+  industries: "industry",
+  "company size": "team_size",
+  headquarters: "headquarters",
+  founded: "founded",
+  specialties: "specialties",
+};
+
+// https://in.linkedin.com/company/acme/about/?trk=x -> https://www.linkedin.com/company/acme/
+export function linkedinCompanyUrl(url) {
+  try {
+    const u = new URL(url);
+    if (!/(^|\.)linkedin\.com$/.test(u.hostname)) return null;
+    const m = u.pathname.match(/^\/company\/([^/?#]+)/);
+    if (!m) return null;
+    const slug = decodeURIComponent(m[1]).toLowerCase();
+    return /^[a-z0-9][a-z0-9_.-]{0,99}$/.test(slug) ? `https://www.linkedin.com/company/${slug}/` : null;
+  } catch {
+    return null;
+  }
+}
+
+function factValue(field, values) {
+  const v = values.map(clean).filter(Boolean);
+  if (field === "team_size") return v.find((x) => /\bemployees?\b/i.test(x) && /\d/.test(x)) || null;
+  const x = v[0];
+  if (!x) return null;
+  if (field === "founded") return /^(1[89]\d\d|20\d\d)$/.test(x) ? x : null;
+  if (field === "website") {
+    try {
+      const u = new URL(/^https?:\/\//i.test(x) ? x : `https://${x}`);
+      if (!u.hostname.includes(".") || /(^|\.)linkedin\.com$/.test(u.hostname)) return null;
+      return x.length <= 200 ? x : null;
+    } catch {
+      return null;
+    }
+  }
+  return x.length <= (field === "specialties" ? 500 : 120) ? x : null;
+}
+
+export function interpretCompanyPage(raw) {
+  const page = raw.companyPage;
+  const linkedinUrl = linkedinCompanyUrl(raw.url);
+  if (!page || !linkedinUrl) return null;
+  const facts = {};
+  for (const [label, values] of page.about || []) {
+    const field = ABOUT_FIELDS[clean(label).toLowerCase()];
+    if (!field || facts[field]) continue;
+    const value = factValue(field, values);
+    if (value) facts[field] = { value, quote: `${clean(label)}: ${clean(values.find((x) => clean(x).includes(value)) ?? value)}` };
+  }
+  const name = clean(page.name || page.org?.name || "");
+  const domain = facts.website ? fromUrl(/^https?:/i.test(facts.website.value) ? facts.website.value : `https://${facts.website.value}`).domain : null;
+  return { name, linkedinUrl, facts, domain };
+}

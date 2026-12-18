@@ -170,6 +170,26 @@ export async function getRequest(id: string): Promise<RequestStatus | null> {
   return rows[0] ?? null;
 }
 
+// ---- Company details from a LinkedIn company page (the extension's Save) ---
+// The anon key may only insert; fetchers/process_page_facts.py checks them.
+
+export async function filePageFacts(r: {
+  id: string;
+  company_slug: string;
+  source_url: string;
+  page_name: string | null;
+  facts: Record<string, { value: string; quote: string }>;
+}) {
+  if (configProblem) throw new Error(configProblem);
+  const res = await fetch(`${URL}/rest/v1/page_facts`, {
+    method: "POST",
+    headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(r),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
+}
+
 // Start the request processor on GitHub Actions right away, instead of
 // waiting for its hourly run. Needs GITHUB_DISPATCH_TOKEN on the server: a
 // fine-grained token for this repository with "Actions: read and write".

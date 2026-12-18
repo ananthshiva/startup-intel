@@ -1,7 +1,7 @@
 # startup-intel for Chrome
 
 Click the toolbar button on a job posting (LinkedIn, Naukri, or a company's own
-careers page). The extension reads the role title and company name on screen and:
+careers page), or on a company's LinkedIn page. The extension reads the role title and company name on screen and:
 
 - if startup-intel covers the company, shows its sourced brief (with its
   Verified/Reported label and quote), the same role on startup-intel if the
@@ -13,11 +13,22 @@ careers page). The extension reads the role title and company name on screen and
 
 The company name is editable in case the extension guessed wrong.
 
+On a company's LinkedIn page (`linkedin.com/company/<name>/`, or its About tab
+when you're signed in) it reads the About details instead: founded, company
+size, headquarters, industry, specialties and website. If startup-intel covers
+the company, **Save to its brief** sends them with the page's link. startup-intel
+checks they belong to that company (the LinkedIn website must be the company's
+own domain, or, when it lists none, the name must match) and shows them on the
+brief as **Reported**, with the LinkedIn page as the source
+(`fetchers/process_page_facts.py`). Signed in, LinkedIn's main company page has
+no About details, so the popup links to the About tab.
+
 ## Privacy
 
 - It reads a page only when you click the button (`activeTab`), and only the tab you are on. It never fetches, scrolls or clicks anything on LinkedIn or Naukri.
-- It reads only the role title and company name, not the job description.
-- The lookup sends the company name, the careers site's domain and the role title. Adding a company also sends the careers page URL, but never a LinkedIn or Naukri link.
+- On a job page it reads only the role title and company name, not the job description.
+- The lookup sends the company name, the careers site's domain and the role title. Adding a company also sends the careers page URL, but never a LinkedIn or Naukri job link.
+- On a LinkedIn company page it reads the company's name and About details. The lookup sends the name and website domain; only **Save** sends the details and the company page's link (a company's public page, never anything about you or a job you viewed).
 
 ## Install (developer mode)
 

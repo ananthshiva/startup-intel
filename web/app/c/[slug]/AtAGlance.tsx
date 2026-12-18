@@ -1,8 +1,9 @@
 // The company's key facts in one list, like a startup directory's profile card:
-// sector, tags, area, founded, size, investors and founders. Only rows we have
-// data for are shown. Each row carries its label; facts from our own sources
-// (the company's site, Wikidata, Wikipedia) come first, then the Bangalore
-// Startup Map's listing, which is Reported. Founder and investor names open a
+// sector, tags, area, headquarters, founded, size, industry, specialties,
+// investors and founders. Only rows we have data for are shown. Each row
+// carries its label; facts from our own sources (the company's site, Wikidata,
+// Wikipedia) come first, then the company's LinkedIn page (saved by a reader
+// with the extension) and the Bangalore Startup Map's listing, both Reported. Founder and investor names open a
 // web search for that name with the company's, built here from the names.
 
 import type { Claim } from "@/lib/db";
@@ -47,7 +48,9 @@ export default function AtAGlance({
     claims
       .filter((c) => fields.includes(c.field) && c.label !== "unavailable" && c.value)
       .sort((a, b) => LABEL_ORDER.indexOf(a.label) - LABEL_ORDER.indexOf(b.label));
-  const ours = (c: Claim) => c.sources?.source_name ?? "our sources";
+  const linkedin = (c: Claim) =>
+    `its LinkedIn page (${c.sources?.url ?? "linkedin.com"}), saved ${new Date(c.sources?.retrieved_at ?? c.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}`;
+  const ours = (c: Claim) => (c.extraction_method === "extension:linkedin" ? linkedin(c) : c.sources?.source_name ?? "our sources");
   const mapSrc = `Bangalore Startup Map${mapRetrieved ? `, retrieved ${mapRetrieved}` : ""}`;
   const rows: Row[] = [];
 
@@ -66,13 +69,20 @@ export default function AtAGlance({
   if (map?.tags?.length) rows.push({ title: "Tags", label: "reported", source: mapSrc, value: map.tags.join(", ") });
   if (map?.area) rows.push({ title: "Area", label: "reported", source: mapSrc, value: map.area });
   if (map?.location) rows.push({ title: "Location", label: "reported", source: mapSrc, value: map.location });
+  const li = (title: string, field: string) => {
+    const c = f(field)[0];
+    if (c) rows.push({ title, label: c.label, source: linkedin(c), value: c.value });
+  };
+  li("Headquarters", "li_headquarters");
+  li("Industry", "li_industry");
 
-  const founded = f("founded", "wd_founded", "wp_founded")[0];
+  const founded = f("founded", "wd_founded", "wp_founded", "li_founded")[0];
   if (founded) rows.push({ title: "Founded", label: founded.label, source: ours(founded), value: founded.value });
   else if (map?.founded) rows.push({ title: "Founded", label: "reported", source: mapSrc, value: String(map.founded) });
 
-  const size = f("team_size", "wd_employees", "wp_employees")[0];
+  const size = f("team_size", "wd_employees", "wp_employees", "li_team_size")[0];
   if (size) rows.push({ title: "Team size", label: size.label, source: ours(size), value: size.value });
+  li("Specialties", "li_specialties");
 
   // Investors named by the company or Wikidata, one per name.
   const investors = new Map<string, { name: string; label: L }>();
@@ -104,6 +114,8 @@ export default function AtAGlance({
     });
   }
 
+  const liUrl = claims.find((c) => c.extraction_method === "extension:linkedin" && c.field !== "li_website")?.sources?.url;
+
   if (!rows.length) return null;
   return (
     <section id="glance" className="glance">
@@ -123,6 +135,16 @@ export default function AtAGlance({
       </dl>
       <p className="muted small">
         Hover a label for its source. Names open a web search in a new tab.
+        {liUrl && (
+          <>
+            {" "}
+            Some details (hover to see which) were saved from{" "}
+            <a href={liUrl} rel="nofollow noopener" target="_blank">
+              its LinkedIn page ↗
+            </a>{" "}
+            by a reader using the startup-intel extension.
+          </>
+        )}
         {map && (
           <>
             {" "}

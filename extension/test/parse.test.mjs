@@ -1,7 +1,7 @@
 // Unit checks for the page interpretation. Run: node --test extension/test/
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fromUrl, interpret } from "../lib/parse.js";
+import { fromUrl, interpret, interpretCompanyPage, linkedinCompanyUrl } from "../lib/parse.js";
 
 test("company from URL", () => {
   assert.deepEqual(fromUrl("https://careers.razorpay.com/jobs/1").names, ["razorpay"]);
@@ -30,4 +30,42 @@ test("a LinkedIn link is never passed on; a careers page link is", () => {
   assert.equal(li.postingUrl, null);
   const cp = interpret({ url: "https://careers.acme.com/jobs/1", generic: { h1: "X" } });
   assert.equal(cp.postingUrl, "https://careers.acme.com/jobs/1");
+});
+
+test("LinkedIn company page URL is reduced to the company's page", () => {
+  assert.equal(linkedinCompanyUrl("https://in.linkedin.com/company/Acmepay/about/?trk=x"), "https://www.linkedin.com/company/acmepay/");
+  assert.equal(linkedinCompanyUrl("https://www.linkedin.com/jobs/view/1"), null);
+  assert.equal(linkedinCompanyUrl("https://linkedin.com.evil.io/company/acme"), null);
+});
+
+test("About details from a LinkedIn company page", () => {
+  const p = interpretCompanyPage({
+    url: "https://www.linkedin.com/company/grocerly/about/",
+    companyPage: {
+      name: "Grocerly",
+      about: [
+        ["Website", ["http://www.grocerly.in"]],
+        ["Industries", ["Retail Groceries"]],
+        ["Company size", ["201-500 employees", "342 associated members"]],
+        ["Headquarters", ["Mumbai, Maharashtra"]],
+        ["Type", ["Privately Held"]],
+        ["Founded", ["2021"]],
+      ],
+    },
+  });
+  assert.equal(p.linkedinUrl, "https://www.linkedin.com/company/grocerly/");
+  assert.equal(p.domain, "grocerly.in");
+  assert.deepEqual(Object.keys(p.facts).sort(), ["founded", "headquarters", "industry", "team_size", "website"]);
+  assert.deepEqual(p.facts.team_size, { value: "201-500 employees", quote: "Company size: 201-500 employees" });
+  assert.deepEqual(p.facts.founded, { value: "2021", quote: "Founded: 2021" });
+});
+
+test("odd About values are left out", () => {
+  const p = interpretCompanyPage({
+    url: "https://www.linkedin.com/company/x/",
+    companyPage: { name: "X", about: [["Founded", ["Recently"]], ["Website", ["https://www.linkedin.com/company/x"]], ["Company size", ["Self-employed"]]] },
+  });
+  assert.deepEqual(p.facts, {});
+  assert.equal(p.domain, null);
+  assert.equal(interpretCompanyPage({ url: "https://www.linkedin.com/jobs/view/1", companyPage: null }), null);
 });
