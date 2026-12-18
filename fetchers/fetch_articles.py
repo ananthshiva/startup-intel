@@ -19,7 +19,7 @@ from datetime import timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from intel.articles import feed_articles, founding_facts, inc42_search, match  # noqa: E402
+from intel.articles import agreed_founding, feed_articles, founding_facts, inc42_search, match  # noqa: E402
 from intel.claims import Claim, ClaimRejected, check_claim  # noqa: E402
 from intel.refresh import Budget, read_companies  # noqa: E402
 
@@ -49,20 +49,18 @@ def save_matches(db, company_id: int, c: dict, matches) -> int:
 
 
 def founding_claims(c: dict, matches) -> list[tuple[Claim, object]]:
-    """Reported founded/founder claims from the newest article that states them."""
-    for m in sorted(matches, key=lambda m: m.article.published_at or 0, reverse=True):
-        facts = founding_facts(m.lead, c["name"])
-        out = []
-        for field, value, quote in facts:
-            cl = Claim(company=c["slug"], field=field, value=value, label="reported", extraction_method="rule:article",
-                       source_url=m.article.url, source_name=m.article.outlet, quote=quote)
-            try:
-                out.append((check_claim(cl, m.lead, subject=c["name"]), m.article))
-            except ClaimRejected:
-                pass
-        if out:
-            return out
-    return []
+    """Reported founded/founder claims, using the founding year most articles agree on."""
+    per = [founding_facts(m.lead, c["name"]) for m in matches]
+    out = []
+    for i, field, value, quote in agreed_founding(per):
+        m = matches[i]
+        cl = Claim(company=c["slug"], field=field, value=value, label="reported", extraction_method="rule:article",
+                   source_url=m.article.url, source_name=m.article.outlet, quote=quote)
+        try:
+            out.append((check_claim(cl, m.lead, subject=c["name"]), m.article))
+        except ClaimRejected:
+            pass
+    return out
 
 
 def store_facts(db, company_id: int, facts) -> None:

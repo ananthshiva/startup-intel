@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fetchers"))
-from intel.articles import Article, ambiguous, evidence, founding_facts, inc42_search, match, paragraphs  # noqa: E402
+from intel.articles import Article, agreed_founding, ambiguous, evidence, founding_facts, inc42_search, match, paragraphs  # noqa: E402
 from intel.funding import check_item, quote_for  # noqa: E402
 
 ZEPTO = Article(
@@ -67,3 +67,20 @@ def test_funding_quote_uses_the_article_when_the_headline_is_thin():
     assert q.startswith(headline + " … ") and "Motilal Oswal" in q
     assert check_item({**item, "investors": ["Sequoia"]}, headline + "\n" + lead)[0] is None
     assert quote_for({"round": "Unspecified", "amount": "$350 Mn", "investors": []}, headline, lead) == headline
+
+
+def test_founding_needs_the_company_as_subject():
+    assert founding_facts("Founded in 2024 by Asha Rao and Vik Iyer, Razorpay-backed Foo builds tools.", "Razorpay") == []
+    assert founding_facts("Razorpay, which invested in Bar founded in 2020 by Ram Lal, said", "Razorpay") == []
+    got = founding_facts("Razorpay was founded in 2014 by Harshil Mathur and Shashank Kumar.", "Razorpay")
+    assert [(f, v) for f, v, _ in got] == [("news_founded", "2014"), ("news_founder", "Harshil Mathur"),
+                                           ("news_founder", "Shashank Kumar")]
+    got = founding_facts("Bengaluru-based Zluri, founded in 2020 by Ritish Reddy, helps IT teams.", "Zluri")
+    assert ("news_founded", "2020") in [(f, v) for f, v, _ in got]
+
+
+def test_agreed_founding_takes_the_majority_year():
+    per = [[("news_founded", "2016", "a")], [("news_founded", "2014", "b"), ("news_founder", "Harshil Mathur", "b")],
+           [("news_founded", "2014", "c")], [("news_founder", "Shashank Kumar", "d")]]
+    got = [(i, f, v) for i, f, v, _ in agreed_founding(per)]
+    assert got == [(1, "news_founded", "2014"), (1, "news_founder", "Harshil Mathur"), (3, "news_founder", "Shashank Kumar")]

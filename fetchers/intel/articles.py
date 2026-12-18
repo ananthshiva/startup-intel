@@ -199,37 +199,63 @@ def match(article: Article, name: str, website: str, legal_names: list[str], fou
 
 # ---------------------------------------------------------------- founders and founding year
 
-FOUNDED = re.compile(
-    r"(?:[Ff]ounded|[Ss]tarted|[Ee]stablished|[Ll]aunched|[Ii]ncorporated) in (?:the year )?((?:19|20)\d\d)"
-    r"(?: by ((?:[A-Z][\w.'-]+(?: [A-Z][\w.'-]+){1,3})(?:(?:,| and|, and) (?:[A-Z][\w.'-]+(?: [A-Z][\w.'-]+){1,3}))*))?")
+_NAMES = r"(?:[A-Z][\w.'-]+(?: [A-Z][\w.'-]+){1,3})(?:(?:,| and|, and) (?:[A-Z][\w.'-]+(?: [A-Z][\w.'-]+){1,3}))*"
+_VERB = r"(?:[Ff]ounded|[Ss]tarted|[Ee]stablished|[Ii]ncorporated)"
+
+
+def founding_patterns(name: str) -> list[re.Pattern]:
+    """Sentences whose subject is the company itself:
+    'Founded in 2019 by A and B, Bengaluru-based Zepto ...' and
+    'Zepto was founded in 2021 by A and B' / 'Zepto, founded by A in 2021, ...'."""
+    n = re.escape(name)
+    return [
+        re.compile(rf"{_VERB} in (?P<year>(?:19|20)\d\d)(?: by (?P<names>{_NAMES}))?,\s+(?:[\w-]+\s+){{0,5}}?{n}(?![\w-])"),
+        re.compile(rf"(?<![\w-]){n}(?:,| was| is| has been)?(?:(?!which|that|who|invest|back|acquir|partner|fund)[^.,]){{0,25}}?\b(?:was )?{_VERB}"
+                   rf"(?: in (?P<year>(?:19|20)\d\d))?(?: by (?P<names>{_NAMES}))?(?: in (?P<year2>(?:19|20)\d\d))?"),
+    ]
 
 
 def sentence_with(text: str, start: int, end: int) -> str:
-    a = max(text.rfind(". ", 0, start) + 2, text.rfind("\n", 0, start) + 1, 0)
+    dot, nl = text.rfind(". ", 0, start), text.rfind("\n", 0, start)
+    a = max(dot + 2 if dot >= 0 else 0, nl + 1)
     b = text.find(". ", end)
     b = len(text) if b < 0 else b + 1
     return text[a:b].strip()
 
 
 def founding_facts(lead_text: str, name: str) -> list[tuple[str, str, str]]:
-    """(field, value, quote) for 'Founded in 2019 by A and B, X ...' sentences
-    that name the company. The quote is the whole sentence."""
-    out = []
-    for m in FOUNDED.finditer(lead_text):
-        quote = sentence_with(lead_text, m.start(), m.end())
-        if not names_company(quote, name) and not quote.lower().startswith(("founded", "started", "established")):
-            continue
-        if not names_company(quote, name):
-            # 'Founded in 2019 by A, the Bengaluru-based startup ...' must still be about this company
-            idx = lead_text.find(quote)
-            prev = lead_text[max(0, idx - 300):idx]
-            if not names_company(prev, name):
+    """(field, value, quote) from the first sentence in which the company itself
+    was founded in a year (and by whom). The quote is the whole sentence."""
+    for pat in founding_patterns(name):
+        for m in pat.finditer(lead_text):
+            year = m.group("year") or m.groupdict().get("year2")
+            people = [p.strip().rstrip(".") for p in re.split(r",\s*(?:and\s+)?|\s+and\s+", m.group("names") or "")
+                      if len(p.split()) >= 2 and p.strip().rstrip(".") != name]
+            if not year and not people:
                 continue
-        out.append(("news_founded", m.group(1), quote))
-        if m.group(2):
-            for person in re.split(r",\s*(?:and\s+)?|\s+and\s+", m.group(2)):
-                person = person.strip()
-                if len(person.split()) >= 2 and person not in (name,):
-                    out.append(("news_founder", person, quote))
-        break
+            quote = sentence_with(lead_text, m.start(), m.end())
+            out = [("news_founded", year, quote)] if year else []
+            return out + [("news_founder", p, quote) for p in people]
+    return []
+
+
+def agreed_founding(per_article: list[list[tuple[str, str, str]]]) -> list[tuple[int, str, str, str]]:
+    """Across articles, keep the founding year most of them give (ties: the
+    earliest year), and founders from articles that agree with it or give no year.
+    Returns (article index, field, value, quote)."""
+    years: dict[str, int] = {}
+    for facts in per_article:
+        for f, v, _ in facts:
+            if f == "news_founded":
+                years[v] = years.get(v, 0) + 1
+    best = sorted(years, key=lambda y: (-years[y], y))[0] if years else None
+    out, seen = [], set()
+    for i, facts in enumerate(per_article):
+        y = next((v for f, v, _ in facts if f == "news_founded"), None)
+        if y and y != best:
+            continue
+        for f, v, q in facts:
+            if (f, v.lower()) not in seen:
+                seen.add((f, v.lower()))
+                out.append((i, f, v, q))
     return out
