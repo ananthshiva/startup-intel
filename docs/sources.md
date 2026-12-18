@@ -26,8 +26,16 @@ its label and source, and conflicting sources side by side.
 2. **Full funding articles.** Read the article text of funding stories from Indian startup
    outlets' own RSS feeds, not just the headline; merge headlines about the same round; and
    require the company's domain or a second identifier for names that are common words.
-3. **Pages that need JavaScript.** Load them in a headless browser when the plain fetch
+3. **Web search for profile snippets.** Ask Gemini with Google Search turned on (as
+   [findsite.py](../fetchers/intel/findsite.py) does for websites) for a company's team size,
+   headquarters, founding year and funding, reading the search snippets of its LinkedIn and
+   Crunchbase pages without visiting those sites. A grounded answer is the model's summary of
+   search results: we get the URLs it cites, not the snippet text, so the quote check can't run
+   against a page we fetched. These facts are therefore Reported, cite the page the answer
+   names, and are shown as confirmed only when another source agrees. Searches are capped per
+   day, since the free allowance for search grounding is small and changes often.
+4. **Pages that need JavaScript.** Load them in a headless browser when the plain fetch
    returns too little text.
-4. **Cross-checking.** For each field, count the sources that agree and flag the ones that don't
+5. **Cross-checking.** For each field, count the sources that agree and flag the ones that don't
    (for example a CIN incorporated in 2019 against a site saying founded 2015).
-5. **AI only for gaps.** Spend the Gemini free tier on fields no rule-based source filled.
+6. **AI only for gaps.** Spend the Gemini free tier on fields no rule-based source filled.
