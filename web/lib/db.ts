@@ -67,6 +67,13 @@ export type News = {
   amount: string | null;
 };
 
+export type IntelRun = {
+  finished_at: string | null;
+  score: number | null;
+  complete: boolean;
+  coverage: Record<string, string | null> | null;
+};
+
 export type JobWithAnalysisFlag = Job & { job_analyses: { model: string } | null };
 
 // Supabase caps rows per request (1,000 by default), and we track more companies than that.
@@ -87,7 +94,7 @@ export const listCompanies = () =>
 export async function getCompany(slug: string) {
   const [c] = await get<Company>(`companies?select=id,slug,name,website&slug=eq.${encodeURIComponent(slug)}`);
   if (!c) return null;
-  const [claims, jobs, news] = await Promise.all([
+  const [claims, jobs, news, runs] = await Promise.all([
     get<Claim>(
       `claims?select=field,value,label,quote,method_note,extraction_method,stale_after,created_at,sources(url,source_name,retrieved_at,published_at)` +
         `&company_id=eq.${c.id}&superseded_by=is.null&order=id`,
@@ -100,8 +107,13 @@ export async function getCompany(slug: string) {
       `news_items?select=id,title,url,outlet,published_at,category,amount` +
         `&company_id=eq.${c.id}&hidden=is.false&order=published_at.desc.nullslast&limit=40`,
     ),
+    // The latest finished full intel run (fetchers/gather.py); none before migration 0017 or the first run.
+    get<IntelRun>(
+      `intel_runs?select=finished_at,score,complete,coverage&company_id=eq.${c.id}&finished_at=not.is.null` +
+        `&order=started_at.desc&limit=1`,
+    ).catch(() => [] as IntelRun[]),
   ]);
-  return { company: c, claims, jobs, news };
+  return { company: c, claims, jobs, news, intel: runs[0] ?? null };
 }
 
 export type Skill = { name: string; importance: "required" | "preferred"; category: string; quote: string };
