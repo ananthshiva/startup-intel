@@ -46,7 +46,8 @@ def main(only: list[str] | None = None) -> int:
                            values (%s,%s,%s,%s,%s,%s,%s) on conflict (company_id, url) do nothing""",
                         (row[0], n.title, n.url, n.outlet, n.published_at, n.category, n.amount)).rowcount
                 # Re-apply the current filter to stored headlines and hide misses.
-                stored = db.execute("select id, title from news_items where company_id = %s and not hidden",
+                # Articles matched on their text (lead is set) were checked when they were stored.
+                stored = db.execute("select id, title from news_items where company_id = %s and not hidden and lead is null",
                                     (row[0],)).fetchall()
                 bad = [i for i, t in stored if not names_company(t, c["name"])]
                 if bad:

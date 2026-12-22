@@ -9,6 +9,7 @@
 import type { Claim } from "@/lib/db";
 import type { MapProfile } from "@/lib/map-profiles";
 import { Label } from "../../Label";
+import { decodeCin } from "@/lib/cin";
 
 type L = Claim["label"];
 type Row = { title: string; label: L; source: string; value: React.ReactNode };
@@ -69,20 +70,34 @@ export default function AtAGlance({
   if (map?.tags?.length) rows.push({ title: "Tags", label: "reported", source: mapSrc, value: map.tags.join(", ") });
   if (map?.area) rows.push({ title: "Area", label: "reported", source: mapSrc, value: map.area });
   if (map?.location) rows.push({ title: "Location", label: "reported", source: mapSrc, value: map.location });
+  else {
+    const hq = f("ws_hq", "li_headquarters")[0];
+    if (hq) rows.push({ title: "Headquarters", label: hq.label, source: ours(hq), value: hq.value });
+  }
   const li = (title: string, field: string) => {
     const c = f(field)[0];
     if (c) rows.push({ title, label: c.label, source: linkedin(c), value: c.value });
   };
-  li("Headquarters", "li_headquarters");
   li("Industry", "li_industry");
 
-  const founded = f("founded", "wd_founded", "wp_founded", "li_founded")[0];
+  const founded = f("founded", "ld_founded", "wd_founded", "wp_founded", "news_founded", "ws_founded", "li_founded")[0];
   if (founded) rows.push({ title: "Founded", label: founded.label, source: ours(founded), value: founded.value });
   else if (map?.founded) rows.push({ title: "Founded", label: "reported", source: mapSrc, value: String(map.founded) });
 
-  const size = f("team_size", "wd_employees", "wp_employees", "li_team_size")[0];
+  const size = f("team_size", "ld_employees", "wd_employees", "wp_employees", "ws_team_size", "li_team_size")[0];
   if (size) rows.push({ title: "Team size", label: size.label, source: ours(size), value: size.value });
   li("Specialties", "li_specialties");
+
+  // Funding totals as LinkedIn or Crunchbase search results state them; rounds from news are in Funding below.
+  const total = f("ws_total_funding")[0];
+  const last = f("ws_last_round")[0];
+  if (total || last)
+    rows.push({
+      title: "Funding",
+      label: "reported",
+      source: ours((total ?? last)!),
+      value: [total && `${total.value} in total`, last && `last round ${last.value}`].filter(Boolean).join(", "),
+    });
 
   // Investors named by the company or Wikidata, one per name.
   const investors = new Map<string, { name: string; label: L }>();
@@ -99,7 +114,7 @@ export default function AtAGlance({
 
   // Founders from our sources first, then any more the map lists.
   const founders = new Map<string, { name: string; label: L }>();
-  for (const c of f("founders", "wd_founder", "wp_founder")) if (!founders.has(norm(c.value!))) founders.set(norm(c.value!), { name: c.value!, label: c.label });
+  for (const c of f("founders", "ld_founder", "wd_founder", "wp_founder", "news_founder")) if (!founders.has(norm(c.value!))) founders.set(norm(c.value!), { name: c.value!, label: c.label });
   const fromMap = (map?.founders ?? []).filter((n) => !founders.has(norm(n)));
   for (const n of fromMap) founders.set(norm(n), { name: n, label: "reported" });
   if (founders.size) {
@@ -109,8 +124,58 @@ export default function AtAGlance({
     rows.push({
       title: "Founders",
       label: best,
-      source: onlyMap ? mapSrc : fromMap.length ? "the company's site, Wikidata and the Bangalore Startup Map" : "the company's site and Wikidata",
+      source: onlyMap ? mapSrc : fromMap.length ? "the company's site, Wikidata, news articles and the Bangalore Startup Map" : "the company's site, Wikidata and news articles",
       value: <People names={all.map((p) => p.name)} company={company} />,
+    });
+  }
+
+  // The registered company behind the brand: the legal name and CIN the site prints
+  // (Indian companies must), and what the CIN itself encodes.
+  const legal = f("legal_name")[0] ?? f("ld_legal_name")[0];
+  const cinClaim = f("cin")[0];
+  const cin = cinClaim ? decodeCin(cinClaim.value!) : null;
+  if (legal || cin) {
+    const src = legal ?? cinClaim!;
+    rows.push({
+      title: "Legal entity",
+      label: src.label,
+      source: `${ours(src)}${src.sources?.url ? ` (${src.sources.url})` : ""}`,
+      value: (
+        <>
+          {legal?.value ?? "Name not stated"}
+          {cin && (
+            <span className="muted small">
+              {" "}
+              · CIN {cin.cin}: {cin.kind.toLowerCase()}, {cin.listed ? "listed" : "unlisted"}, registered in {cin.state} in {cin.year}
+            </span>
+          )}
+        </>
+      ),
+    });
+  }
+
+  // Profile pages the company links to from its own site (we link, never read them).
+  const PROFILE_NAMES: [RegExp, string][] = [
+    [/linkedin\.com/, "LinkedIn"], [/(twitter|x)\.com/, "X"], [/crunchbase\.com/, "Crunchbase"],
+    [/github\.com/, "GitHub"], [/play\.google\.com/, "Google Play"], [/apps\.apple\.com/, "App Store"],
+  ];
+  const profiles = f("profile_link")
+    .map((c) => ({ url: c.value!, name: PROFILE_NAMES.find(([re]) => re.test(c.value!))?.[1] }))
+    .filter((p): p is { url: string; name: string } => Boolean(p.name) && /^https?:\/\//.test(p.url));
+  if (profiles.length) {
+    rows.push({
+      title: "Elsewhere",
+      label: "verified",
+      source: "links on the company's own site",
+      value: (
+        <span className="people">
+          {profiles.map((p) => (
+            <a key={p.url} href={p.url} rel="nofollow noopener" target="_blank">
+              {p.name} ↗
+            </a>
+          ))}
+        </span>
+      ),
     });
   }
 

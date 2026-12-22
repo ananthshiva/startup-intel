@@ -26,5 +26,5 @@ jobs:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BUDGET_MINUTES: "15"     # long enough to reach MAX_COMPANIES through free-tier 429 back-offs
-          MAX_COMPANIES: "10"      # Gemini free tier: a few dozen requests a day in all
+          MAX_COMPANIES: "3"       # refreshes for new funding news; full reads are the intel service's (gather-intel.yml)
         run: python fetchers/build_funding.py

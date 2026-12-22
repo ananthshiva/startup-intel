@@ -20,18 +20,19 @@ import psycopg
 
 sys.path.insert(0, str(Path(__file__).parent))
 from intel import gemini  # noqa: E402
-from intel.funding import SCHEMA, build_prompt, check_item, round_text  # noqa: E402
+from intel.funding import SCHEMA, build_prompt, check_item, quote_for, round_text  # noqa: E402
 from intel.refresh import Budget, mark  # noqa: E402
 
 FIELD = "funding_round"
 
 
 def funding_news(db, company_id: int) -> list[tuple]:
-    """(title, url, outlet, published_at) of the company's funding-related headlines, newest first."""
+    """(title, url, outlet, published_at, lead) of the company's funding-related news, newest first.
+    Items with an article opening come first among same-day duplicates, since they say more."""
     return db.execute(
-        """select title, url, outlet, published_at from news_items
+        """select title, url, outlet, published_at, lead from news_items
            where company_id = %s and not hidden and category in ('funding', 'financials', 'acquisition')
-           order by published_at desc nulls last limit 60""", (company_id,)).fetchall()
+           order by published_at desc nulls last, lead is null limit 60""", (company_id,)).fetchall()
 
 
 def check_items(result, news: list[tuple]) -> tuple[list, list[str]]:
@@ -41,9 +42,10 @@ def check_items(result, news: list[tuple]) -> tuple[list, list[str]]:
         i = item.get("headline") if isinstance(item, dict) else None
         if not isinstance(i, int) or not 0 <= i < len(news):
             continue
-        clean, why = check_item(item, news[i][0])
+        title, lead = news[i][0], news[i][4]
+        clean, why = check_item(item, title + ("\n" + lead if lead else ""))
         if clean:
-            kept.append((clean, news[i]))
+            kept.append((clean, news[i], quote_for(clean, title, lead)))
         elif why:
             rejected.append(f"{news[i][0][:70]!r}: {why}")
     return kept, rejected
@@ -53,7 +55,7 @@ def store_funding(db, company_id: int, kept: list, method: str) -> None:
     """Save checked rounds as Reported claims, superseding the company's earlier ones, and note the check."""
     with db.transaction():
         new_ids = []
-        for r, (title, url, outlet, published) in kept:
+        for r, (title, url, outlet, published, _lead), quote in kept:
             sid = db.execute(
                 """insert into sources (url, source_name, published_at, retrieved_at) values (%s, %s, %s, now())
                    on conflict (url) do update set retrieved_at = now(), published_at = excluded.published_at
@@ -61,7 +63,7 @@ def store_funding(db, company_id: int, kept: list, method: str) -> None:
             new_ids.append(db.execute(
                 """insert into claims (company_id, field, value, label, source_id, quote, extraction_method, stale_after)
                    values (%s, %s, %s, 'reported', %s, %s, %s, now() + interval '183 days') returning id""",
-                (company_id, FIELD, round_text(r), sid, title, method)).fetchone()[0])
+                (company_id, FIELD, round_text(r), sid, quote, method)).fetchone()[0])
         db.execute(
             """update claims set superseded_by = id
                where company_id = %s and field = %s and superseded_by is null and not (id = any(%s))""",
@@ -108,7 +110,7 @@ def main(only: list[str] | None = None) -> int:
                 print(f"skip {name}: no funding headlines")
                 continue
             try:
-                result = gemini.generate_json(build_prompt(name, [n[0] for n in news]), SCHEMA)
+                result = gemini.generate_json(build_prompt(name, [n[0] for n in news], [n[4] for n in news]), SCHEMA)
             except Exception as e:  # noqa: BLE001
                 print(f"FAIL {name}: {e}")
                 if gemini.quota_exhausted(e):
@@ -116,7 +118,7 @@ def main(only: list[str] | None = None) -> int:
                     break
                 continue
             kept, rejected = check_items(result, news)
-            store_funding(db, company_id, kept, f"llm:{gemini.MODEL}+headline")
+            store_funding(db, company_id, kept, f"llm:{gemini.MODEL}+headline" + ("+article" if any(n[4] for n in news) else ""))
             print(f"ok   {name}: {len(news)} headlines, {len(kept)} rounds kept, {len(rejected)} rejected")
             for r in rejected[:5]:
                 print(f"       - {r}")
