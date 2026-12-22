@@ -55,3 +55,10 @@ def test_matched_to_briefs_by_website():
     directory = [{"l": "chargebee", "w": "www.chargebee.com"}, {"l": "hypergro-ai", "w": "hypergro.ai"},
                  {"l": "other", "w": "other.in"}]
     assert list(map_profiles.match(found, directory)) == ["chargebee", "hypergro-ai"]
+
+
+def test_a_listing_that_mixes_two_companies_is_left_out():
+    found = {"gokenko.com": {"map_slug": "kenko", "sector": "Healthtech"}}
+    directory = [{"l": "kenko", "w": "gokenko.com"}]
+    assert map_profiles.match(found, directory) == {}
+    assert "kenko" not in json.loads(map_profiles.OUT.read_text(encoding="utf-8"))["companies"]

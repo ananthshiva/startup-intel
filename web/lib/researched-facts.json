@@ -939,6 +939,490 @@
     "retrieved": "2026-12-18",
     "quote": "The Fintech startup has announced the first close of its Series D financing, raising INR 850 Cr ($101 Mn) through a combination of primary and secondary deal, led by Helios Investment Partners"
    }
+  ],
+  "rivia": [
+   {
+    "field": "founded",
+    "value": "2020",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/rivia-ai",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Founded: 2020"
+   },
+   {
+    "field": "team_size",
+    "value": "5",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/rivia-ai",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Team Size: 5"
+   },
+   {
+    "field": "founders",
+    "value": "Samay Jain",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/rivia-ai",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Samay Jain Founder Co-Founder and CEO at Rivia.AI"
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Interactive, self-guided product demos that marketing, sales and demand generation teams make and share",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/rivia-ai",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Rivia.ai empowers marketing, sales, and demand generation teams to effortlessly generate and distribute interactive product demos within 10 minutes."
+   },
+   {
+    "field": "customers",
+    "value": "SaaS brands' marketing, sales and demand generation teams",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/rivia-ai",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Potential customers of SaaS brands can now personally engage with these self-guided product stories without direct sales interactions."
+   }
+  ],
+  "craze": [
+   {
+    "field": "founded",
+    "value": "2022",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/craze",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Founded: 2022"
+   },
+   {
+    "field": "team_size",
+    "value": "8",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/craze",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Team Size: 8"
+   },
+   {
+    "field": "founders",
+    "value": "Kabir Nagral",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/craze",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Kabir Nagral Founder Co-founder and CEO of Craze."
+   },
+   {
+    "field": "founders",
+    "value": "Deepit Patil",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/craze",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Deepit Patil is the founder and CTO of Craze."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "AI video platform for creatives",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/craze",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Craze is the AI video platform where creatives make something people watch."
+   }
+  ],
+  "cardboard": [
+   {
+    "field": "founded",
+    "value": "2025",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/cardboard",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Founded: 2025"
+   },
+   {
+    "field": "team_size",
+    "value": "8",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/cardboard",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Team Size: 8"
+   },
+   {
+    "field": "founders",
+    "value": "Saksham Aggarwal",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/cardboard",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Saksham Aggarwal is the founder of Cardboard (W26)."
+   },
+   {
+    "field": "founders",
+    "value": "Ishan Sharma",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/cardboard",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Ishan Sharma is the founder of Cardboard (W26)."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "An AI video editor that turns raw footage into finished videos, from social clips and highlight reels to product demos",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/cardboard",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Cardboard (cardboard.ai) is an AI video editor that turns raw footage into finished videos, from social clips and highlight reels to product demos, launch videos and event recaps."
+   },
+   {
+    "field": "customers",
+    "value": "Marketing teams, founders and creators",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/cardboard",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "It’s built for marketing teams, founders and creators who need video every week without learning a timeline."
+   }
+  ],
+  "weekday": [
+   {
+    "field": "founded",
+    "value": "2021",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/weekday-secures-22-million-in-seed-funding/458031",
+    "published": "2023-08-25",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2021 by Amit Singh, Anubav Malik, and Chetan Dalal, Weekday is a sourcing engine that helps with the hiring of engineers vouched by their peers."
+   },
+   {
+    "field": "founders",
+    "value": "Amit Singh",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/weekday-secures-22-million-in-seed-funding/458031",
+    "published": "2023-08-25",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2021 by Amit Singh, Anubav Malik, and Chetan Dalal, Weekday is a sourcing engine that helps with the hiring of engineers vouched by their peers."
+   },
+   {
+    "field": "founders",
+    "value": "Anubav Malik",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/weekday-secures-22-million-in-seed-funding/458031",
+    "published": "2023-08-25",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2021 by Amit Singh, Anubav Malik, and Chetan Dalal, Weekday is a sourcing engine that helps with the hiring of engineers vouched by their peers."
+   },
+   {
+    "field": "founders",
+    "value": "Chetan Dalal",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/weekday-secures-22-million-in-seed-funding/458031",
+    "published": "2023-08-25",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2021 by Amit Singh, Anubav Malik, and Chetan Dalal, Weekday is a sourcing engine that helps with the hiring of engineers vouched by their peers."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "A sourcing engine for hiring engineers vouched for by their peers",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/weekday-secures-22-million-in-seed-funding/458031",
+    "published": "2023-08-25",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2021 by Amit Singh, Anubav Malik, and Chetan Dalal, Weekday is a sourcing engine that helps with the hiring of engineers vouched by their peers."
+   },
+   {
+    "field": "customers",
+    "value": "Companies hiring remote software engineers",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/weekday-secures-22-million-in-seed-funding/458031",
+    "published": "2023-08-25",
+    "retrieved": "2026-12-22",
+    "quote": "Weekday is currently focused on companies hiring remote software engineers."
+   },
+   {
+    "field": "funding_round",
+    "value": "Seed $2.2 Million",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/weekday-secures-22-million-in-seed-funding/458031",
+    "published": "2023-08-25",
+    "retrieved": "2026-12-22",
+    "quote": "Weekday Secures $2.2 Million In Seed Funding"
+   },
+   {
+    "field": "investors",
+    "value": "Venture Highway",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/weekday-secures-22-million-in-seed-funding/458031",
+    "published": "2023-08-25",
+    "retrieved": "2026-12-22",
+    "quote": "Y Combinator-backed startup Weekday has secured $2.2 million in a Seed funding round led by Venture Highway with participation from several influential angel investors."
+   },
+   {
+    "field": "investors",
+    "value": "Y Combinator",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/weekday-secures-22-million-in-seed-funding/458031",
+    "published": "2023-08-25",
+    "retrieved": "2026-12-22",
+    "quote": "Y Combinator-backed startup Weekday has secured $2.2 million in a Seed funding round led by Venture Highway with participation from several influential angel investors."
+   }
+  ],
+  "hevo-data": [
+   {
+    "field": "founded",
+    "value": "2017",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/",
+    "published": "2021-12-17",
+    "retrieved": "2026-12-22",
+    "quote": "Founded by Manish Jethani and Sourabh Agarwal in 2017, Hevo is an automated self-serve no-code data pipeline platform that loads data from any source into warehouses like Snowflake, Google BigQuery, Amazon Redshift, and others."
+   },
+   {
+    "field": "founders",
+    "value": "Manish Jethani",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/",
+    "published": "2021-12-17",
+    "retrieved": "2026-12-22",
+    "quote": "Founded by Manish Jethani and Sourabh Agarwal in 2017, Hevo is an automated self-serve no-code data pipeline platform that loads data from any source into warehouses like Snowflake, Google BigQuery, Amazon Redshift, and others."
+   },
+   {
+    "field": "founders",
+    "value": "Sourabh Agarwal",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/",
+    "published": "2021-12-17",
+    "retrieved": "2026-12-22",
+    "quote": "Founded by Manish Jethani and Sourabh Agarwal in 2017, Hevo is an automated self-serve no-code data pipeline platform that loads data from any source into warehouses like Snowflake, Google BigQuery, Amazon Redshift, and others."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "A self-serve, no-code data pipeline platform that loads data from any source into warehouses like Snowflake, Google BigQuery and Amazon Redshift",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/",
+    "published": "2021-12-17",
+    "retrieved": "2026-12-22",
+    "quote": "Founded by Manish Jethani and Sourabh Agarwal in 2017, Hevo is an automated self-serve no-code data pipeline platform that loads data from any source into warehouses like Snowflake, Google BigQuery, Amazon Redshift, and others."
+   },
+   {
+    "field": "investors",
+    "value": "Qualgro",
+    "source_name": "Inc42",
+    "source_url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/",
+    "published": "2021-12-17",
+    "retrieved": "2026-12-22",
+    "quote": "Hevo Data Grabs $30 Mn Funding From Sequoia Capital, Qualgro"
+   },
+   {
+    "field": "funding_round",
+    "value": "Series B $30 million · Sequoia Capital India",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2021/12/17/no-code-data-pipeline-platform-hevo-raises-30-million-led-by-Sequoia-capital-india/",
+    "published": "2021-12-17",
+    "retrieved": "2026-12-22",
+    "quote": "Sequoia Capital India led the San Francisco and Bangalore-headquartered startup’s $30 million Series B round."
+   },
+   {
+    "field": "customers",
+    "value": "Over 1,000 customers in more than 40 countries",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2021/12/17/no-code-data-pipeline-platform-hevo-raises-30-million-led-by-Sequoia-capital-india/",
+    "published": "2021-12-17",
+    "retrieved": "2026-12-22",
+    "quote": "The startup said it has amassed over 1,000 customers across multiple categories in more than 40 countries and will deploy the fresh funds to develop new products as it moves to tap a bigger slice of the market."
+   }
+  ],
+  "kenko": [
+   {
+    "field": "founded",
+    "value": "2020",
+    "source_name": "Kenko AI",
+    "source_url": "https://www.gokenko.com/about",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Kenko AI started in 2020, with one goal in mind: to create easy-to-use, intuitive software that lets studio owners focus on growing their community, not the complexities of managing technology."
+   },
+   {
+    "field": "founders",
+    "value": "Vistar Singh",
+    "source_name": "Kenko AI",
+    "source_url": "https://www.gokenko.com/about",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Meet the Kenko AI team Vistar Singh CEO | Co-founder Rajat Hans CTO | Co-founder"
+   },
+   {
+    "field": "founders",
+    "value": "Rajat Hans",
+    "source_name": "Kenko AI",
+    "source_url": "https://www.gokenko.com/about",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Meet the Kenko AI team Vistar Singh CEO | Co-founder Rajat Hans CTO | Co-founder"
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Done-for-you marketing for fitness studios: getting found on Google, filling classes and turning first-time visitors into members",
+    "source_name": "Kenko AI",
+    "source_url": "https://www.gokenko.com/",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Done-for-you marketing for your fitness studio. Kenko AI helps nearby people find you on Google, fill your classes, and turn first-time visitors into loyal members"
+   },
+   {
+    "field": "customers",
+    "value": "Boutique fitness studios",
+    "source_name": "Kenko AI",
+    "source_url": "https://www.gokenko.com/",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Boutique studios chose Kenko AI."
+   }
+  ],
+  "swift": [
+   {
+    "field": "founded",
+    "value": "2019",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/finance/swift-raises-22-mn-in-pre-series-a-funding-led-by-kalaari/378356",
+    "published": "2021-07-26",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2019 by three friends from BITS Pilani–Shyam Kalita (ex-Pitney Bowes, ex-Zinnov), Prayas Mittal (ex-Flipkart, ex-Urban Ladder), and Debanshu Sinha (ex-Goldman Sachs, ex-Citi); Swift’s commerce platform simplifies online shopping for millions of consumers by helping SMEs, D2C and omnichannel brands run their internet commerce ventures without any hassle."
+   },
+   {
+    "field": "founders",
+    "value": "Shyam Kalita",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/finance/swift-raises-22-mn-in-pre-series-a-funding-led-by-kalaari/378356",
+    "published": "2021-07-26",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2019 by three friends from BITS Pilani–Shyam Kalita (ex-Pitney Bowes, ex-Zinnov), Prayas Mittal (ex-Flipkart, ex-Urban Ladder), and Debanshu Sinha (ex-Goldman Sachs, ex-Citi); Swift’s commerce platform simplifies online shopping for millions of consumers by helping SMEs, D2C and omnichannel brands run their internet commerce ventures without any hassle."
+   },
+   {
+    "field": "founders",
+    "value": "Prayas Mittal",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/finance/swift-raises-22-mn-in-pre-series-a-funding-led-by-kalaari/378356",
+    "published": "2021-07-26",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2019 by three friends from BITS Pilani–Shyam Kalita (ex-Pitney Bowes, ex-Zinnov), Prayas Mittal (ex-Flipkart, ex-Urban Ladder), and Debanshu Sinha (ex-Goldman Sachs, ex-Citi); Swift’s commerce platform simplifies online shopping for millions of consumers by helping SMEs, D2C and omnichannel brands run their internet commerce ventures without any hassle."
+   },
+   {
+    "field": "founders",
+    "value": "Debanshu Sinha",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/finance/swift-raises-22-mn-in-pre-series-a-funding-led-by-kalaari/378356",
+    "published": "2021-07-26",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2019 by three friends from BITS Pilani–Shyam Kalita (ex-Pitney Bowes, ex-Zinnov), Prayas Mittal (ex-Flipkart, ex-Urban Ladder), and Debanshu Sinha (ex-Goldman Sachs, ex-Citi); Swift’s commerce platform simplifies online shopping for millions of consumers by helping SMEs, D2C and omnichannel brands run their internet commerce ventures without any hassle."
+   },
+   {
+    "field": "funding_round",
+    "value": "Pre-Series A $2.2 Mn · Kalaari Capital",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/finance/swift-raises-22-mn-in-pre-series-a-funding-led-by-kalaari/378356",
+    "published": "2021-07-26",
+    "retrieved": "2026-12-22",
+    "quote": "Swift Raises $2.2 Mn In Pre-Series A Funding Led By Kalaari Capital"
+   },
+   {
+    "field": "investors",
+    "value": "Kalaari Capital",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/finance/swift-raises-22-mn-in-pre-series-a-funding-led-by-kalaari/378356",
+    "published": "2021-07-26",
+    "retrieved": "2026-12-22",
+    "quote": "Swift Raises $2.2 Mn In Pre-Series A Funding Led By Kalaari Capital"
+   },
+   {
+    "field": "customers",
+    "value": "SMEs, D2C and omnichannel brands selling online",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/finance/swift-raises-22-mn-in-pre-series-a-funding-led-by-kalaari/378356",
+    "published": "2021-07-26",
+    "retrieved": "2026-12-22",
+    "quote": "Founded in 2019 by three friends from BITS Pilani–Shyam Kalita (ex-Pitney Bowes, ex-Zinnov), Prayas Mittal (ex-Flipkart, ex-Urban Ladder), and Debanshu Sinha (ex-Goldman Sachs, ex-Citi); Swift’s commerce platform simplifies online shopping for millions of consumers by helping SMEs, D2C and omnichannel brands run their internet commerce ventures without any hassle."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Shipping and fulfilment, payments and checkout, analytics, and engagement and retention tools for online sellers",
+    "source_name": "Swift",
+    "source_url": "https://www.goswift.in/",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Swift empowers your business to transform web traffic into orders and seamless deliveries with a comprehensive business solution Shipping & Fulfilment Payments & Checkout Analytics & Insights Engagement & Retention"
+   },
+   {
+    "field": "customers",
+    "value": "Over 10,000 businesses",
+    "source_name": "Swift",
+    "source_url": "https://www.goswift.in/",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "Trusted by Over 10,000 Businesses"
+   }
+  ],
+  "huddle-up": [
+   {
+    "field": "founded",
+    "value": "2021",
+    "source_name": "The SaaS News",
+    "source_url": "https://www.thesaasnews.com/news/huddleup-raises-550-000-in-seed-round/",
+    "published": "2022-05-09",
+    "retrieved": "2026-12-22",
+    "quote": "Founded by Kshitij Mohan and Varun Varma in 2021, HuddleUp is an AI-based team culture platform focused on enabling managers to build stronger, happier teams."
+   },
+   {
+    "field": "founders",
+    "value": "Kshitij Mohan",
+    "source_name": "The SaaS News",
+    "source_url": "https://www.thesaasnews.com/news/huddleup-raises-550-000-in-seed-round/",
+    "published": "2022-05-09",
+    "retrieved": "2026-12-22",
+    "quote": "Founded by Kshitij Mohan and Varun Varma in 2021, HuddleUp is an AI-based team culture platform focused on enabling managers to build stronger, happier teams."
+   },
+   {
+    "field": "founders",
+    "value": "Varun Varma",
+    "source_name": "The SaaS News",
+    "source_url": "https://www.thesaasnews.com/news/huddleup-raises-550-000-in-seed-round/",
+    "published": "2022-05-09",
+    "retrieved": "2026-12-22",
+    "quote": "Founded by Kshitij Mohan and Varun Varma in 2021, HuddleUp is an AI-based team culture platform focused on enabling managers to build stronger, happier teams."
+   },
+   {
+    "field": "funding_round",
+    "value": "Seed $550,000 · Anicut Capital",
+    "source_name": "The SaaS News",
+    "source_url": "https://www.thesaasnews.com/news/huddleup-raises-550-000-in-seed-round/",
+    "published": "2022-05-09",
+    "retrieved": "2026-12-22",
+    "quote": "HuddleUp, a Bangalore, India-based AI-backed talent retention platform, raised $550,000 in seed funding led by alternate asset management fund, Anicut Capital."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "An employee experience platform: continuous Pulse Check-Ins, Attrition Prediction, Peer-Recognition and an Employee Helpdesk",
+    "source_name": "HuddleUp",
+    "source_url": "https://huddleup.ai/",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "With continuous Pulse Check-Ins, Attrition Prediction, Peer-Recognition, Employee Helpdesk, build a new-age experience your people love."
+   },
+   {
+    "field": "customers",
+    "value": "5000+ teams",
+    "source_name": "HuddleUp",
+    "source_url": "https://huddleup.ai/",
+    "published": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "quote": "TRUSTED BY 5000+ TEAMS THAT PUT PEOPLE FIRST"
+   }
   ]
  }
 }
