@@ -1,7 +1,8 @@
 // Injected into the tab the reader has open, only when they click the
-// extension. It reads the role title and company name already on screen and
-// returns them; it never fetches other pages, scrolls, clicks or stores
-// anything. The last expression is the value returned to the popup.
+// extension. On a job page it reads the role title and company name already on
+// screen; on a LinkedIn company page, the company's About details. It never
+// fetches other pages, scrolls, clicks or stores anything. The last expression
+// is the value returned to the popup.
 
 (() => {
   const txt = (el) => (el ? (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim() : "");
@@ -72,12 +73,45 @@
     };
   }
 
-  // 3. What any page has, for careers pages without structured data.
+  // 3. A LinkedIn company page (linkedin.com/company/<name>/, or its About
+  //    tab): the About details, as label and value pairs. Signed out, LinkedIn
+  //    shows them on the main page; signed in, on the About tab. Both put them
+  //    in a <dl> of <dt> labels, each followed by one or more <dd> values.
+  let companyPage = null;
+  if (site?.name === "linkedin" && /^\/company\/[^/]+/.test(location.pathname)) {
+    const about = [];
+    for (const dl of document.querySelectorAll("dl")) {
+      for (const dt of dl.querySelectorAll("dt")) {
+        const values = [];
+        for (let el = dt.nextElementSibling; el && el.tagName === "DD"; el = el.nextElementSibling) values.push(txt(el).slice(0, 600));
+        // Signed-out pages wrap each pair in a <div>, so the <dd> follows the <dt> inside it.
+        if (!values.length && dt.parentElement?.tagName === "DIV")
+          for (const dd of dt.parentElement.querySelectorAll("dd")) values.push(txt(dd).slice(0, 600));
+        if (txt(dt) && values.length && about.length < 30) about.push([txt(dt).slice(0, 60), values.slice(0, 3)]);
+      }
+    }
+    let org = null;
+    for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
+      try {
+        const nodes = [JSON.parse(s.textContent)].flat().flatMap((n) => n?.["@graph"] ?? [n]);
+        const o = nodes.find((n) => n?.["@type"] === "Organization");
+        if (o) org = { name: String(o.name || ""), sameAs: String(o.sameAs || "") };
+      } catch {}
+    }
+    companyPage = {
+      name: txt(first([".top-card-layout__title", ".org-top-card-summary__title", "main h1", "h1"])).slice(0, 120),
+      about,
+      org,
+    };
+  }
+
+  // 4. What any page has, for careers pages without structured data.
   return {
     url: location.href,
     host,
     jsonld,
     site,
+    companyPage,
     generic: {
       h1: txt(document.querySelector("h1")).slice(0, 200),
       ogSite: meta("og:site_name"),

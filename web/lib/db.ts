@@ -67,6 +67,13 @@ export type News = {
   amount: string | null;
 };
 
+export type IntelRun = {
+  finished_at: string | null;
+  score: number | null;
+  complete: boolean;
+  coverage: Record<string, string | null> | null;
+};
+
 export type JobWithAnalysisFlag = Job & { job_analyses: { model: string } | null };
 
 // Supabase caps rows per request (1,000 by default), and we track more companies than that.
@@ -84,10 +91,25 @@ export const listCompanies = () =>
     "companies?select=id,slug,name,website,jobs(count)&jobs.closed_at=is.null&order=name,id",
   );
 
+// Slugs of startups whose full intel run (fetchers/gather.py) has finished complete at least once.
+// Only these are listed on the site; every other brief stays reachable by its URL.
+// null means intel_runs can't be read yet (migration 0017 not applied), so callers list everything.
+export async function finishedSlugs(): Promise<Set<string> | null> {
+  try {
+    const rows = await getAll<{ companies: { slug: string } | null }>(
+      "intel_runs?select=companies(slug)&complete=is.true&finished_at=not.is.null&order=id",
+    );
+    return new Set(rows.map((r) => r.companies?.slug).filter((x): x is string => Boolean(x)));
+  } catch (e) {
+    console.error("Could not read intel runs, listing every startup:", e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
 export async function getCompany(slug: string) {
   const [c] = await get<Company>(`companies?select=id,slug,name,website&slug=eq.${encodeURIComponent(slug)}`);
   if (!c) return null;
-  const [claims, jobs, news] = await Promise.all([
+  const [claims, jobs, news, runs] = await Promise.all([
     get<Claim>(
       `claims?select=field,value,label,quote,method_note,extraction_method,stale_after,created_at,sources(url,source_name,retrieved_at,published_at)` +
         `&company_id=eq.${c.id}&superseded_by=is.null&order=id`,
@@ -100,8 +122,13 @@ export async function getCompany(slug: string) {
       `news_items?select=id,title,url,outlet,published_at,category,amount` +
         `&company_id=eq.${c.id}&hidden=is.false&order=published_at.desc.nullslast&limit=40`,
     ),
+    // The latest finished full intel run (fetchers/gather.py); none before migration 0017 or the first run.
+    get<IntelRun>(
+      `intel_runs?select=finished_at,score,complete,coverage&company_id=eq.${c.id}&finished_at=not.is.null` +
+        `&order=started_at.desc&limit=1`,
+    ).catch(() => [] as IntelRun[]),
   ]);
-  return { company: c, claims, jobs, news };
+  return { company: c, claims, jobs, news, intel: runs[0] ?? null };
 }
 
 export type Skill = { name: string; importance: "required" | "preferred"; category: string; quote: string };
@@ -168,6 +195,26 @@ export async function getRequest(id: string): Promise<RequestStatus | null> {
   if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const rows = (await res.json()) as RequestStatus[];
   return rows[0] ?? null;
+}
+
+// ---- Company details from a LinkedIn company page (the extension's Save) ---
+// The anon key may only insert; fetchers/process_page_facts.py checks them.
+
+export async function filePageFacts(r: {
+  id: string;
+  company_slug: string;
+  source_url: string;
+  page_name: string | null;
+  facts: Record<string, { value: string; quote: string }>;
+}) {
+  if (configProblem) throw new Error(configProblem);
+  const res = await fetch(`${URL}/rest/v1/page_facts`, {
+    method: "POST",
+    headers: { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(r),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Supabase returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
 
 // Start the request processor on GitHub Actions right away, instead of

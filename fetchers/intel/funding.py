@@ -27,17 +27,48 @@ ITEM = {"type": "object", "properties": {
 SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "items": ITEM}}, "required": ["items"]}
 
 
-def build_prompt(company: str, headlines: list[str]) -> str:
-    lines = "\n".join(f"{i}. {h}" for i, h in enumerate(headlines))
-    return f"""Below are news headlines about {company}. For each headline, classify it and
-extract only what the headline itself says. Do not use outside knowledge.
+def item_text(headline: str, lead: str | None, lead_chars: int = 900) -> str:
+    """What one item says: the headline, plus the article's opening when we have it."""
+    return headline + (f"\n   Article opening: {lead[:lead_chars]}" if lead else "")
 
-- round: the round named in the headline; "Unspecified" if the headline doesn't name one.
+
+def build_prompt(company: str, headlines: list[str], leads: list[str | None] | None = None) -> str:
+    leads = leads or [None] * len(headlines)
+    lines = "\n".join(f"{i}. {item_text(h, l)}" for i, (h, l) in enumerate(zip(headlines, leads)))
+    return f"""Below are news items about {company}: a headline, and for some the opening of the article.
+For each item, classify it and extract only what that item's own text says. Do not use outside knowledge.
+
+- round: the round named in the item; "Unspecified" if it doesn't name one.
 - amount: copy the money amount exactly as written, or "" if none.
 - investors: copy investor names exactly as written; [] if none. Do not include {company} itself.
-- Only describe {company}'s own fundraising. A headline about {company} investing in someone else is not_a_raise.
+- Only describe {company}'s own fundraising. An item about {company} investing in someone else is not_a_raise.
+- The headline field is the item's number.
 
 {lines}"""
+
+
+def _sentences(text: str) -> list[str]:
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z₹$])|\n", text) if s.strip()]
+
+
+def quote_for(clean: dict, headline: str, lead: str | None) -> str:
+    """The shortest text that supports the round: the headline if it has every
+    detail, else the headline plus the article sentences holding the rest."""
+    def missing(text: str) -> list[str]:
+        t = _norm(text)
+        need = ([clean["amount"]] if clean["amount"] else []) + clean["investors"]
+        if clean["round"] not in ("Unspecified", "Debt"):
+            need.append(clean["round"])
+        return [x for x in need if _norm(x).replace("-", " ") not in t.replace("-", " ")]
+    if not lead or not missing(headline):
+        return headline
+    picked = []
+    for s in _sentences(lead):
+        if len(missing(headline + " " + " ".join(picked))) == 0:
+            break
+        if any(_norm(x).replace("-", " ") in _norm(s).replace("-", " ") for x in missing(headline + " " + " ".join(picked))):
+            picked.append(s)
+    return headline + " … " + " … ".join(picked)
 
 
 def check_item(item: dict, headline: str) -> tuple[dict | None, str | None]:

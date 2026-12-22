@@ -9,7 +9,10 @@ when it is a Greenhouse, Lever or Ashby board that is
     company's domain), or marks likely and manual review below accepts.
 Every other startup is added with an empty board: brief only, no synced jobs.
 
-Existing rows in data/companies.csv are never changed.
+Existing rows in data/companies.csv are never changed. DISCOVER_COUNT (if set)
+caps how many new companies one run adds: the rest wait in
+data/startups_india.csv and are added by later runs, so new companies reach the
+intel service's queue (fetchers/gather.py) about as fast as it can cover them.
 
 It also writes web/lib/directory.json: every startup in the list with its brief's
 slug, city, sector, careers page, job board and where we found it, for the
@@ -22,6 +25,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -110,13 +114,18 @@ def main() -> int:
     checks = ({r["website"]: r["verdict"] for r in csv.DictReader(open(checks_file, encoding="utf-8"))}
               if checks_file.exists() else {})
     add = new_rows(listed, site_rows, checks)
+    waiting = 0
+    if os.environ.get("DISCOVER_COUNT"):
+        cap = int(os.environ["DISCOVER_COUNT"])
+        add, waiting = add[:cap], max(0, len(add) - cap)
     with open(path, "a", encoding="utf-8", newline="") as f:
         csv.DictWriter(f, fieldnames=fields).writerows(add)
     rest = directory(listed, site_rows + add, checks)
     (ROOT / "web/lib/directory.json").write_text(json.dumps(rest, ensure_ascii=False, separators=(",", ":")),
                                                   encoding="utf-8")
     print(f"{len(rest)} startups -> web/lib/directory.json")
-    print(f"added {len(add)} companies to data/companies.csv ({sum(1 for r in add if r['ats'])} with a synced job board)")
+    print(f"added {len(add)} companies to data/companies.csv ({sum(1 for r in add if r['ats'])} with a synced job board)"
+          + (f"; {waiting} more wait for later runs" if waiting else ""))
     return 0
 
 

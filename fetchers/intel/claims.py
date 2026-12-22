@@ -21,6 +21,7 @@ FRESHNESS = {
     "open_job": timedelta(days=7),
     "funding_round": timedelta(days=183),
     "headcount": timedelta(days=183),
+    "li_team_size": timedelta(days=183),   # company size from a LinkedIn page
 }
 DEFAULT_FRESHNESS = timedelta(days=365)
 
