@@ -26,6 +26,15 @@ from intel.requests import usable_website  # noqa: E402
 OUT = ROOT / "web/lib/map-profiles.json"
 MAP_URL = sources.BSM_URL
 
+# Map listings that mix two companies, so their facts would be wrong on our brief.
+# Brief slug -> why it is left out.
+MIXED_LISTINGS = {
+    # The listing links gokenko.com (Kenko AI, marketing software for fitness studios)
+    # but describes Kenko Health: "Subscription health plans for everyday care",
+    # Healthtech, founded 2019, $12M raised.
+    "kenko": "website is Kenko AI, facts are Kenko Health's",
+}
+
 
 def _bsm_companies(data: str):
     """Each company object embedded in the map's page data, once per map slug
@@ -81,9 +90,12 @@ def profiles(page: str) -> dict[str, dict]:
 
 
 def match(found: dict[str, dict], directory: list[dict]) -> dict[str, dict]:
-    """Our brief slug -> the map's facts for the company with the same website."""
+    """Our brief slug -> the map's facts for the company with the same website,
+    leaving out listings that mix two companies (MIXED_LISTINGS)."""
     out = {}
     for d in directory:
+        if d["l"] in MIXED_LISTINGS:
+            continue
         p = found.get(usable_website(d["w"]))
         if p:
             out[d["l"]] = p
