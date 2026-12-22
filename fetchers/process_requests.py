@@ -36,11 +36,7 @@ import psycopg
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(ROOT / "expansion"))
-import build_funding  # noqa: E402
-import build_profiles  # noqa: E402
-import fetch_jobs  # noqa: E402
-import fetch_news  # noqa: E402
-import fetch_wikidata  # noqa: E402
+import gather  # noqa: E402
 from intel import findsite, gemini, wikidata  # noqa: E402
 from intel.requests import (FETCHABLE, base_domain, best_role, clean_name, fit_check, norm_name, slugify,  # noqa: E402
                             usable_website, yc_fit, yc_match)
@@ -179,29 +175,28 @@ def process(db, req) -> None:
     append_csv(fields, row)
     db.execute("""insert into companies (slug, name, website) values (%s, %s, %s)
                   on conflict (slug) do nothing""", (slug, name, site))
+    company_id = db.execute("select id from companies where slug = %s", (slug,)).fetchone()[0]
     db.commit()
 
-    # The brief first, so the request page can link to it as soon as possible.
-    # The AI profile and funding rounds run on our own Gemini key; without one,
-    # the profile is just the homepage's own description.
-    ai = bool(os.environ.get("GEMINI_API_KEY"))
-    profile = build_profiles.main if ai else (lambda slugs: build_profiles.main(slugs, ai=False))
-    for step in (fetch_wikidata.main, fetch_news.main, profile, *((build_funding.main,) if ai else ())):
-        try:
-            step([slug])
-        except Exception as e:  # noqa: BLE001  one missing section shouldn't stop the rest
-            print(f"{step.__module__} failed for {slug}: {e}")
+    # The full intel run right away, so the request page can link to a complete brief:
+    # every source, in order (gather.py). Without a Gemini key the AI steps are skipped.
+    try:
+        gather.gather(db, {**row, "ats": ats or ""}, company_id, "requested")
+    except gather.QuotaUsedUp:
+        print(f"{slug}: AI quota used up; the daily intel run finishes it first")
+    except Exception as e:  # noqa: BLE001
+        db.rollback()
+        print(f"intel run failed for {slug}: {e}")
     if ats:
         note = f"Found its public job board on {ATS_NAMES[ats]} ({probe.get('open_jobs') or 0} open roles)."
     elif probe.get("ats"):
         note = f"Its jobs are on {probe['ats'].title()}, which we can't read yet, so no roles are listed."
     else:
         note = "We found no public job board, so no roles are listed. The brief comes from its own website."
-    finish(db, rid, "added", slug, None, note + (" Roles are still loading." if ats else ""))
+    finish(db, rid, "added", slug, None, note)
 
-    # Then its jobs, and the requested role among them.
+    # Its jobs were synced by the intel run; look for the requested role among them.
     if ats:
-        fetch_jobs.main([slug])
         finish(db, rid, "added", slug, find_role(db, slug, title), note)
 
 

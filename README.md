@@ -29,7 +29,8 @@ Every one of them has a company brief on the site, whether or not we can read it
 `discovery/to_site.py` puts them all in `data/companies.csv` (with a job board only where
 we can sync it). A daily Vercel Cron ([web/app/api/cron/daily](web/app/api/cron/daily/route.ts)) starts the fetchers on GitHub Actions, since GitHub never ran this repository's own schedules. They work through them stalest first within small time
 budgets, recorded in the `refresh_log` table, so they fit GitHub Actions' and Gemini's free
-tiers: news, Wikidata and Wikipedia, and each homepage's own description need no AI; the
+tiers: news, Wikidata and Wikipedia, each homepage's own description and the facts a site states about itself
+(its CIN and legal name, schema.org data and profile links) need no AI; the
 fuller AI profile and funding rounds take about 15 and 10 Gemini calls a day.
 
 Some facts are also researched by hand from public sources: `data/researched_facts.csv` lists each with its
@@ -51,7 +52,8 @@ All AI work runs in these fetchers on the project's own key; visitors never need
 | AI extraction | A free Gemini or Groq API tier, cached briefs |
 | Browser extension | Manifest V3, reads only the job page you have open ([extension/](extension/README.md)) |
 
-See [docs/trust-model.md](docs/trust-model.md) for the labelling rules.
+See [docs/trust-model.md](docs/trust-model.md) for the labelling rules and [docs/sources.md](docs/sources.md)
+for every source, what it gives and what comes next.
 
 ## Licence
 

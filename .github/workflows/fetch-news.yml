@@ -5,7 +5,7 @@ on:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,3 +17,9 @@ jobs:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           BUDGET_MINUTES: "30"     # ~600 companies a day, stalest first: all ~1,000 every 2 days (Actions minutes are free on a public repo)
         run: python fetchers/fetch_news.py
+      - name: Full articles from Inc42's archive and full-text feeds (no AI)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BUDGET_MINUTES: "15"     # one archive search a company, ~2 s each: all ~1,500 in about 3 days, then each every 14 days
+        run: python fetchers/fetch_articles.py
+        continue-on-error: true    # news is already saved; build-funding follows either way

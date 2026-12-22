@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getCompany, type Claim, type JobWithAnalysisFlag as Job, type News } from "@/lib/db";
+import { getCompany, type Claim, type IntelRun, type JobWithAnalysisFlag as Job, type News } from "@/lib/db";
 import { bySlug, sectorName, type DirectoryItem } from "@/lib/tracked";
 import { Label, Legend } from "../../Label";
 import FundingAndFounders from "./Funding";
@@ -45,7 +45,14 @@ async function load(slug: string) {
   });
   if (data) return { ...data, claims: [...data.claims, ...researchedClaims(slug, data.claims)], listed };
   if (!listed) return null;
-  return { company: { id: 0, slug, name: listed.n, website: listed.w }, claims: researchedClaims(slug), jobs: [], news: [], listed };
+  return {
+    company: { id: 0, slug, name: listed.n, website: listed.w },
+    claims: researchedClaims(slug),
+    jobs: [],
+    news: [],
+    intel: null as IntelRun | null,
+    listed,
+  };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -124,6 +131,15 @@ function NewsSection({ news }: { news: News[] }) {
         <Label label="unavailable" /> <span className="muted">No headlines naming this company in the last 6 months.</span>
       </p>
     );
+  // One story often arrives twice: from Google News and from the outlet's own feed or archive.
+  // Keep the first of each headline (the list is newest first).
+  const seen = new Set<string>();
+  news = news.filter((n) => {
+    const key = n.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   const groups = groupBy(news, (n) => n.category);
   const order = Object.keys(NEWS_TITLES).filter((k) => groups.has(k));
   return (
@@ -229,10 +245,40 @@ function JobsSection({ jobs, slug, listed }: { jobs: Job[]; slug: string; listed
   );
 }
 
+const ITEM_NAMES: Record<string, string> = {
+  what_it_sells: "what it sells", customers: "customers", products: "products", legal_entity: "legal entity",
+  founded: "founding year", founders: "founders", team_size: "team size", headquarters: "headquarters",
+  funding: "funding", investors: "investors", profiles: "profile links", news: "news", jobs: "open roles",
+};
+
+// Whether the full intel run (every source, in order) has covered this company, and what it couldn't find.
+function IntelStatus({ run }: { run: IntelRun | null }) {
+  if (!run?.coverage)
+    return (
+      <p className="intel-status muted small">
+        Intel in progress: this brief comes from our daily sweeps. The full run, every source in turn, hasn&apos;t
+        reached this company yet.
+      </p>
+    );
+  const items = Object.entries(run.coverage);
+  const found = items.filter(([, v]) => v).length;
+  const missing = items.filter(([, v]) => !v).map(([k]) => ITEM_NAMES[k] ?? k);
+  return (
+    <p className="intel-status small">
+      <strong>
+        {run.complete ? "Full intel run" : "Partial intel run"}
+        {run.finished_at ? ` on ${fmtDate(run.finished_at)}` : ""}:
+      </strong>{" "}
+      {found} of {items.length} found.
+      {missing.length > 0 && <span className="muted"> Not found in any source yet: {missing.join(", ")}.</span>}
+    </p>
+  );
+}
+
 export default async function CompanyPage({ params }: Props) {
   const data = await load((await params).slug);
   if (!data) notFound();
-  const { company, claims, jobs, news, listed } = data;
+  const { company, claims, jobs, news, listed, intel } = data;
   const synced = !listed || listed.y === 1 || jobs.length > 0;
   const place = listed ? [listed.c, sectorName(listed.s)].filter(Boolean).join(" · ") : "";
   const byField = groupBy(claims, (c) => c.field);
@@ -275,6 +321,7 @@ export default async function CompanyPage({ params }: Props) {
           )}
         </div>
       </div>
+      <IntelStatus run={intel} />
       <p className="brief-actions">
         {company.website ? (
           <a className="button" href={`https://${company.website}`} rel="noopener" target="_blank">
