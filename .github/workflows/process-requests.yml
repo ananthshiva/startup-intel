@@ -1,8 +1,8 @@
-name: Process company requests
+name: Process company requests and saved LinkedIn pages
 on:
   schedule:
     - cron: "5 * * * *"   # hourly, as a backstop ok
-  workflow_dispatch:      # started by the site the moment someone files a request
+  workflow_dispatch:      # started by the site the moment someone files a request or saves a page
 # One run at a time; a run started meanwhile waits, and every run takes all
 # pending requests, so nothing is lost if GitHub drops a waiting duplicate.
 permissions:
@@ -25,6 +25,11 @@ jobs:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python fetchers/process_requests.py 10
+      - name: Check company details saved from LinkedIn pages
+        if: always()
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: python fetchers/process_page_facts.py 50
       - name: Commit new companies
         run: |
           git config user.name "github-actions[bot]"

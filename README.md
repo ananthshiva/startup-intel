@@ -11,7 +11,8 @@ any startup job link into a sourced company brief and an honest application guid
 - **Application help never invents skills, experience or achievements.** It can reorder,
   reword or emphasise what is already in your resume; anything new is asked as a question.
 - **Legal sources only:** public ATS job board APIs, government registries, news RSS and
-  companies' own sites. No crawling of LinkedIn, Naukri, Crunchbase, Glassdoor or AmbitionBox.
+  companies' own sites. No crawling of LinkedIn, Naukri, Crunchbase, Glassdoor or AmbitionBox. A company's LinkedIn
+  About details arrive only when a reader saves the page they have open with the extension.
 - **Resumes stay in your browser.**
 
 ## Status
@@ -50,7 +51,7 @@ All AI work runs in these fetchers on the project's own key; visitors never need
 | Fetchers | Python, scheduled by GitHub Actions |
 | Database | Postgres (Supabase free tier) |
 | AI extraction | A free Gemini or Groq API tier, cached briefs |
-| Browser extension | Manifest V3, reads only the job page you have open ([extension/](extension/README.md)) |
+| Browser extension | Manifest V3, reads only the job or LinkedIn company page you have open, when you click it ([extension/](extension/README.md)) |
 
 See [docs/trust-model.md](docs/trust-model.md) for the labelling rules and [docs/sources.md](docs/sources.md)
 for every source, what it gives and what comes next.
