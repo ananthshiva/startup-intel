@@ -23,6 +23,16 @@ def test_a_headline_that_states_the_value_passes():
     rf.check_row(row(value="In talks: $10 Mn"), NAMES)
 
 
+def test_company_facts_from_a_sentence_pass_when_the_sentence_states_them():
+    q = "Founded in 2013 by Jane Roe, Acme sells payroll software."
+    rf.check_row(row(field="founders", value="Jane Roe", quote=q), NAMES)
+    rf.check_row(row(field="founded", value="2013", quote=q), NAMES)
+    with pytest.raises(ClaimRejected):
+        rf.check_row(row(field="founders", value="John Doe", quote=q), NAMES)
+    with pytest.raises(ClaimRejected):
+        rf.check_row(row(field="founded", value="2014", quote=q), NAMES)
+
+
 @pytest.mark.parametrize("bad", [
     {"value": "Series A $12 Mn"},              # amount not in the headline
     {"value": "Series A $10 Mn · Accel"},      # investor not in the headline

@@ -1,9 +1,11 @@
-"""Facts researched by hand from public news, shown on the briefs without the database.
+"""Facts researched by hand from public sources, shown on the briefs without the database.
 
 Usage: python fetchers/researched_facts.py [--check]
 
-Reads data/researched_facts.csv (one headline per row: slug, field, value,
-source name, URL, published and retrieved dates, and the headline as the quote), runs every row
+Reads data/researched_facts.csv (one fact per row: slug, field, value, source
+name, URL, published and retrieved dates, and the words from the source as the
+quote: a news headline, or a sentence from an article or the company's own page;
+an undated page uses the day it was read as its published date), runs every row
 through the same quote check as the fetchers (`intel.claims.check_claim`: every
 number and name in the value must be in the headline), and writes the rows that
 pass to web/lib/researched-facts.json, which the brief page adds to the
@@ -26,7 +28,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data/researched_facts.csv"
 OUT = ROOT / "web/lib/researched-facts.json"
 COMPANIES = ROOT / "data/companies.csv"
-FIELDS = {"funding_round", "listed", "status"}
+# The fields a brief already shows: funding and stage, the At a glance list, and The business.
+FIELDS = {
+    "funding_round", "listed", "status",
+    "founded", "founders", "investors", "team_size",
+    "what_it_sells", "customers", "named_customers",
+}
 
 
 def load(path: Path = SRC) -> list[dict]:
