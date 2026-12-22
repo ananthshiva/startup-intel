@@ -1,6 +1,6 @@
 name: Discover startups
 # Finds Indian startups the list doesn't cover yet (Y Combinator's directory, the Bangalore
-# Startup Map, Antler and early-stage fund portfolios; see discovery/README.md), probes their own websites for a
+# Startup Map, Antler, early-stage fund portfolios and small-round funding headlines; see discovery/README.md), probes their own websites for a
 # careers page and job board, puts those with a job board the site can sync on the site
 # (data/companies.csv), lists the rest on /startups, and commits the result to the branch it ran on.
 on:
@@ -12,7 +12,7 @@ on:
         default: "50"
   push:
     branches: ["claude/**"]
-    paths: ["discovery/sources.py", "discovery/discover.py", "discovery/probe.py", "discovery/finalize.py"]
+    paths: ["discovery/sources.py", "discovery/funding_news.py", "discovery/discover.py", "discovery/probe.py", "discovery/finalize.py"]
 permissions:
   contents: write
 jobs:
