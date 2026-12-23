@@ -298,7 +298,7 @@ export default async function CompanyPage({ params }: Props) {
   const map = mapProfile(company.slug);
 
   return (
-    <article>
+    <article className="brief wide">
       <p className="crumbs">
         <a href="/">← All startups</a>
       </p>
@@ -329,7 +329,6 @@ export default async function CompanyPage({ params }: Props) {
           </p>
         </div>
       </div>
-      <IntelStatus run={intel} />
       <div className="facts-row">
         <span className="pill">{synced ? <><strong>{jobs.length}</strong> open roles</> : "Jobs not synced"}</span>
         <span className="pill">
@@ -339,7 +338,30 @@ export default async function CompanyPage({ params }: Props) {
           <strong>{verified}</strong> verified facts
         </span>
       </div>
-      <Legend />
+
+      <div className="brief-layout">
+      <aside className="brief-side" aria-label="Key facts">
+        <IntelStatus run={intel} />
+        <AtAGlance
+          company={company.name}
+          claims={claims}
+          sector={listed ? sectorName(listed.s) : ""}
+          map={map}
+          mapRetrieved={mapRetrieved}
+        />
+        <nav className="toc" aria-label="On this page">
+          <span className="toc-title">On this page</span>
+          <a href="#business">The business</a>
+          <a href="#funding">Funding and founders</a>
+          <a href="#news">Recent news</a>
+          <a href="#roles">{synced ? `Open roles (${jobs.length})` : "Jobs"}</a>
+        </nav>
+        <div className="side-legend">
+          <Legend />
+        </div>
+      </aside>
+
+      <div className="brief-main">
       {claims.length === 0 && news.length === 0 && (
         <p className="warn">
           We&apos;re still building this brief. Facts appear here within a few days, as we read the company&apos;s own
@@ -347,21 +369,6 @@ export default async function CompanyPage({ params }: Props) {
           Unavailable.
         </p>
       )}
-
-      <AtAGlance
-        company={company.name}
-        claims={claims}
-        sector={listed ? sectorName(listed.s) : ""}
-        map={map}
-        mapRetrieved={mapRetrieved}
-      />
-
-      <nav className="toc" aria-label="On this page">
-        <a href="#business">The business</a>
-        <a href="#funding">Funding and founders</a>
-        <a href="#news">Recent news</a>
-        <a href="#roles">{synced ? `Open roles (${jobs.length})` : "Jobs"}</a>
-      </nav>
 
       <section id="business">
         <h2>The business</h2>
@@ -413,6 +420,8 @@ export default async function CompanyPage({ params }: Props) {
           .
         </p>
       </section>
+      </div>
+      </div>
     </article>
   );
 }

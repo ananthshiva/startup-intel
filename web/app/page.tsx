@@ -41,7 +41,7 @@ export default async function Home() {
   const roles = items.reduce((n, c) => n + c.roles, 0);
   const hiring = items.filter((c) => c.roles > 0).length;
   return (
-    <>
+    <div className="home wide">
       <div className="hero">
       <h1>Know the startup before you apply</h1>
       <p className="lead">
@@ -76,6 +76,6 @@ export default async function Home() {
         Looking for careers pages? <a href="/startups">The directory</a> lists every startup with a link to its own
         careers page and where we found it.
       </p>
-    </>
+    </div>
   );
 }

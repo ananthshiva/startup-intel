@@ -162,31 +162,39 @@ export function CompanyList({ companies }: { companies: CompanyItem[] }) {
           <p className="muted small">We build its sourced brief from public sources, usually within a few minutes.</p>
         </div>
       ) : (
-        <ul className="companies">
+        <div className="ctable" role="table" aria-label="Startups">
+          <div className="ctable-head" role="row">
+            <span role="columnheader">Startup</span>
+            <span role="columnheader">City</span>
+            <span role="columnheader">Sector</span>
+            <span role="columnheader" className="num">Open roles</span>
+          </div>
           {shown.slice(0, limit).map((c) => (
-            <li key={c.slug}>
-              <a className="company" href={`/c/${c.slug}`}>
-                <span className={`avatar${tint(c.name)}`} aria-hidden>
+            <a key={c.slug} className="ctable-row" role="row" href={`/c/${c.slug}`}>
+              <span className="c-name" role="cell">
+                <span className={`avatar sm${tint(c.name)}`} aria-hidden>
                   {initials(c.name)}
                 </span>
-                <span>
+                <span className="c-text">
                   <span className="name">{c.name}</span>
-                  {sub(c) && <span className="sub">{sub(c)}</span>}
-                  {(c.roles > 0 || c.sector) && (
-                  <span className="tagline">
-                    {c.roles > 0 && (
-                      <span className="tag-chip hiring">
-                        {c.roles} open role{c.roles === 1 ? "" : "s"}
-                      </span>
-                    )}
-                    {c.sector && <span className="tag-chip">{c.sector}</span>}
-                  </span>
-                  )}
+                  {c.website && <span className="site">{c.website}</span>}
+                  <span className="c-meta">{[c.city, c.sector].filter(Boolean).join(" · ") || sub(c)}</span>
                 </span>
-              </a>
-            </li>
+              </span>
+              <span className="c-city" role="cell">{c.city || <span className="faint">–</span>}</span>
+              <span className="c-sector" role="cell">{c.sector ? <span className="tag-chip">{c.sector}</span> : <span className="faint">–</span>}</span>
+              <span className="c-roles num" role="cell">
+                {c.roles > 0 ? (
+                  <span className="tag-chip hiring">{c.roles}</span>
+                ) : (
+                  <span className="faint" title={c.synced ? "We read its job board: no open roles" : "Job board not synced"}>
+                    {c.synced ? "0" : "–"}
+                  </span>
+                )}
+              </span>
+            </a>
           ))}
-        </ul>
+        </div>
       )}
       {shown.length > limit && (
         <button className="more" onClick={() => setLimit(limit + PAGE * 2)}>
