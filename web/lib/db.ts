@@ -93,13 +93,17 @@ export const listCompanies = () =>
 
 // Slugs of startups whose full intel run (fetchers/gather.py) has finished complete at least once.
 // Only these are listed on the site; every other brief stays reachable by its URL.
-// null means intel_runs can't be read yet (migration 0017 not applied), so callers list everything.
+// null means callers list everything: intel_runs can't be read yet (migration 0017 not applied),
+// or fewer than MIN_FINISHED startups have finished.
+const MIN_FINISHED = 50;
 export async function finishedSlugs(): Promise<Set<string> | null> {
   try {
     const rows = await getAll<{ companies: { slug: string } | null }>(
       "intel_runs?select=companies(slug)&complete=is.true&finished_at=not.is.null&order=id",
     );
-    return new Set(rows.map((r) => r.companies?.slug).filter((x): x is string => Boolean(x)));
+    const done = new Set(rows.map((r) => r.companies?.slug).filter((x): x is string => Boolean(x)));
+    // Until enough startups have finished, a finished-only list would look empty: list everyone.
+    return done.size >= MIN_FINISHED ? done : null;
   } catch (e) {
     console.error("Could not read intel runs, listing every startup:", e instanceof Error ? e.message : e);
     return null;
