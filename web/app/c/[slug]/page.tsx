@@ -8,6 +8,7 @@ import AtAGlance, { searchUrl } from "./AtAGlance";
 import { mapProfile, mapRetrieved } from "@/lib/map-profiles";
 import { researchedClaims } from "@/lib/researched-facts";
 import { describeModel } from "@/lib/ai-profile";
+import { initials as initialsOf, tint } from "@/lib/avatar";
 
 export const revalidate = 600;
 
@@ -255,23 +256,33 @@ const ITEM_NAMES: Record<string, string> = {
 function IntelStatus({ run }: { run: IntelRun | null }) {
   if (!run?.coverage)
     return (
-      <p className="intel-status muted small">
-        Intel in progress: this brief comes from our daily sweeps. The full run, every source in turn, hasn&apos;t
-        reached this company yet.
-      </p>
+      <div className="intel">
+        <span className="meter pending" aria-hidden>
+          <span style={{ width: "15%" }} />
+        </span>
+        <p className="muted">
+          <strong>Intel in progress.</strong> This brief comes from our daily sweeps; the full run, every source in
+          turn, hasn&apos;t reached this company yet.
+        </p>
+      </div>
     );
   const items = Object.entries(run.coverage);
   const found = items.filter(([, v]) => v).length;
   const missing = items.filter(([, v]) => !v).map(([k]) => ITEM_NAMES[k] ?? k);
   return (
-    <p className="intel-status small">
-      <strong>
-        {run.complete ? "Full intel run" : "Partial intel run"}
-        {run.finished_at ? ` on ${fmtDate(run.finished_at)}` : ""}:
-      </strong>{" "}
-      {found} of {items.length} found.
-      {missing.length > 0 && <span className="muted"> Not found in any source yet: {missing.join(", ")}.</span>}
-    </p>
+    <div className="intel">
+      <span className="meter" role="img" aria-label={`${found} of ${items.length} found`}>
+        <span style={{ width: `${Math.round((100 * found) / Math.max(1, items.length))}%` }} />
+      </span>
+      <p>
+        <strong>
+          {run.complete ? "Full intel run" : "Partial intel run"}
+          {run.finished_at ? ` on ${fmtDate(run.finished_at)}` : ""}:
+        </strong>{" "}
+        {found} of {items.length} found.
+        {missing.length > 0 && <span className="muted"> Not found in any source yet: {missing.join(", ")}.</span>}
+      </p>
+    </div>
   );
 }
 
@@ -282,12 +293,7 @@ export default async function CompanyPage({ params }: Props) {
   const synced = !listed || listed.y === 1 || jobs.length > 0;
   const place = listed ? [listed.c, sectorName(listed.s)].filter(Boolean).join(" · ") : "";
   const byField = groupBy(claims, (c) => c.field);
-  const initials = company.name
-    .split(/[\s.]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join("");
+  const initials = initialsOf(company.name);
   const verified = claims.filter((c) => c.label === "verified").length;
   const map = mapProfile(company.slug);
 
@@ -297,7 +303,7 @@ export default async function CompanyPage({ params }: Props) {
         <a href="/">← All startups</a>
       </p>
       <div className="brief-head">
-        <span className="avatar lg" aria-hidden>
+        <span className={`avatar lg${tint(company.name)}`} aria-hidden>
           {initials}
         </span>
         <div>
@@ -309,30 +315,21 @@ export default async function CompanyPage({ params }: Props) {
               </span>
             )}
           </h1>
-          {(company.website || place) && (
-            <p>
-              {company.website && (
-                <a href={`https://${company.website}`} rel="noopener" target="_blank">
-                  {company.website} ↗
-                </a>
-              )}
-              {place && <span className="muted">{company.website ? " · " : ""}{place}</span>}
-            </p>
-          )}
+          <p className="brief-sub">
+            {place && <span>{place}</span>}
+            {company.website ? (
+              <a className="button" href={`https://${company.website}`} rel="noopener" target="_blank">
+                Visit {company.website} ↗
+              </a>
+            ) : (
+              <a className="button" href={searchUrl(company.name)} rel="noopener" target="_blank" title="We don't have its website, so this searches the web for it">
+                Find its website ↗
+              </a>
+            )}
+          </p>
         </div>
       </div>
       <IntelStatus run={intel} />
-      <p className="brief-actions">
-        {company.website ? (
-          <a className="button" href={`https://${company.website}`} rel="noopener" target="_blank">
-            Visit website ↗
-          </a>
-        ) : (
-          <a className="button" href={searchUrl(company.name)} rel="noopener" target="_blank" title="We don't have its website, so this searches the web for it">
-            Find its website ↗
-          </a>
-        )}
-      </p>
       <div className="facts-row">
         <span className="pill">{synced ? <><strong>{jobs.length}</strong> open roles</> : "Jobs not synced"}</span>
         <span className="pill">

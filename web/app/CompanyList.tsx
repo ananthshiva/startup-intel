@@ -1,9 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { initials, tint } from "@/lib/avatar";
 
 // place: city and sector, when known. synced: we read its job board, so "no open roles" is a fact.
-export type CompanyItem = { slug: string; name: string; website: string | null; roles: number; place: string; synced: boolean };
+export type CompanyItem = {
+  slug: string;
+  name: string;
+  website: string | null;
+  roles: number;
+  place: string;
+  city?: string;
+  sector?: string;
+  synced: boolean;
+};
 
 const PAGE = 60;
 
@@ -12,18 +22,9 @@ const PAGE = 60;
 const flat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
 const words = (s: string) => s.toLowerCase().split(/\s+/).map(flat).filter(Boolean);
 
-const initials = (name: string) =>
-  name
-    .split(/[\s.]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join("");
-
 function sub(c: CompanyItem) {
-  if (c.roles) return `${c.roles} open role${c.roles === 1 ? "" : "s"}`;
-  if (c.synced) return c.place ? `No open roles · ${c.place}` : "No open roles";
-  return c.place || "Company brief";
+  if (c.city || c.sector) return c.city || "";
+  return c.place || (c.synced && !c.roles ? "No open roles" : "Company brief");
 }
 
 export function CompanyList({ companies }: { companies: CompanyItem[] }) {
@@ -31,12 +32,27 @@ export function CompanyList({ companies }: { companies: CompanyItem[] }) {
   const [hiringOnly, setHiringOnly] = useState(false);
   const [sort, setSort] = useState<"name" | "roles">("roles");
   const [limit, setLimit] = useState(PAGE);
+  const [city, setCity] = useState("");
+  const [sector, setSector] = useState("");
+
+  // Cities by how many startups they have; sectors alphabetically.
+  const cities = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const c of companies) if (c.city) n.set(c.city, (n.get(c.city) ?? 0) + 1);
+    return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([x]) => x);
+  }, [companies]);
+  const sectors = useMemo(
+    () => [...new Set(companies.map((c) => c.sector).filter((x): x is string => Boolean(x)))].sort(),
+    [companies],
+  );
 
   const shown = useMemo(() => {
     const needle = flat(q);
     const terms = words(q);
     const xs = companies.filter((c) => {
       if (hiringOnly && !c.roles) return false;
+      if (city && c.city !== city) return false;
+      if (sector && c.sector !== sector) return false;
       if (!needle) return true;
       const name = flat(c.name);
       const hay = `${name} ${flat(c.website ?? "")} ${c.place.toLowerCase().split(/\s*·\s*/).map(flat).join(" ")}`;
@@ -53,7 +69,7 @@ export function CompanyList({ companies }: { companies: CompanyItem[] }) {
         (sort === "roles" ? b.roles - a.roles : 0) ||
         a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
     );
-  }, [companies, q, hiringOnly, sort]);
+  }, [companies, q, hiringOnly, sort, city, sector]);
 
   return (
     <>
@@ -85,18 +101,55 @@ export function CompanyList({ companies }: { companies: CompanyItem[] }) {
           />
           Hiring now
         </label>
-        <select className="sort" aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as "name" | "roles")}>
-          <option value="roles">Most open roles</option>
-          <option value="name">A to Z</option>
-        </select>
+        <div className="filters-row">
+          {cities.length > 1 && (
+            <select className="sort" aria-label="City" value={city} onChange={(e) => (setCity(e.target.value), setLimit(PAGE))}>
+              <option value="">All cities</option>
+              {cities.map((x) => (
+                <option key={x} value={x}>
+                  {x}
+                </option>
+              ))}
+            </select>
+          )}
+          {sectors.length > 1 && (
+            <select className="sort" aria-label="Sector" value={sector} onChange={(e) => (setSector(e.target.value), setLimit(PAGE))}>
+              <option value="">All sectors</option>
+              {sectors.map((x) => (
+                <option key={x} value={x}>
+                  {x}
+                </option>
+              ))}
+            </select>
+          )}
+          <select className="sort" aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as "name" | "roles")}>
+            <option value="roles">Most open roles</option>
+            <option value="name">A to Z</option>
+          </select>
+        </div>
       </div>
       <p className="dir-count">
         {shown.length.toLocaleString("en-IN")} startup{shown.length === 1 ? "" : "s"}
+        {(q || city || sector || hiringOnly) && (
+          <button
+            className="clear"
+            onClick={() => {
+              setQ("");
+              setCity("");
+              setSector("");
+              setHiringOnly(false);
+              setLimit(PAGE);
+            }}
+          >
+            Clear filters
+          </button>
+        )}
       </p>
       {shown.length === 0 ? (
         <div className="empty">
           <p>
-            No startups match &ldquo;{q}&rdquo;{hiringOnly ? " among those hiring now" : ""}.
+            No startups match{q ? <> &ldquo;{q}&rdquo;</> : ""}
+            {hiringOnly || city || sector ? " with these filters" : ""}.
           </p>
           {q.trim().length >= 2 && (
             <p>
@@ -113,12 +166,22 @@ export function CompanyList({ companies }: { companies: CompanyItem[] }) {
           {shown.slice(0, limit).map((c) => (
             <li key={c.slug}>
               <a className="company" href={`/c/${c.slug}`}>
-                <span className="avatar" aria-hidden>
+                <span className={`avatar${tint(c.name)}`} aria-hidden>
                   {initials(c.name)}
                 </span>
                 <span>
                   <span className="name">{c.name}</span>
-                  <span className={`sub${c.roles ? "" : " none"}`}>{sub(c)}</span>
+                  {sub(c) && <span className="sub">{sub(c)}</span>}
+                  {(c.roles > 0 || c.sector) && (
+                  <span className="tagline">
+                    {c.roles > 0 && (
+                      <span className="tag-chip hiring">
+                        {c.roles} open role{c.roles === 1 ? "" : "s"}
+                      </span>
+                    )}
+                    {c.sector && <span className="tag-chip">{c.sector}</span>}
+                  </span>
+                  )}
                 </span>
               </a>
             </li>

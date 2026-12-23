@@ -18,7 +18,9 @@ export default async function Home() {
   }
   const extra = (slug: string) => {
     const d = bySlug.get(slug);
-    return { place: d ? [d.c, sectorName(d.s)].filter(Boolean).join(" · ") : "", synced: d ? d.y === 1 : true };
+    const city = d?.c ?? "";
+    const sector = d ? sectorName(d.s) : "";
+    return { place: [city, sector].filter(Boolean).join(" · "), city, sector, synced: d ? d.y === 1 : true };
   };
   // Only startups whose full intel run has finished are listed (see finishedSlugs).
   const listed = (slug: string) => !finished || finished.has(slug);
@@ -40,6 +42,7 @@ export default async function Home() {
   const hiring = items.filter((c) => c.roles > 0).length;
   return (
     <>
+      <div className="hero">
       <h1>Know the startup before you apply</h1>
       <p className="lead">
         Independent, sourced briefs on {items.length.toLocaleString("en-IN")} Indian startups: what they sell, funding,
@@ -47,6 +50,7 @@ export default async function Home() {
         original application page.
         {finished && " We list a startup once every source has been checked for it; more are added each day."}
       </p>
+      </div>
       <div className="stats">
         <div className="stat">
           <strong>{items.length.toLocaleString("en-IN")}</strong>
@@ -69,8 +73,8 @@ export default async function Home() {
       {problem && <p className="warn">Couldn&apos;t load jobs from the database, so open roles aren&apos;t shown. {problem}</p>}
       <CompanyList companies={items} />
       <p className="dir-link">
-        Want to browse by city or sector? <a href="/startups">See every startup by city and sector</a>, with links to
-        their briefs and careers pages.
+        Looking for careers pages? <a href="/startups">The directory</a> lists every startup with a link to its own
+        careers page and where we found it.
       </p>
     </>
   );

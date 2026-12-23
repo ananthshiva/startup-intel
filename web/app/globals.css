@@ -133,18 +133,16 @@ section.quiet { background: transparent; box-shadow: none; border-style: dashed;
 
 /* Facts */
 .claims { display: grid; gap: 8px; }
-.claim { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
-.claim > .label { margin-top: 3px; }
+/* Block layout: the label sits inline before the value, and anything else in the row
+   (a note, a source, a nested list) flows underneath. Robust to any children. */
+.claim { display: block; padding: 10px 12px 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.claim > .label { margin: 0 8px 0 0; vertical-align: 1px; }
 .claim .value { min-width: 0; }
-.claim details { grid-column: 2; font-size: 13px; color: var(--faint); }
+.claim > div, .claim > details, .claim > .src { margin-top: 4px; }
+.claim details { font-size: 13px; color: var(--faint); }
 .claim details[open] { color: var(--muted); }
 .claim details a { word-break: break-all; }
 .claim.stale { opacity: 0.6; }
-@media (max-width: 560px) {
-  .claims:not(.chips) .claim { display: block; }
-  .claims:not(.chips) .claim > .label { margin: 0 6px 0 0; vertical-align: 1px; }
-  .claim details { margin-top: 4px; }
-}
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips .claim { display: inline-flex; padding: 6px 10px; gap: 8px; align-items: center; border-radius: 999px; }
 .chips .claim > .label { margin: 0; }
@@ -301,3 +299,69 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 .glance-value { min-width: 0; }
 .glance dd .label { flex: none; font-size: 11px; padding: 3px 7px 3px 6px; }
 .people { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* ---- Round 2 polish ---- */
+
+/* Avatars get one of six tints, picked from the name, so long lists aren't a wall of blue. */
+.avatar.t1 { color: #0f7a55; background: #e3f5ec; }
+.avatar.t2 { color: #9a5700; background: #fdf1dc; }
+.avatar.t3 { color: #8a2fb8; background: #f4e8fb; }
+.avatar.t4 { color: #b4324a; background: #fde8ec; }
+.avatar.t5 { color: #0a6f86; background: #e1f4f8; }
+@media (prefers-color-scheme: dark) {
+  .avatar.t1 { color: #5fd3a2; background: #12302a; }
+  .avatar.t2 { color: #f0b45c; background: #3a2a12; }
+  .avatar.t3 { color: #d3a0f0; background: #2e1d3a; }
+  .avatar.t4 { color: #f39aab; background: #3a1c24; }
+  .avatar.t5 { color: #7fd3e6; background: #12303a; }
+}
+
+/* Home hero */
+.hero { padding: 28px 0 8px; }
+.hero h1 { margin-top: 0; }
+.stats { gap: 12px; }
+.stat { flex: 1 1 140px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.stat strong { font-size: 22px; line-height: 1.2; }
+.company { align-items: flex-start; }
+.company > span:last-child { min-width: 0; }
+.company .name { overflow-wrap: anywhere; }
+.tagline { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tag-chip { font-size: 12px; line-height: 1.5; padding: 0 7px; border-radius: 999px; background: var(--unavailable-soft); color: var(--muted); }
+.tag-chip.hiring { background: var(--verified-soft); color: var(--verified); font-weight: 600; }
+.filters-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.clear { font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; padding: 4px; cursor: pointer; }
+@media (max-width: 560px) {
+  .toolbar { gap: 8px; }
+  .filters-row { width: 100%; }
+  .filters-row select.sort { flex: 1 1 0; min-width: 0; }
+  .companies { grid-template-columns: 1fr; gap: 8px; }
+  .company { padding: 12px; }
+  .stat { padding: 10px 12px; }
+  .stat strong { font-size: 19px; }
+}
+
+/* Brief header */
+.brief-head { align-items: flex-start; }
+.brief-head > div { flex: 1; min-width: 0; }
+.brief-head h1 { overflow-wrap: anywhere; }
+.brief-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px !important; color: var(--muted); }
+.brief-sub .button { font-size: 14px; padding: 8px 12px; }
+.intel { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 12px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; }
+.intel .meter { flex: 0 0 120px; height: 6px; border-radius: 999px; background: var(--unavailable-soft); overflow: hidden; }
+.intel .meter span { display: block; height: 100%; background: var(--verified); border-radius: inherit; }
+.intel .meter.pending span { background: var(--faint); }
+.intel p { margin: 0; flex: 1 1 260px; }
+@media (max-width: 560px) { .intel .meter { flex-basis: 100%; } }
+
+/* At a glance: two columns on wider screens */
+@media (min-width: 720px) {
+  .glance dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .glance-row:nth-child(2) { border-top: 0; padding-top: 0; }
+}
+
+/* Directory rows: careers link as a small pill */
+.dir-jobs:not(.none) { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.dir-jobs:not(.none):hover { border-color: var(--accent); text-decoration: none; }
+.directory li:hover { background: color-mix(in srgb, var(--accent-soft) 35%, transparent); }
+/* Search gets its own row; the filters sit underneath. */
+.toolbar .search { flex-basis: 100%; }
