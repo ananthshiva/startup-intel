@@ -1871,6 +1871,571 @@
     "retrieved": "2026-12-22",
     "quote": "Scaler, an edtech startup that offers upskilling courses to working professionals in India, has raised $55 million in a new financing round as it looks to expand to international markets including the U.S., the Bengaluru-headquartered firm said Tuesday. The Series B funding — led by Lightrock India — values the startup at $710 million, up from about $110 million two years ago, Scaler said."
    }
+  ],
+  "zepto": [
+   {
+    "field": "funding_round",
+    "value": "$450M",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2025/10/16/zepto-raises-450-million-at-7-billion-valuation-as-indian-quick-commerce-market-heats-up/",
+    "published": "2025-10-16",
+    "retrieved": "2026-12-23",
+    "quote": "Zepto raises $450M at $7B valuation as Indian quick-commerce market heats up"
+   },
+   {
+    "field": "investors",
+    "value": "CalPERS",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2025/10/16/zepto-raises-450-million-at-7-billion-valuation-as-indian-quick-commerce-market-heats-up/",
+    "published": "2025-10-16",
+    "retrieved": "2026-12-23",
+    "quote": "Indian quick-commerce startup Zepto said it has raised $400 million in a funding round led by a new investor, California Public Employees’ Retirement System (CalPERS), a U.S.-based pension fund."
+   },
+   {
+    "field": "investors",
+    "value": "Avenir",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2025/10/16/zepto-raises-450-million-at-7-billion-valuation-as-indian-quick-commerce-market-heats-up/",
+    "published": "2025-10-16",
+    "retrieved": "2026-12-23",
+    "quote": "The round, which is a mix of primary and secondary investment, also has participation from existing investors, including Avenir, Avra, Lightspeed, Glade Brook, The StepStone Group, and Nexus Venture Partners."
+   },
+   {
+    "field": "investors",
+    "value": "Lightspeed",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2025/10/16/zepto-raises-450-million-at-7-billion-valuation-as-indian-quick-commerce-market-heats-up/",
+    "published": "2025-10-16",
+    "retrieved": "2026-12-23",
+    "quote": "The round, which is a mix of primary and secondary investment, also has participation from existing investors, including Avenir, Avra, Lightspeed, Glade Brook, The StepStone Group, and Nexus Venture Partners."
+   },
+   {
+    "field": "investors",
+    "value": "Nexus Venture Partners",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2025/10/16/zepto-raises-450-million-at-7-billion-valuation-as-indian-quick-commerce-market-heats-up/",
+    "published": "2025-10-16",
+    "retrieved": "2026-12-23",
+    "quote": "The round, which is a mix of primary and secondary investment, also has participation from existing investors, including Avenir, Avra, Lightspeed, Glade Brook, The StepStone Group, and Nexus Venture Partners."
+   },
+   {
+    "field": "founders",
+    "value": "Aadit Palicha",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/zepto",
+    "published": "2026-12-23",
+    "retrieved": "2026-12-23",
+    "quote": "Aadit Palicha Founder"
+   },
+   {
+    "field": "founders",
+    "value": "Kaivalya Vohra",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/zepto",
+    "published": "2026-12-23",
+    "retrieved": "2026-12-23",
+    "quote": "Kaivalya Vohra Founder"
+   },
+   {
+    "field": "founded",
+    "value": "2020",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/zepto",
+    "published": "2026-12-23",
+    "retrieved": "2026-12-23",
+    "quote": "Founded: 2020"
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Groceries delivered in 10 minutes from dark stores",
+    "source_name": "Y Combinator",
+    "source_url": "https://www.ycombinator.com/companies/zepto",
+    "published": "2026-12-23",
+    "retrieved": "2026-12-23",
+    "quote": "We deliver groceries in 10 minutes through a network of optimized micro-warehouses or 'dark stores' that we build across cities in India."
+   }
+  ],
+  "jupiter": [
+   {
+    "field": "funding_round",
+    "value": "$15 Mn · Mirae Asset, Beenext, 3one4 Capital",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/jupiter-money-raises-15-mn-from-mirae-asset-beenext-and-3one4-capital-10606028",
+    "published": "2025-10-30",
+    "retrieved": "2026-12-23",
+    "quote": "Jupiter Money raises $15 Mn from Mirae Asset, Beenext, and 3one4 Capital"
+   },
+   {
+    "field": "investors",
+    "value": "QED Investors",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/jupiter-money-raises-15-mn-from-mirae-asset-beenext-and-3one4-capital-10606028",
+    "published": "2025-10-30",
+    "retrieved": "2026-12-23",
+    "quote": "Jupiter was last valued at around $710 million during a $86 million Series C round in December 2021. It has raised over $160 million to date from QED Investors, Peak XV and Matrix Partners among others."
+   },
+   {
+    "field": "investors",
+    "value": "Peak XV",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/jupiter-money-raises-15-mn-from-mirae-asset-beenext-and-3one4-capital-10606028",
+    "published": "2025-10-30",
+    "retrieved": "2026-12-23",
+    "quote": "Jupiter was last valued at around $710 million during a $86 million Series C round in December 2021. It has raised over $160 million to date from QED Investors, Peak XV and Matrix Partners among others."
+   },
+   {
+    "field": "investors",
+    "value": "Matrix Partners",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/jupiter-money-raises-15-mn-from-mirae-asset-beenext-and-3one4-capital-10606028",
+    "published": "2025-10-30",
+    "retrieved": "2026-12-23",
+    "quote": "Jupiter was last valued at around $710 million during a $86 million Series C round in December 2021. It has raised over $160 million to date from QED Investors, Peak XV and Matrix Partners among others."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "A money management app with credit cards, savings accounts, investments, loans and insurance",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/jupiter-money-raises-15-mn-from-mirae-asset-beenext-and-3one4-capital-10606028",
+    "published": "2025-10-30",
+    "retrieved": "2026-12-23",
+    "quote": "Jupiter offers a single money management app with credit cards, savings accounts, investments, loans, insurance, prepaid instruments, and other finance products."
+   }
+  ],
+  "jar": [
+   {
+    "field": "funding_round",
+    "value": "Rs 29 crore · Unitary Fund",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/exclusive/exclusive-jar-raises-small-fresh-funding-from-unitary-fund-12547515",
+    "published": "2026-09-18",
+    "retrieved": "2026-12-23",
+    "quote": "Unitary Fund invested the entire Rs 29 crore in the round."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Savings and digital gold investing app; Nek jewellery; insurance",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/exclusive/exclusive-jar-raises-small-fresh-funding-from-unitary-fund-12547515",
+    "published": "2026-09-18",
+    "retrieved": "2026-12-23",
+    "quote": "Jar operates a savings and investment platform that allows users to automate savings and invest in digital gold. The company has also expanded into jewellery through its Nek vertical and insurance offerings."
+   },
+   {
+    "field": "investors",
+    "value": "Tiger Global",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/exclusive/exclusive-jar-raises-small-fresh-funding-from-unitary-fund-12547515",
+    "published": "2026-09-18",
+    "retrieved": "2026-12-23",
+    "quote": "Following the latest allotment, Tiger Global holds a 9.60% stake in Jar, while Unitary Fund owns 9.50%. WEH Ventures and Motherson Lease Solution hold 2.52% and 0.89%, respectively. Co-founders Arkalagud Gowrishankar Nishchay Babu, Misbah Ashraf and Captain Prashant Priya hold 25.23%, 16.64% and 7.40%, respectively."
+   },
+   {
+    "field": "investors",
+    "value": "Unitary Fund",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/exclusive/exclusive-jar-raises-small-fresh-funding-from-unitary-fund-12547515",
+    "published": "2026-09-18",
+    "retrieved": "2026-12-23",
+    "quote": "Following the latest allotment, Tiger Global holds a 9.60% stake in Jar, while Unitary Fund owns 9.50%. WEH Ventures and Motherson Lease Solution hold 2.52% and 0.89%, respectively. Co-founders Arkalagud Gowrishankar Nishchay Babu, Misbah Ashraf and Captain Prashant Priya hold 25.23%, 16.64% and 7.40%, respectively."
+   },
+   {
+    "field": "investors",
+    "value": "WEH Ventures",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/exclusive/exclusive-jar-raises-small-fresh-funding-from-unitary-fund-12547515",
+    "published": "2026-09-18",
+    "retrieved": "2026-12-23",
+    "quote": "Following the latest allotment, Tiger Global holds a 9.60% stake in Jar, while Unitary Fund owns 9.50%. WEH Ventures and Motherson Lease Solution hold 2.52% and 0.89%, respectively. Co-founders Arkalagud Gowrishankar Nishchay Babu, Misbah Ashraf and Captain Prashant Priya hold 25.23%, 16.64% and 7.40%, respectively."
+   },
+   {
+    "field": "founders",
+    "value": "Prashant Priya",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/exclusive/exclusive-jar-raises-small-fresh-funding-from-unitary-fund-12547515",
+    "published": "2026-09-18",
+    "retrieved": "2026-12-23",
+    "quote": "Following the latest allotment, Tiger Global holds a 9.60% stake in Jar, while Unitary Fund owns 9.50%. WEH Ventures and Motherson Lease Solution hold 2.52% and 0.89%, respectively. Co-founders Arkalagud Gowrishankar Nishchay Babu, Misbah Ashraf and Captain Prashant Priya hold 25.23%, 16.64% and 7.40%, respectively."
+   }
+  ],
+  "hasura": [
+   {
+    "field": "funding_round",
+    "value": "Series C $100 Mn",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "Hasura raises $100 Mn in Series C to enter unicorn club"
+   },
+   {
+    "field": "investors",
+    "value": "Greenoaks",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "GraphQL developer platform Hasura has secured $100 million in a round led by Greenoaks with participation from existing investors Nexus Venture Partners, Lightspeed Venture Partners and Vertex Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "Nexus Venture Partners",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "GraphQL developer platform Hasura has secured $100 million in a round led by Greenoaks with participation from existing investors Nexus Venture Partners, Lightspeed Venture Partners and Vertex Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "Lightspeed Venture Partners",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "GraphQL developer platform Hasura has secured $100 million in a round led by Greenoaks with participation from existing investors Nexus Venture Partners, Lightspeed Venture Partners and Vertex Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "Vertex Ventures",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "GraphQL developer platform Hasura has secured $100 million in a round led by Greenoaks with participation from existing investors Nexus Venture Partners, Lightspeed Venture Partners and Vertex Ventures."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "GraphQL developer platform (GraphQL Engine)",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "Hasura plans to use the fresh funding to accelerate research and development and expand globally for its GraphQL Engine, said the company in a press release."
+   },
+   {
+    "field": "named_customers",
+    "value": "Airbus",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "Hasura claims that it has been downloaded more than 400 million times and has earned more than 25,000 GitHub stars since its introduction in 2018. The company’s customers include Airbus, Atlassian, BBVA, Netlify, Pipe, Swiggy and Walmart."
+   },
+   {
+    "field": "named_customers",
+    "value": "Atlassian",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "Hasura claims that it has been downloaded more than 400 million times and has earned more than 25,000 GitHub stars since its introduction in 2018. The company’s customers include Airbus, Atlassian, BBVA, Netlify, Pipe, Swiggy and Walmart."
+   },
+   {
+    "field": "named_customers",
+    "value": "BBVA",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "Hasura claims that it has been downloaded more than 400 million times and has earned more than 25,000 GitHub stars since its introduction in 2018. The company’s customers include Airbus, Atlassian, BBVA, Netlify, Pipe, Swiggy and Walmart."
+   },
+   {
+    "field": "named_customers",
+    "value": "Netlify",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "Hasura claims that it has been downloaded more than 400 million times and has earned more than 25,000 GitHub stars since its introduction in 2018. The company’s customers include Airbus, Atlassian, BBVA, Netlify, Pipe, Swiggy and Walmart."
+   },
+   {
+    "field": "named_customers",
+    "value": "Swiggy",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "Hasura claims that it has been downloaded more than 400 million times and has earned more than 25,000 GitHub stars since its introduction in 2018. The company’s customers include Airbus, Atlassian, BBVA, Netlify, Pipe, Swiggy and Walmart."
+   },
+   {
+    "field": "named_customers",
+    "value": "Walmart",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/02/hasura-raises-100-mn-in-series-c-to-enter-unicorn-club/",
+    "published": "2022-02-22",
+    "retrieved": "2026-12-23",
+    "quote": "Hasura claims that it has been downloaded more than 400 million times and has earned more than 25,000 GitHub stars since its introduction in 2018. The company’s customers include Airbus, Atlassian, BBVA, Netlify, Pipe, Swiggy and Walmart."
+   }
+  ],
+  "slice": [
+   {
+    "field": "funding_round",
+    "value": "$100M · Goodwater Capital, Neo Group",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/12/slice-raises-100-million-led-by-goodwater-capital-and-neo-group",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-23",
+    "quote": "slice raises $100M led by Goodwater Capital and Neo Group"
+   },
+   {
+    "field": "investors",
+    "value": "Goodwater Capital",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/12/slice-raises-100-million-led-by-goodwater-capital-and-neo-group",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-23",
+    "quote": "Small finance bank slice has announced a $100 million funding round led by Goodwater Capital and Neo Group Private Equity Fund. This round also saw participation from Kado Global, Blume Ventures and Moore Strategic Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "Neo Group Private Equity Fund",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/12/slice-raises-100-million-led-by-goodwater-capital-and-neo-group",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-23",
+    "quote": "Small finance bank slice has announced a $100 million funding round led by Goodwater Capital and Neo Group Private Equity Fund. This round also saw participation from Kado Global, Blume Ventures and Moore Strategic Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "Kado Global",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/12/slice-raises-100-million-led-by-goodwater-capital-and-neo-group",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-23",
+    "quote": "Small finance bank slice has announced a $100 million funding round led by Goodwater Capital and Neo Group Private Equity Fund. This round also saw participation from Kado Global, Blume Ventures and Moore Strategic Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "Blume Ventures",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/12/slice-raises-100-million-led-by-goodwater-capital-and-neo-group",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-23",
+    "quote": "Small finance bank slice has announced a $100 million funding round led by Goodwater Capital and Neo Group Private Equity Fund. This round also saw participation from Kado Global, Blume Ventures and Moore Strategic Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "Moore Strategic Ventures",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/12/slice-raises-100-million-led-by-goodwater-capital-and-neo-group",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-23",
+    "quote": "Small finance bank slice has announced a $100 million funding round led by Goodwater Capital and Neo Group Private Equity Fund. This round also saw participation from Kado Global, Blume Ventures and Moore Strategic Ventures."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Small finance bank",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/12/slice-raises-100-million-led-by-goodwater-capital-and-neo-group",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-23",
+    "quote": "Small finance bank slice has announced a $100 million funding round led by Goodwater Capital and Neo Group Private Equity Fund. This round also saw participation from Kado Global, Blume Ventures and Moore Strategic Ventures."
+   },
+   {
+    "field": "customers",
+    "value": "Over 20 million registered users",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/12/slice-raises-100-million-led-by-goodwater-capital-and-neo-group",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-23",
+    "quote": "The bank is now opening more than 5 lakh savings accounts every month and has over 20 million registered users."
+   }
+  ],
+  "licious": [
+   {
+    "field": "what_it_sells",
+    "value": "D2C meat and seafood brand",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/licious-reports-rs-795-cr-revenue-in-fy25-cuts-ebitda-losses-by-45-10575891",
+    "published": "2025-10-18",
+    "retrieved": "2026-12-23",
+    "quote": "Direct to consumer (D2C) meat and seafood brand Licious recorded a 16% year-on-year growth in its operating scale during the fiscal year ending March 2025."
+   },
+   {
+    "field": "customers",
+    "value": "Over 1.2 million monthly customers across 20 cities",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/licious-reports-rs-795-cr-revenue-in-fy25-cuts-ebitda-losses-by-45-10575891",
+    "published": "2025-10-18",
+    "retrieved": "2026-12-23",
+    "quote": "Licious claims to serve over 1.2 million monthly customers across 20 cities, with online sales contributing more than 85% of overall revenue."
+   },
+   {
+    "field": "investors",
+    "value": "Temasek",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/licious-reports-rs-795-cr-revenue-in-fy25-cuts-ebitda-losses-by-45-10575891",
+    "published": "2025-10-18",
+    "retrieved": "2026-12-23",
+    "quote": "To date, the Temasek-backed firm has raised over $450 million. According to TheKredible, Mayfield India holds the largest stake in Licious at 14.69%, followed by Vertex Ventures, 3one4 Capital, and others."
+   },
+   {
+    "field": "investors",
+    "value": "Mayfield India",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/licious-reports-rs-795-cr-revenue-in-fy25-cuts-ebitda-losses-by-45-10575891",
+    "published": "2025-10-18",
+    "retrieved": "2026-12-23",
+    "quote": "To date, the Temasek-backed firm has raised over $450 million. According to TheKredible, Mayfield India holds the largest stake in Licious at 14.69%, followed by Vertex Ventures, 3one4 Capital, and others."
+   },
+   {
+    "field": "investors",
+    "value": "Vertex Ventures",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/licious-reports-rs-795-cr-revenue-in-fy25-cuts-ebitda-losses-by-45-10575891",
+    "published": "2025-10-18",
+    "retrieved": "2026-12-23",
+    "quote": "To date, the Temasek-backed firm has raised over $450 million. According to TheKredible, Mayfield India holds the largest stake in Licious at 14.69%, followed by Vertex Ventures, 3one4 Capital, and others."
+   },
+   {
+    "field": "investors",
+    "value": "3one4 Capital",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/licious-reports-rs-795-cr-revenue-in-fy25-cuts-ebitda-losses-by-45-10575891",
+    "published": "2025-10-18",
+    "retrieved": "2026-12-23",
+    "quote": "To date, the Temasek-backed firm has raised over $450 million. According to TheKredible, Mayfield India holds the largest stake in Licious at 14.69%, followed by Vertex Ventures, 3one4 Capital, and others."
+   },
+   {
+    "field": "funding_round",
+    "value": "Series F2 $150 million",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/article/companies/licious-raises-150-mn-to-invest-in-technology-and-strategic-acquisitions-122031500445_1.html",
+    "published": "2022-03-15",
+    "retrieved": "2026-12-23",
+    "quote": "Licious, India’s largest tech-first, fresh animal protein brand, has raised $150 million in a Series F2 funding round."
+   },
+   {
+    "field": "investors",
+    "value": "Amansa Capital",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/article/companies/licious-raises-150-mn-to-invest-in-technology-and-strategic-acquisitions-122031500445_1.html",
+    "published": "2022-03-15",
+    "retrieved": "2026-12-23",
+    "quote": "Series F2 is led by Singapore based Amansa Capital, along with Kotak PE & Axis Growth Avenues AIF - I."
+   },
+   {
+    "field": "investors",
+    "value": "Kotak PE",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/article/companies/licious-raises-150-mn-to-invest-in-technology-and-strategic-acquisitions-122031500445_1.html",
+    "published": "2022-03-15",
+    "retrieved": "2026-12-23",
+    "quote": "Series F2 is led by Singapore based Amansa Capital, along with Kotak PE & Axis Growth Avenues AIF - I."
+   }
+  ],
+  "khatabook": [
+   {
+    "field": "funding_round",
+    "value": "$100 million",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2021/08/23/indias-khatabook-raises-100-million-for-its-bookkeeping-platform-for-merchants/",
+    "published": "2021-08-23",
+    "retrieved": "2026-12-23",
+    "quote": "India’s Khatabook raises $100 million for its bookkeeping platform for merchants"
+   },
+   {
+    "field": "investors",
+    "value": "Tribe Capital",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2021/08/23/indias-khatabook-raises-100-million-for-its-bookkeeping-platform-for-merchants/",
+    "published": "2021-08-23",
+    "retrieved": "2026-12-23",
+    "quote": "The startup’s new financing round — a Series C — was led by Tribe Capital and Moore Strategic Ventures and valued the two-and-a-half-year-old Bangalore-headquartered startup at “close to $600 million,” its co-founder and chief executive Ravish Naresh told TechCrunch in an interview."
+   },
+   {
+    "field": "investors",
+    "value": "Moore Strategic Ventures",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2021/08/23/indias-khatabook-raises-100-million-for-its-bookkeeping-platform-for-merchants/",
+    "published": "2021-08-23",
+    "retrieved": "2026-12-23",
+    "quote": "The startup’s new financing round — a Series C — was led by Tribe Capital and Moore Strategic Ventures and valued the two-and-a-half-year-old Bangalore-headquartered startup at “close to $600 million,” its co-founder and chief executive Ravish Naresh told TechCrunch in an interview."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Bookkeeping and online payments for merchants",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2021/08/23/indias-khatabook-raises-100-million-for-its-bookkeeping-platform-for-merchants/",
+    "published": "2021-08-23",
+    "retrieved": "2026-12-23",
+    "quote": "Khatabook, a startup that is helping merchants in India digitize their bookkeeping and accept online payments, said on Tuesday it has raised $100 million in a new financing round as it prepares to launch financial services."
+   },
+   {
+    "field": "team_size",
+    "value": "Over 200 people",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2021/08/23/indias-khatabook-raises-100-million-for-its-bookkeeping-platform-for-merchants/",
+    "published": "2021-08-23",
+    "retrieved": "2026-12-23",
+    "quote": "The startup, which employs over 200 people, said it has amassed over 10 million monthly active users who are spread across nearly every zip code in the country."
+   },
+   {
+    "field": "customers",
+    "value": "Over 10 million monthly active users",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2021/08/23/indias-khatabook-raises-100-million-for-its-bookkeeping-platform-for-merchants/",
+    "published": "2021-08-23",
+    "retrieved": "2026-12-23",
+    "quote": "The startup, which employs over 200 people, said it has amassed over 10 million monthly active users who are spread across nearly every zip code in the country."
+   }
+  ],
+  "freshworks": [
+   {
+    "field": "founders",
+    "value": "Shan Krishnasamy",
+    "source_name": "Freshworks",
+    "source_url": "https://www.freshworks.com/theworks/company-news/freshworks-golden-birthday-13/",
+    "published": "2023-10-13",
+    "retrieved": "2026-12-23",
+    "quote": "He recruited Shan Krishnasamy, a colleague at the time, to join his mission as co-founder and CTO and launched Freshdesk on October 13, 2010, from a rented meeting room in Chennai, India."
+   },
+   {
+    "field": "founded",
+    "value": "2010",
+    "source_name": "Freshworks",
+    "source_url": "https://www.freshworks.com/theworks/company-news/freshworks-golden-birthday-13/",
+    "published": "2023-10-13",
+    "retrieved": "2026-12-23",
+    "quote": "He recruited Shan Krishnasamy, a colleague at the time, to join his mission as co-founder and CTO and launched Freshdesk on October 13, 2010, from a rented meeting room in Chennai, India."
+   },
+   {
+    "field": "founders",
+    "value": "Girish Mathrubootham",
+    "source_name": "Freshworks",
+    "source_url": "https://www.freshworks.com/theworks/company-news/the-freshdesk-story/",
+    "published": "2024-02-20",
+    "retrieved": "2026-12-23",
+    "quote": "My name is Girish Mathrubootham and I am the Founder and CEO of Freshworks (previously known as Freshdesk)."
+   },
+   {
+    "field": "listed",
+    "value": "listed on Nasdaq",
+    "source_name": "Freshworks",
+    "source_url": "https://www.freshworks.com/theworks/company-news/freshworks-golden-birthday-13/",
+    "published": "2023-10-13",
+    "retrieved": "2026-12-23",
+    "quote": "The answer arrived on September 22, 2021, when Freshworks debuted on Nasdaq, the first Indian SaaS company to list on the exchange."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Products for customer service, IT, sales and marketing teams",
+    "source_name": "Freshworks",
+    "source_url": "https://www.freshworks.com/theworks/company-news/freshworks-golden-birthday-13/",
+    "published": "2023-10-13",
+    "retrieved": "2026-12-23",
+    "quote": "Today, we have multiple products serving customer service, IT, sales, marketing, and other business teams."
+   },
+   {
+    "field": "team_size",
+    "value": "5,000+ employees",
+    "source_name": "Freshworks",
+    "source_url": "https://www.freshworks.com/theworks/company-news/freshworks-golden-birthday-13/",
+    "published": "2023-10-13",
+    "retrieved": "2026-12-23",
+    "quote": "Freshworks kudumba grows to 5,000+ employees"
+   }
   ]
  }
 }
