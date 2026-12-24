@@ -133,18 +133,16 @@ section.quiet { background: transparent; box-shadow: none; border-style: dashed;
 
 /* Facts */
 .claims { display: grid; gap: 8px; }
-.claim { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
-.claim > .label { margin-top: 3px; }
+/* Block layout: the label sits inline before the value, and anything else in the row
+   (a note, a source, a nested list) flows underneath. Robust to any children. */
+.claim { display: block; padding: 10px 12px 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.claim > .label { margin: 0 8px 0 0; vertical-align: 1px; }
 .claim .value { min-width: 0; }
-.claim details { grid-column: 2; font-size: 13px; color: var(--faint); }
+.claim > div, .claim > details, .claim > .src { margin-top: 4px; }
+.claim details { font-size: 13px; color: var(--faint); }
 .claim details[open] { color: var(--muted); }
 .claim details a { word-break: break-all; }
 .claim.stale { opacity: 0.6; }
-@media (max-width: 560px) {
-  .claims:not(.chips) .claim { display: block; }
-  .claims:not(.chips) .claim > .label { margin: 0 6px 0 0; vertical-align: 1px; }
-  .claim details { margin-top: 4px; }
-}
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips .claim { display: inline-flex; padding: 6px 10px; gap: 8px; align-items: center; border-radius: 999px; }
 .chips .claim > .label { margin: 0; }
@@ -301,3 +299,213 @@ select.sort { font: inherit; font-size: 14px; color: var(--fg); background: var(
 .glance-value { min-width: 0; }
 .glance dd .label { flex: none; font-size: 11px; padding: 3px 7px 3px 6px; }
 .people { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* ---- Round 2 polish ---- */
+
+/* Avatars get one of six tints, picked from the name, so long lists aren't a wall of blue. */
+.avatar.t1 { color: #0f7a55; background: #e3f5ec; }
+.avatar.t2 { color: #9a5700; background: #fdf1dc; }
+.avatar.t3 { color: #8a2fb8; background: #f4e8fb; }
+.avatar.t4 { color: #b4324a; background: #fde8ec; }
+.avatar.t5 { color: #0a6f86; background: #e1f4f8; }
+@media (prefers-color-scheme: dark) {
+  .avatar.t1 { color: #5fd3a2; background: #12302a; }
+  .avatar.t2 { color: #f0b45c; background: #3a2a12; }
+  .avatar.t3 { color: #d3a0f0; background: #2e1d3a; }
+  .avatar.t4 { color: #f39aab; background: #3a1c24; }
+  .avatar.t5 { color: #7fd3e6; background: #12303a; }
+}
+
+/* Home hero */
+.hero { padding: 28px 0 8px; }
+.hero h1 { margin-top: 0; }
+.stats { gap: 12px; }
+.stat { flex: 1 1 140px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.stat strong { font-size: 22px; line-height: 1.2; }
+.company { align-items: flex-start; }
+.company > span:last-child { min-width: 0; }
+.company .name { overflow-wrap: anywhere; }
+.tagline { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tag-chip { font-size: 12px; line-height: 1.5; padding: 0 7px; border-radius: 999px; background: var(--unavailable-soft); color: var(--muted); }
+.tag-chip.hiring { background: var(--verified-soft); color: var(--verified); font-weight: 600; }
+.filters-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.clear { font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; padding: 4px; cursor: pointer; }
+@media (max-width: 560px) {
+  .toolbar { gap: 8px; }
+  .filters-row { width: 100%; }
+  .filters-row select.sort { flex: 1 1 0; min-width: 0; }
+  .companies { grid-template-columns: 1fr; gap: 8px; }
+  .company { padding: 12px; }
+  .stat { padding: 10px 12px; }
+  .stat strong { font-size: 19px; }
+}
+
+/* Brief header */
+.brief-head { align-items: flex-start; }
+.brief-head > div { flex: 1; min-width: 0; }
+.brief-head h1 { overflow-wrap: anywhere; }
+.brief-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px !important; color: var(--muted); }
+.brief-sub .button { font-size: 14px; padding: 8px 12px; }
+.intel { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 12px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; }
+.intel .meter { flex: 0 0 120px; height: 6px; border-radius: 999px; background: var(--unavailable-soft); overflow: hidden; }
+.intel .meter span { display: block; height: 100%; background: var(--verified); border-radius: inherit; }
+.intel .meter.pending span { background: var(--faint); }
+.intel p { margin: 0; flex: 1 1 260px; }
+@media (max-width: 560px) { .intel .meter { flex-basis: 100%; } }
+
+/* At a glance: two columns on wider screens */
+@media (min-width: 720px) {
+  .glance dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .glance-row:nth-child(2) { border-top: 0; padding-top: 0; }
+}
+
+/* Directory rows: careers link as a small pill */
+.dir-jobs:not(.none) { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.dir-jobs:not(.none):hover { border-color: var(--accent); text-decoration: none; }
+.directory li:hover { background: color-mix(in srgb, var(--accent-soft) 35%, transparent); }
+/* Search gets its own row; the filters sit underneath. */
+.toolbar .search { flex-basis: 100%; }
+
+/* =====================================================================
+   Redesign: calmer palette, one type scale, wider pages for briefs and
+   the startup list, quiet trust labels, and a key-facts side panel.
+   ===================================================================== */
+:root {
+  --fg: #101828; --muted: #475467; --faint: #8a93a3; --line: #e4e7ec; --bg: #f9fafb; --card: #ffffff;
+  --accent: #1f4fd1; --accent-soft: #eef3ff;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #eceef2; --muted: #a6adbb; --faint: #7d8594; --line: #262a31; --bg: #0f1114; --card: #16191d; --accent: #8aa9ff; --accent-soft: #1b2338; }
+}
+body { font-size: 16px; line-height: 1.6; }
+header.site .wrap, footer.site .wrap { max-width: 1120px; }
+header.site .wrap { height: 60px; gap: 20px; }
+.brand { font-size: 17px; }
+.nav { gap: 4px; }
+.nav a { padding: 6px 10px; border-radius: 8px; font-weight: 500; }
+.nav a:hover { background: var(--accent-soft); color: var(--accent); }
+.tag { display: none; }
+
+/* Breakout for wide pages, centred on the viewport. */
+.wide { width: min(1120px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+
+h1 { font-size: clamp(28px, 4.2vw, 40px); font-weight: 750; letter-spacing: -0.025em; line-height: 1.12; }
+h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 12px; font-weight: 650; letter-spacing: 0.06em; color: var(--faint); margin: 24px 0 8px; }
+.lead { font-size: 17px; line-height: 1.65; max-width: 68ch; }
+
+/* Quiet trust labels: coloured text and a dot, no filled pill. */
+.label { background: transparent !important; padding: 0; font-size: 12px; font-weight: 600; gap: 6px; vertical-align: 1px; }
+.label::before { width: 7px; height: 7px; }
+.label-unavailable::before { width: 6px; height: 6px; }
+.legend summary { gap: 12px; }
+
+/* Sections: flat cards with more air. */
+article > section, .section, .brief-main > section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 24px 28px; margin-top: 16px; }
+.brief-main > section:first-child, .brief-main > .warn:first-child + section { margin-top: 0; }
+section.quiet { background: transparent; box-shadow: none; border-style: dashed; }
+@media (max-width: 560px) { article > section, .section, .brief-main > section { padding: 18px 16px; } }
+
+/* Facts: a clean list with dividers instead of boxes inside boxes. */
+.claims { gap: 0; }
+.claim { border: 0; border-radius: 0; padding: 10px 0; border-top: 1px solid var(--line); }
+.claims > .claim:first-child { border-top: 0; padding-top: 2px; }
+.claim > .label { display: inline-flex; min-width: 92px; }
+.claim > div, .claim > details, .claim > .src { margin-left: 100px; }
+.claims.nested { margin-left: 100px; }
+.chips .claim { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.chips .claim > .label { min-width: 0; }
+@media (max-width: 560px) {
+  .claim > .label { min-width: 0; display: flex; margin-bottom: 2px; }
+  .claim > div, .claim > details, .claim > .src, .claims.nested { margin-left: 0; }
+}
+/* "Not found" rows are information too, but they shouldn't shout. */
+.claim:has(> .label-unavailable), section p:has(> .label-unavailable:first-child) { color: var(--faint); font-size: 14px; }
+section p:has(> .label-unavailable:first-child) { margin: 4px 0 0; }
+
+/* News and roles */
+.news li { padding: 12px 0; }
+.news a { font-weight: 550; line-height: 1.45; }
+.jobs li { padding: 14px 0; }
+
+/* Brief layout: main column and a key-facts side panel. */
+.brief { padding-bottom: 8px; }
+.brief-head { margin: 16px 0 10px; }
+.brief-head h1 { font-size: clamp(28px, 4vw, 38px); }
+.brief-sub .button { background: var(--card); color: var(--accent); border-color: var(--line); }
+.brief-sub .button:hover { border-color: var(--accent); }
+.facts-row { margin-bottom: 20px; }
+.brief-layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.brief-side { display: grid; gap: 16px; align-content: start; }
+@media (min-width: 980px) {
+  .brief-layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 24px; }
+  .brief-side { grid-column: 2; grid-row: 1; position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow: auto; scrollbar-width: thin; }
+  .brief-main { grid-column: 1; grid-row: 1; }
+}
+.brief-side > * { margin: 0 !important; }
+.brief-side .intel { flex-direction: column; align-items: stretch; gap: 8px; padding: 14px 16px; font-size: 13px; }
+.brief-side .intel .meter { flex: none; width: 100%; }
+.brief-side .glance { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
+.brief-side .glance h2 { font-size: 15px; margin-bottom: 10px; }
+.brief-side .glance dl { display: block; }
+.brief-side .glance-row { padding: 9px 0; border-top: 1px solid var(--line) !important; }
+.brief-side .glance-row:first-child { border-top: 0 !important; padding-top: 0; }
+.brief-side .glance dt { font-size: 11px; color: var(--faint); }
+.brief-side .glance dd { font-size: 14px; }
+.brief-side .glance > p { font-size: 12px; line-height: 1.5; margin: 8px 0 0; }
+.brief-side .toc { position: static; display: none; flex-direction: column; gap: 2px; margin: 0; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: none; }
+.brief-side .toc a { border: 0; background: none; padding: 6px 8px; border-radius: 8px; }
+.brief-side .toc a:hover { background: var(--accent-soft); color: var(--accent); }
+.toc-title { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); padding: 2px 8px 4px; }
+@media (min-width: 980px) { .brief-side .toc { display: flex; } }
+.side-legend .legend { margin: 0; font-size: 13px; }
+.side-legend .legend summary { gap: 8px 12px; }
+
+/* Home: startups as a scannable table. */
+.hero { padding: 36px 0 4px; }
+.home .stats { margin-top: 20px; }
+.ctable { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.ctable-head, .ctable-row { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1.1fr) 96px; gap: 16px; align-items: center; padding: 10px 18px; }
+.ctable-head { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); background: var(--bg); border-bottom: 1px solid var(--line); }
+.ctable-row { color: var(--fg); border-top: 1px solid var(--line); font-size: 14px; }
+.ctable-head + .ctable-row { border-top: 0; }
+.ctable-row:hover { background: var(--accent-soft); text-decoration: none; }
+.ctable-row:hover .name { color: var(--accent); }
+.ctable .num { text-align: right; }
+.c-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.c-text { display: flex; flex-direction: column; min-width: 0; }
+.c-text .name { font-weight: 650; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-text .site { font-size: 12.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-meta { display: none; font-size: 12.5px; color: var(--muted); }
+.c-city { color: var(--muted); }
+.avatar.sm { width: 34px; height: 34px; font-size: 13px; border-radius: 9px; }
+.faint { color: var(--faint); }
+@media (max-width: 720px) {
+  .ctable-head { display: none; }
+  .ctable-row { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 14px; gap: 10px; }
+  .c-city, .c-sector { display: none; }
+  .c-meta { display: block; }
+  .c-text .site { display: none; }
+}
+.dir-count { display: flex; align-items: center; gap: 8px; }
+.brief-side .intel p { flex: none; }
+@media (min-width: 980px) { .brief-side { position: static; max-height: none; overflow: visible; } }
+/* Hanging labels: the value wraps in its own column, not under the label. */
+.claims:not(.chips) > .claim { position: relative; padding-left: 100px; }
+.claims:not(.chips) > .claim > .label { position: absolute; left: 0; top: 13px; min-width: 0; }
+.claims:not(.chips) > .claim:first-child > .label { top: 5px; }
+.claims:not(.chips) > .claim > div, .claims:not(.chips) > .claim > details, .claims:not(.chips) > .claim > .src, .claims.nested { margin-left: 0; }
+/* In chips, the label shrinks to its coloured dot (the word stays in the tooltip). */
+.chips .claim > .label { font-size: 0; gap: 0; }
+@media (max-width: 560px) {
+  .claims:not(.chips) > .claim { padding-left: 0; }
+  .claims:not(.chips) > .claim > .label { position: static; display: flex; margin-bottom: 2px; }
+}
+
+/* Small screens: keep the nav inside the viewport */
+@media (max-width: 640px) {
+  header.site .wrap { gap: 8px; }
+  .nav { gap: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav a { padding: 6px 7px; }
+}

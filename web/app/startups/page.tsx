@@ -15,7 +15,7 @@ export default async function Startups() {
   const finished = await finishedSlugs().catch(() => null);
   const items = finished ? tracked.filter((x) => finished.has(x.l)) : tracked;
   return (
-    <>
+    <div className="wide">
       <h1>Startups by city and sector</h1>
       <p className="lead">
         {finished
@@ -25,6 +25,6 @@ export default async function Startups() {
         directory, investor portfolios and public knowledge, and checked against the company&apos;s own site.
       </p>
       <Directory items={items} />
-    </>
+    </div>
   );
 }
