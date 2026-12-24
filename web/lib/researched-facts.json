@@ -2436,6 +2436,454 @@
     "retrieved": "2026-12-23",
     "quote": "Freshworks kudumba grows to 5,000+ employees"
    }
+  ],
+  "rapido": [
+   {
+    "field": "funding_round",
+    "value": "$240 Mn · Prosus",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/rapido-raises-240-mn-led-by-prosus-at-3-bn-valuation-11837442",
+    "published": "2026-05-15",
+    "retrieved": "2026-12-24",
+    "quote": "Rapido raises $240 Mn led by Prosus at $3 Bn valuation"
+   },
+   {
+    "field": "investors",
+    "value": "Prosus",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/rapido-raises-240-mn-led-by-prosus-at-3-bn-valuation-11837442",
+    "published": "2026-05-15",
+    "retrieved": "2026-12-24",
+    "quote": "Ride-hailing platform Rapido has raised $240 million in a fresh primary round led by Prosus, with participation from WestBridge Capital, Accel and other investors."
+   },
+   {
+    "field": "investors",
+    "value": "WestBridge Capital",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/rapido-raises-240-mn-led-by-prosus-at-3-bn-valuation-11837442",
+    "published": "2026-05-15",
+    "retrieved": "2026-12-24",
+    "quote": "Ride-hailing platform Rapido has raised $240 million in a fresh primary round led by Prosus, with participation from WestBridge Capital, Accel and other investors."
+   },
+   {
+    "field": "investors",
+    "value": "Accel",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/rapido-raises-240-mn-led-by-prosus-at-3-bn-valuation-11837442",
+    "published": "2026-05-15",
+    "retrieved": "2026-12-24",
+    "quote": "Ride-hailing platform Rapido has raised $240 million in a fresh primary round led by Prosus, with participation from WestBridge Capital, Accel and other investors."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Bike taxis, auto rides and cab services in more than 400 cities",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/rapido-raises-240-mn-led-by-prosus-at-3-bn-valuation-11837442",
+    "published": "2026-05-15",
+    "retrieved": "2026-12-24",
+    "quote": "Founded in 2015, Rapido operates in more than 400 cities and has emerged as one of the country’s largest mobility platforms across bike taxis, auto rides, and cab services."
+   },
+   {
+    "field": "founded",
+    "value": "2015",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/rapido-raises-240-mn-led-by-prosus-at-3-bn-valuation-11837442",
+    "published": "2026-05-15",
+    "retrieved": "2026-12-24",
+    "quote": "Founded in 2015, Rapido operates in more than 400 cities and has emerged as one of the country’s largest mobility platforms across bike taxis, auto rides, and cab services."
+   }
+  ],
+  "udaan": [
+   {
+    "field": "funding_round",
+    "value": "$160 million",
+    "source_name": "The Next Web",
+    "source_url": "https://thenextweb.com/news/udaan-160-million-funding-india-ipo",
+    "published": "2026-07-14",
+    "retrieved": "2026-12-24",
+    "quote": "India’s Udaan secures $160 million in new funding as it races to fix its balance sheet before an IPO"
+   },
+   {
+    "field": "investors",
+    "value": "Lightspeed Venture Partners",
+    "source_name": "The Next Web",
+    "source_url": "https://thenextweb.com/news/udaan-160-million-funding-india-ipo",
+    "published": "2026-07-14",
+    "retrieved": "2026-12-24",
+    "quote": "Lightspeed Venture Partners and M&G Investments are participating in the round."
+   },
+   {
+    "field": "investors",
+    "value": "M&G Investments",
+    "source_name": "The Next Web",
+    "source_url": "https://thenextweb.com/news/udaan-160-million-funding-india-ipo",
+    "published": "2026-07-14",
+    "retrieved": "2026-12-24",
+    "quote": "Lightspeed Venture Partners and M&G Investments are participating in the round."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Marketplace connecting manufacturers and wholesalers with small retailers",
+    "source_name": "The Next Web",
+    "source_url": "https://thenextweb.com/news/udaan-160-million-funding-india-ipo",
+    "published": "2026-07-14",
+    "retrieved": "2026-12-24",
+    "quote": "Udaan was founded in 2016 by three former Flipkart engineers and has built a marketplace connecting manufacturers and wholesalers with more than three million small retailers across India."
+   },
+   {
+    "field": "customers",
+    "value": "More than three million small retailers across India",
+    "source_name": "The Next Web",
+    "source_url": "https://thenextweb.com/news/udaan-160-million-funding-india-ipo",
+    "published": "2026-07-14",
+    "retrieved": "2026-12-24",
+    "quote": "Udaan was founded in 2016 by three former Flipkart engineers and has built a marketplace connecting manufacturers and wholesalers with more than three million small retailers across India."
+   }
+  ],
+  "smallcase": [
+   {
+    "field": "funding_round",
+    "value": "Series D $50 Mn · Elev8",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/smallcase-raises-50-mn-in-series-d-led-by-elev8-8898948",
+    "published": "2025-03-28",
+    "retrieved": "2026-12-24",
+    "quote": "Smallcase raises $50 Mn in Series D led by Elev8"
+   },
+   {
+    "field": "investors",
+    "value": "Elev8 Venture Partners",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/smallcase-raises-50-mn-in-series-d-led-by-elev8-8898948",
+    "published": "2025-03-28",
+    "retrieved": "2026-12-24",
+    "quote": "Wealthtech startup Smallcase has raised $50 million in its Series D round led by Elev8 Venture Partners, a $200 million growth-stage fund focused on high-potential Indian startups. The round also saw participation from State Street Global Advisors, Niveshaay AIF, Faering Capital, and Arkam Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "State Street Global Advisors",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/smallcase-raises-50-mn-in-series-d-led-by-elev8-8898948",
+    "published": "2025-03-28",
+    "retrieved": "2026-12-24",
+    "quote": "Wealthtech startup Smallcase has raised $50 million in its Series D round led by Elev8 Venture Partners, a $200 million growth-stage fund focused on high-potential Indian startups. The round also saw participation from State Street Global Advisors, Niveshaay AIF, Faering Capital, and Arkam Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "Faering Capital",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/smallcase-raises-50-mn-in-series-d-led-by-elev8-8898948",
+    "published": "2025-03-28",
+    "retrieved": "2026-12-24",
+    "quote": "Wealthtech startup Smallcase has raised $50 million in its Series D round led by Elev8 Venture Partners, a $200 million growth-stage fund focused on high-potential Indian startups. The round also saw participation from State Street Global Advisors, Niveshaay AIF, Faering Capital, and Arkam Ventures."
+   },
+   {
+    "field": "investors",
+    "value": "Arkam Ventures",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/smallcase-raises-50-mn-in-series-d-led-by-elev8-8898948",
+    "published": "2025-03-28",
+    "retrieved": "2026-12-24",
+    "quote": "Wealthtech startup Smallcase has raised $50 million in its Series D round led by Elev8 Venture Partners, a $200 million growth-stage fund focused on high-potential Indian startups. The round also saw participation from State Street Global Advisors, Niveshaay AIF, Faering Capital, and Arkam Ventures."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Model portfolio platform for investors; technology for financial institutions",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/smallcase-raises-50-mn-in-series-d-led-by-elev8-8898948",
+    "published": "2025-03-28",
+    "retrieved": "2026-12-24",
+    "quote": "Launched in 2016, Smallcase offers a model portfolio platform that has served over 10 million investors. It also provides technology solutions to more than 250 financial institutions, including research firms, advisors, wealth managers, and brokerages."
+   },
+   {
+    "field": "customers",
+    "value": "Over 10 million investors and more than 250 financial institutions",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/smallcase-raises-50-mn-in-series-d-led-by-elev8-8898948",
+    "published": "2025-03-28",
+    "retrieved": "2026-12-24",
+    "quote": "Launched in 2016, Smallcase offers a model portfolio platform that has served over 10 million investors. It also provides technology solutions to more than 250 financial institutions, including research firms, advisors, wealth managers, and brokerages."
+   },
+   {
+    "field": "investors",
+    "value": "Peak XV",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/smallcase-raises-50-mn-in-series-d-led-by-elev8-8898948",
+    "published": "2025-03-28",
+    "retrieved": "2026-12-24",
+    "quote": "According to the startup data intelligence platform TheKredible, Peak XV is the largest external stakeholder, followed by Faering Capital and Blume Ventures."
+   }
+  ],
+  "phonepe": [
+   {
+    "field": "what_it_sells",
+    "value": "UPI payments; India's largest UPI player",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/markets/ipo/phonepe-gets-sebi-approval-for-ipo-listing-drhp-size-126012000783_1.html",
+    "published": "2026-01-20",
+    "retrieved": "2026-12-24",
+    "quote": "Founded in 2015, PhonePe is India’s largest player on the Unified Payments Interface (UPI), commanding over 45 per cent market share by transaction volume as of December 2025."
+   },
+   {
+    "field": "customers",
+    "value": "Over 600 million registered users and close to 50 million merchants",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/markets/ipo/phonepe-gets-sebi-approval-for-ipo-listing-drhp-size-126012000783_1.html",
+    "published": "2026-01-20",
+    "retrieved": "2026-12-24",
+    "quote": "The platform has over 600 million registered users and serves close to 50 million merchants, reported Reuters."
+   },
+   {
+    "field": "investors",
+    "value": "Walmart",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/markets/ipo/phonepe-gets-sebi-approval-for-ipo-listing-drhp-size-126012000783_1.html",
+    "published": "2026-01-20",
+    "retrieved": "2026-12-24",
+    "quote": "Walmart-backed payments major PhonePe gets Sebi approval for IPO"
+   }
+  ],
+  "swiggy": [
+   {
+    "field": "funding_round",
+    "value": "INR 10,000 crore QIP",
+    "source_name": "Swiggy",
+    "source_url": "https://www.swiggy.com/corporate/press-release/swiggy-successfully-completes-inr-10000-crore-qualified-institutions-placement/",
+    "published": "2025-12-13",
+    "retrieved": "2026-12-24",
+    "quote": "Swiggy Limited (“Swiggy” or the “Company”) (BSE code: 544285, NSE: SWIGGY) has completed its Qualified Institutions Placement (QIP) of equity shares, raising INR 10,000 crore."
+   },
+   {
+    "field": "listed",
+    "value": "listed on NSE and BSE",
+    "source_name": "Swiggy",
+    "source_url": "https://www.swiggy.com/corporate/press-release/swiggy-successfully-completes-inr-10000-crore-qualified-institutions-placement/",
+    "published": "2025-12-13",
+    "retrieved": "2026-12-24",
+    "quote": "Swiggy Limited (“Swiggy” or the “Company”) (BSE code: 544285, NSE: SWIGGY) has completed its Qualified Institutions Placement (QIP) of equity shares, raising INR 10,000 crore."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Food delivery (Swiggy Food) and quick commerce (Instamart)",
+    "source_name": "Swiggy",
+    "source_url": "https://www.swiggy.com/corporate/press-release/swiggy-successfully-completes-inr-10000-crore-qualified-institutions-placement/",
+    "published": "2025-12-13",
+    "retrieved": "2026-12-24",
+    "quote": "With an extensive footprint in food delivery, Swiggy Food collaborates with over 2.6 lakh restaurants across 700+ cities. Instamart, its quick commerce platform operating in 128 cities, delivers groceries and other essentials across 20+ categories with an average delivery time of approximately 13 minutes for the month of September 2025."
+   },
+   {
+    "field": "customers",
+    "value": "Over 2.6 lakh partner restaurants across 700+ cities",
+    "source_name": "Swiggy",
+    "source_url": "https://www.swiggy.com/corporate/press-release/swiggy-successfully-completes-inr-10000-crore-qualified-institutions-placement/",
+    "published": "2025-12-13",
+    "retrieved": "2026-12-24",
+    "quote": "With an extensive footprint in food delivery, Swiggy Food collaborates with over 2.6 lakh restaurants across 700+ cities. Instamart, its quick commerce platform operating in 128 cities, delivers groceries and other essentials across 20+ categories with an average delivery time of approximately 13 minutes for the month of September 2025."
+   }
+  ],
+  "zerodha": [
+   {
+    "field": "what_it_sells",
+    "value": "Broker; India’s largest broker by total AUM",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/zerodha-reports-rs-4283-cr-profit-in-fy26-revenue-remains-flat-12440247",
+    "published": "2026-08-26",
+    "retrieved": "2026-12-24",
+    "quote": "According to Kamath, Zerodha is now India’s largest broker by total AUM."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "MTF (margin trading) lending, started December 2024",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/zerodha-reports-rs-4283-cr-profit-in-fy26-revenue-remains-flat-12440247",
+    "published": "2026-08-26",
+    "retrieved": "2026-12-24",
+    "quote": "MTF, which Zerodha started in December 2024, now contributes around 10% of its revenue."
+   }
+  ],
+  "postman": [
+   {
+    "field": "funding_round",
+    "value": "Series D $225 Million",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "Postman Closes $225 Million Series D Round at a $5.6 Billion Valuation to Power the API-First World"
+   },
+   {
+    "field": "investors",
+    "value": "Insight Partners",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "The round was led by existing investor, New York-based global private equity and venture capital firm Insight Partners, and joined by new investors Coatue, Battery Ventures, and BOND, along with existing investors CRV and Nexus Venture Partners."
+   },
+   {
+    "field": "investors",
+    "value": "Coatue",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "The round was led by existing investor, New York-based global private equity and venture capital firm Insight Partners, and joined by new investors Coatue, Battery Ventures, and BOND, along with existing investors CRV and Nexus Venture Partners."
+   },
+   {
+    "field": "investors",
+    "value": "Battery Ventures",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "The round was led by existing investor, New York-based global private equity and venture capital firm Insight Partners, and joined by new investors Coatue, Battery Ventures, and BOND, along with existing investors CRV and Nexus Venture Partners."
+   },
+   {
+    "field": "investors",
+    "value": "BOND",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "The round was led by existing investor, New York-based global private equity and venture capital firm Insight Partners, and joined by new investors Coatue, Battery Ventures, and BOND, along with existing investors CRV and Nexus Venture Partners."
+   },
+   {
+    "field": "investors",
+    "value": "CRV",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "The round was led by existing investor, New York-based global private equity and venture capital firm Insight Partners, and joined by new investors Coatue, Battery Ventures, and BOND, along with existing investors CRV and Nexus Venture Partners."
+   },
+   {
+    "field": "investors",
+    "value": "Nexus Venture Partners",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "The round was led by existing investor, New York-based global private equity and venture capital firm Insight Partners, and joined by new investors Coatue, Battery Ventures, and BOND, along with existing investors CRV and Nexus Venture Partners."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "API platform",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "SAN FRANCISCO--(BUSINESS WIRE)--Postman, the world’s leading API platform, today announced that it has secured $225 million in a Series D round, placing its valuation at $5.6 billion."
+   },
+   {
+    "field": "customers",
+    "value": "More than 17 million users and 500,000 organizations",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "Today, Postman has more than 17 million users and 500,000 organizations on its platform, making it home to the largest API community in the world."
+   },
+   {
+    "field": "named_customers",
+    "value": "Salesforce",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "Postman has added more than 300 employees across 13 countries since the beginning of 2020, more than doubling its headcount, as well as adding thousands of new customers to a customer base that includes 98% of the Fortune 500 and the likes of Salesforce, Stripe, Kroger, Cisco, PayPal, and Microsoft."
+   },
+   {
+    "field": "named_customers",
+    "value": "Stripe",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "Postman has added more than 300 employees across 13 countries since the beginning of 2020, more than doubling its headcount, as well as adding thousands of new customers to a customer base that includes 98% of the Fortune 500 and the likes of Salesforce, Stripe, Kroger, Cisco, PayPal, and Microsoft."
+   },
+   {
+    "field": "named_customers",
+    "value": "Kroger",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "Postman has added more than 300 employees across 13 countries since the beginning of 2020, more than doubling its headcount, as well as adding thousands of new customers to a customer base that includes 98% of the Fortune 500 and the likes of Salesforce, Stripe, Kroger, Cisco, PayPal, and Microsoft."
+   },
+   {
+    "field": "named_customers",
+    "value": "Cisco",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "Postman has added more than 300 employees across 13 countries since the beginning of 2020, more than doubling its headcount, as well as adding thousands of new customers to a customer base that includes 98% of the Fortune 500 and the likes of Salesforce, Stripe, Kroger, Cisco, PayPal, and Microsoft."
+   },
+   {
+    "field": "named_customers",
+    "value": "PayPal",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "Postman has added more than 300 employees across 13 countries since the beginning of 2020, more than doubling its headcount, as well as adding thousands of new customers to a customer base that includes 98% of the Fortune 500 and the likes of Salesforce, Stripe, Kroger, Cisco, PayPal, and Microsoft."
+   },
+   {
+    "field": "named_customers",
+    "value": "Microsoft",
+    "source_name": "Insight Partners",
+    "source_url": "https://www.insightpartners.com/ideas/postman-closes-225-million-series-d-round-at-a-5-6-billion-valuation-to-power-the-api-first-world/",
+    "published": "2021-08-18",
+    "retrieved": "2026-12-24",
+    "quote": "Postman has added more than 300 employees across 13 countries since the beginning of 2020, more than doubling its headcount, as well as adding thousands of new customers to a customer base that includes 98% of the Fortune 500 and the likes of Salesforce, Stripe, Kroger, Cisco, PayPal, and Microsoft."
+   }
+  ],
+  "setu": [
+   {
+    "field": "status",
+    "value": "acquired by Pine Labs",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/06/pine-labs-acquire-api-infrastructure-startup-setu/",
+    "published": "2022-06-23",
+    "retrieved": "2026-12-24",
+    "quote": "Pine Labs acquires API infrastructure startup Setu"
+   },
+   {
+    "field": "what_it_sells",
+    "value": "APIs for payments, data, investments and lending",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/06/pine-labs-acquire-api-infrastructure-startup-setu/",
+    "published": "2022-06-23",
+    "retrieved": "2026-12-24",
+    "quote": "Fintech infrastructure company Setu has expanded its offerings and now covers payments, data, investments and lending through its automated programming interface (APIs)."
+   },
+   {
+    "field": "funding_round",
+    "value": "Series A $15 million · Falcon Edge, Lightspeed",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/06/pine-labs-acquire-api-infrastructure-startup-setu/",
+    "published": "2022-06-23",
+    "retrieved": "2026-12-24",
+    "quote": "Setu had raised around $18.5 million including a $15 million Series A round led by Falcon Edge and Lightspeed in April 2020."
+   },
+   {
+    "field": "investors",
+    "value": "Falcon Edge",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/06/pine-labs-acquire-api-infrastructure-startup-setu/",
+    "published": "2022-06-23",
+    "retrieved": "2026-12-24",
+    "quote": "Setu had raised around $18.5 million including a $15 million Series A round led by Falcon Edge and Lightspeed in April 2020."
+   },
+   {
+    "field": "investors",
+    "value": "Lightspeed",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2022/06/pine-labs-acquire-api-infrastructure-startup-setu/",
+    "published": "2022-06-23",
+    "retrieved": "2026-12-24",
+    "quote": "Setu had raised around $18.5 million including a $15 million Series A round led by Falcon Edge and Lightspeed in April 2020."
+   }
   ]
  }
 }
