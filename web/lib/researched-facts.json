@@ -3665,6 +3665,634 @@
     "retrieved": "2026-12-24",
     "quote": "The startup, which has partnerships with over a dozen top banks in India, is used by more than 2.3 million businesses, it said."
    }
+  ],
+  "country-delight": [
+   {
+    "field": "funding_round",
+    "value": "$25 Mn · Temasek",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/country-delight-raises-25-mn-from-temasek-12910649",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-30",
+    "quote": "Country Delight raises $25 Mn from Temasek"
+   },
+   {
+    "field": "investors",
+    "value": "Temasek",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/country-delight-raises-25-mn-from-temasek-12910649",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-30",
+    "quote": "Temasek is an existing investor in Country Delight and has participated in multiple funding rounds."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Direct-to-home dairy and daily kitchen essentials",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/country-delight-raises-25-mn-from-temasek-12910649",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-30",
+    "quote": "Country Delight, a direct-to-home (D2H) platform for dairy and daily kitchen essentials, has raised $25 million from Singapore-based investment firm Temasek."
+   },
+   {
+    "field": "founded",
+    "value": "2013",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/country-delight-raises-25-mn-from-temasek-12910649",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2013, Country Delight is expanding beyond its core milk business into a wider portfolio of protein-rich dairy products."
+   },
+   {
+    "field": "team_size",
+    "value": "Over 2,500 employees",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/news/country-delight-raises-25-mn-from-temasek-12910649",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-30",
+    "quote": "The company claims to have over 2,500 employees and a distribution network of more than 10,000 partners across India."
+   }
+  ],
+  "cashfree-payments": [
+   {
+    "field": "funding_round",
+    "value": "USD 53 Mn · KRAFTON, Apis Growth Fund II",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/cashfree-payments-secures-usd-53-mn-funding-led-by-krafton/486607",
+    "published": "2025-02-05",
+    "retrieved": "2026-12-30",
+    "quote": "Cashfree Payments Secures USD 53 Mn Funding Led by KRAFTON and Apis Growth Fund II"
+   },
+   {
+    "field": "investors",
+    "value": "KRAFTON",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/cashfree-payments-secures-usd-53-mn-funding-led-by-krafton/486607",
+    "published": "2025-02-05",
+    "retrieved": "2026-12-30",
+    "quote": "Cashfree Payments Secures USD 53 Mn Funding Led by KRAFTON and Apis Growth Fund II"
+   },
+   {
+    "field": "investors",
+    "value": "Apis Growth Fund II",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/cashfree-payments-secures-usd-53-mn-funding-led-by-krafton/486607",
+    "published": "2025-02-05",
+    "retrieved": "2026-12-30",
+    "quote": "Cashfree Payments Secures USD 53 Mn Funding Led by KRAFTON and Apis Growth Fund II"
+   },
+   {
+    "field": "founded",
+    "value": "2015",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/cashfree-payments-secures-usd-53-mn-funding-led-by-krafton/486607",
+    "published": "2025-02-05",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2015, Cashfree Payments supports more than 100 payment methods, enabling businesses to collect payments, make payouts, and handle cross-border transactions."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Payment collection, payouts and cross-border payments for businesses",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/cashfree-payments-secures-usd-53-mn-funding-led-by-krafton/486607",
+    "published": "2025-02-05",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2015, Cashfree Payments supports more than 100 payment methods, enabling businesses to collect payments, make payouts, and handle cross-border transactions."
+   },
+   {
+    "field": "named_customers",
+    "value": "Swiggy",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/cashfree-payments-secures-usd-53-mn-funding-led-by-krafton/486607",
+    "published": "2025-02-05",
+    "retrieved": "2026-12-30",
+    "quote": "Trusted by leading Indian brands like Swiggy, redBus, and Zepto, Cashfree is also expanding into the UAE and Middle East, seeing immense potential for its payment solutions."
+   },
+   {
+    "field": "named_customers",
+    "value": "redBus",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/cashfree-payments-secures-usd-53-mn-funding-led-by-krafton/486607",
+    "published": "2025-02-05",
+    "retrieved": "2026-12-30",
+    "quote": "Trusted by leading Indian brands like Swiggy, redBus, and Zepto, Cashfree is also expanding into the UAE and Middle East, seeing immense potential for its payment solutions."
+   },
+   {
+    "field": "named_customers",
+    "value": "Zepto",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/cashfree-payments-secures-usd-53-mn-funding-led-by-krafton/486607",
+    "published": "2025-02-05",
+    "retrieved": "2026-12-30",
+    "quote": "Trusted by leading Indian brands like Swiggy, redBus, and Zepto, Cashfree is also expanding into the UAE and Middle East, seeing immense potential for its payment solutions."
+   },
+   {
+    "field": "founders",
+    "value": "Akash Sinha",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/news-and-trends/cashfree-payments-secures-usd-53-mn-funding-led-by-krafton/486607",
+    "published": "2025-02-05",
+    "retrieved": "2026-12-30",
+    "quote": "Akash Sinha, CEO and Co-founder of Cashfree Payments, said, “We are excited to welcome KRAFTON as a strategic partner, alongside continued support from Apis Growth Fund II."
+   }
+  ],
+  "capillary": [
+   {
+    "field": "listed",
+    "value": "listed on NSE",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/markets/news/capillary-technologies-ipo-listing-nse-bse-share-price-gmp-subscription-status-125112100224_1.html",
+    "published": "2025-11-21",
+    "retrieved": "2026-12-30",
+    "quote": "Capillary Technologies IPO listing: Stock makes muted debut at ₹572 on NSE"
+   },
+   {
+    "field": "funding_round",
+    "value": "IPO: ₹877.50 crore",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/markets/news/capillary-technologies-ipo-listing-nse-bse-share-price-gmp-subscription-status-125112100224_1.html",
+    "published": "2025-11-21",
+    "retrieved": "2026-12-30",
+    "quote": "The company targeted to raise ₹877.50 crore, comprising a fresh issue of 6 million equity shares aggregating to ₹345 crore, and an offer for sale (OFS) of 9.2 million shares totalling ₹532.50 crore."
+   },
+   {
+    "field": "founded",
+    "value": "2008",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/markets/news/capillary-technologies-ipo-listing-nse-bse-share-price-gmp-subscription-status-125112100224_1.html",
+    "published": "2025-11-21",
+    "retrieved": "2026-12-30",
+    "quote": "Incorporated in 2008, Bengaluru-based Capillary Technologies is a software product company offering artificial intelligence (AI)-based cloud-native Software-as-a-Service (SaaS) products and solutions primarily to Enterprise Customers."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Loyalty, engagement, analytics and rewards platforms (Loyalty+, Engage+, Insights+, Rewards+)",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/markets/news/capillary-technologies-ipo-listing-nse-bse-share-price-gmp-subscription-status-125112100224_1.html",
+    "published": "2025-11-21",
+    "retrieved": "2026-12-30",
+    "quote": "The company has a diversified product profile, including advanced loyalty management platform (Loyalty+), connected engagement platform (Engage+), predictive analytics platform (Insights+), rewards management platform (Rewards+) and customer data platform."
+   },
+   {
+    "field": "customers",
+    "value": "Enterprise customers",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/markets/news/capillary-technologies-ipo-listing-nse-bse-share-price-gmp-subscription-status-125112100224_1.html",
+    "published": "2025-11-21",
+    "retrieved": "2026-12-30",
+    "quote": "Incorporated in 2008, Bengaluru-based Capillary Technologies is a software product company offering artificial intelligence (AI)-based cloud-native Software-as-a-Service (SaaS) products and solutions primarily to Enterprise Customers."
+   }
+  ],
+  "cure-fit": [
+   {
+    "field": "what_it_sells",
+    "value": "Gyms, digital fitness, sports equipment, apparel and nutrition products",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/07/cultfit-files-draft-ipo-papers-rs-950-crore-fresh-issue",
+    "published": "2026-07-07",
+    "retrieved": "2026-12-30",
+    "quote": "Over the past decade, the company has built an integrated fitness and wellness platform spanning gyms, digital fitness, sports equipment, apparel, and nutrition products."
+   },
+   {
+    "field": "investors",
+    "value": "Temasek",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/07/cultfit-files-draft-ipo-papers-rs-950-crore-fresh-issue",
+    "published": "2026-07-07",
+    "retrieved": "2026-12-30",
+    "quote": "Among the largest selling shareholders are Temasek-backed MacRitchie Investments, Fitness First Luxembourg, IDG Ventures, founder Mukesh Bansal, Tata Digital, Chiratae Ventures, Bruno Raschle, Schroders Private Equity, and Accel."
+   },
+   {
+    "field": "investors",
+    "value": "IDG Ventures",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/07/cultfit-files-draft-ipo-papers-rs-950-crore-fresh-issue",
+    "published": "2026-07-07",
+    "retrieved": "2026-12-30",
+    "quote": "Among the largest selling shareholders are Temasek-backed MacRitchie Investments, Fitness First Luxembourg, IDG Ventures, founder Mukesh Bansal, Tata Digital, Chiratae Ventures, Bruno Raschle, Schroders Private Equity, and Accel."
+   },
+   {
+    "field": "investors",
+    "value": "Tata Digital",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/07/cultfit-files-draft-ipo-papers-rs-950-crore-fresh-issue",
+    "published": "2026-07-07",
+    "retrieved": "2026-12-30",
+    "quote": "Among the largest selling shareholders are Temasek-backed MacRitchie Investments, Fitness First Luxembourg, IDG Ventures, founder Mukesh Bansal, Tata Digital, Chiratae Ventures, Bruno Raschle, Schroders Private Equity, and Accel."
+   },
+   {
+    "field": "investors",
+    "value": "Chiratae Ventures",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/07/cultfit-files-draft-ipo-papers-rs-950-crore-fresh-issue",
+    "published": "2026-07-07",
+    "retrieved": "2026-12-30",
+    "quote": "Among the largest selling shareholders are Temasek-backed MacRitchie Investments, Fitness First Luxembourg, IDG Ventures, founder Mukesh Bansal, Tata Digital, Chiratae Ventures, Bruno Raschle, Schroders Private Equity, and Accel."
+   },
+   {
+    "field": "investors",
+    "value": "Accel",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/07/cultfit-files-draft-ipo-papers-rs-950-crore-fresh-issue",
+    "published": "2026-07-07",
+    "retrieved": "2026-12-30",
+    "quote": "Among the largest selling shareholders are Temasek-backed MacRitchie Investments, Fitness First Luxembourg, IDG Ventures, founder Mukesh Bansal, Tata Digital, Chiratae Ventures, Bruno Raschle, Schroders Private Equity, and Accel."
+   },
+   {
+    "field": "founders",
+    "value": "Mukesh Bansal",
+    "source_name": "YourStory",
+    "source_url": "https://yourstory.com/2026/07/cultfit-files-draft-ipo-papers-rs-950-crore-fresh-issue",
+    "published": "2026-07-07",
+    "retrieved": "2026-12-30",
+    "quote": "Among the largest selling shareholders are Temasek-backed MacRitchie Investments, Fitness First Luxembourg, IDG Ventures, founder Mukesh Bansal, Tata Digital, Chiratae Ventures, Bruno Raschle, Schroders Private Equity, and Accel."
+   }
+  ],
+  "coinswitch": [
+   {
+    "field": "founded",
+    "value": "2017",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "founders",
+    "value": "Ashish Singhal",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "founders",
+    "value": "Vimal Sagar Tiwari",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "founders",
+    "value": "Govind Soni",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Platform offering more than 450 coins",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "customers",
+    "value": "Over 2 crore users",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "investors",
+    "value": "Andreessen Horowitz",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "investors",
+    "value": "Tiger Global",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "investors",
+    "value": "Ribbit Capital",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "investors",
+    "value": "Peak XV Partners",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   },
+   {
+    "field": "investors",
+    "value": "Paradigm",
+    "source_name": "Entrepreneur India",
+    "source_url": "https://india.entrepreneur.com/business-news/coinswitch-turns-profitable-as-fy26-revenue-jumps-150",
+    "published": "2026-10-01",
+    "retrieved": "2026-12-30",
+    "quote": "Founded in 2017 by Ashish Singhal, Vimal Sagar Tiwari and Govind Soni, CoinSwitch serves over 2 crore users and offers more than 450 coins on its platform. The company is backed by investors including Andreessen Horowitz, Tiger Global, Ribbit Capital, Peak XV Partners and Paradigm."
+   }
+  ],
+  "dailyhunt": [
+   {
+    "field": "funding_round",
+    "value": "$805 million (parent VerSe Innovation)",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "At a time when a number of startups are finding it difficult to raise capital, VerSe Innovation, the parent firm of news aggregator app Dailyhunt and short video app Josh, said on Wednesday it has raised $805 million."
+   },
+   {
+    "field": "investors",
+    "value": "CPP Investments",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "The round — a Series J — was led by Canada Pension Plan Investment Board (CPP Investments), its largest investment to date in the region. Ontario Teachers’ Pension Plan Board (Ontario Teachers’), Luxor Capital and Sumeru Ventures as well as existing backers Sofina Group and Baillie Gifford also participated in the round."
+   },
+   {
+    "field": "investors",
+    "value": "Luxor Capital",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "The round — a Series J — was led by Canada Pension Plan Investment Board (CPP Investments), its largest investment to date in the region. Ontario Teachers’ Pension Plan Board (Ontario Teachers’), Luxor Capital and Sumeru Ventures as well as existing backers Sofina Group and Baillie Gifford also participated in the round."
+   },
+   {
+    "field": "investors",
+    "value": "Sumeru Ventures",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "The round — a Series J — was led by Canada Pension Plan Investment Board (CPP Investments), its largest investment to date in the region. Ontario Teachers’ Pension Plan Board (Ontario Teachers’), Luxor Capital and Sumeru Ventures as well as existing backers Sofina Group and Baillie Gifford also participated in the round."
+   },
+   {
+    "field": "investors",
+    "value": "Sofina Group",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "The round — a Series J — was led by Canada Pension Plan Investment Board (CPP Investments), its largest investment to date in the region. Ontario Teachers’ Pension Plan Board (Ontario Teachers’), Luxor Capital and Sumeru Ventures as well as existing backers Sofina Group and Baillie Gifford also participated in the round."
+   },
+   {
+    "field": "investors",
+    "value": "Baillie Gifford",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "The round — a Series J — was led by Canada Pension Plan Investment Board (CPP Investments), its largest investment to date in the region. Ontario Teachers’ Pension Plan Board (Ontario Teachers’), Luxor Capital and Sumeru Ventures as well as existing backers Sofina Group and Baillie Gifford also participated in the round."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "News aggregator app in 15 languages",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "News aggregator app Dailyhunt, which operates in 15 languages and has a creator ecosystem of over 100,000 content partners, has over 350 million users, whereas the startup’s recently launched app PublicVibe now serves over 5 million monthly active users."
+   },
+   {
+    "field": "customers",
+    "value": "Over 350 million users",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "News aggregator app Dailyhunt, which operates in 15 languages and has a creator ecosystem of over 100,000 content partners, has over 350 million users, whereas the startup’s recently launched app PublicVibe now serves over 5 million monthly active users."
+   },
+   {
+    "field": "founders",
+    "value": "Umang Bedi",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "Umang Bedi, co-founder of VerSe Innovation, told TechCrunch in an interview that the startup had to build its own adtech business to make more economic sense for all its stakeholders including the company’s growing universe of creators."
+   },
+   {
+    "field": "founders",
+    "value": "Virendra Gupta",
+    "source_name": "TechCrunch",
+    "source_url": "https://techcrunch.com/2022/04/05/dailyhunt-and-josh-apps-parent-firm-raises-805-million-at-5-billion-valuation/",
+    "published": "2022-04-05",
+    "retrieved": "2026-12-30",
+    "quote": "VerSe plans to continue to focus on serving users in the home market of India, saying there’s an ample opportunity left in the country, and deploy the new capital to broaden its AI and ML capabilities to make its apps more engaging to users, Virendra Gupta, co-founder of VerSe, said."
+   }
+  ],
+  "cuemath": [
+   {
+    "field": "funding_round",
+    "value": "Series C, USD 40 million",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20210203005926/en/Online-Math-Learning-Platform-Cuemath-Raises-USD-40-Million-in-Series-C-Round",
+    "published": "2021-02-03",
+    "retrieved": "2026-12-30",
+    "quote": "Online Math Learning Platform Cuemath Raises USD 40 Million in Series C Round"
+   },
+   {
+    "field": "investors",
+    "value": "Lightstone Aspada",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20210203005926/en/Online-Math-Learning-Platform-Cuemath-Raises-USD-40-Million-in-Series-C-Round",
+    "published": "2021-02-03",
+    "retrieved": "2026-12-30",
+    "quote": "The USD 40 million round was led by Lightstone Aspada and Alpha Wave Incubation and saw participation from existing investors Sequoia Capital India, CapitalG (formerly Google Capital) and Manta Ray."
+   },
+   {
+    "field": "investors",
+    "value": "Alpha Wave Incubation",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20210203005926/en/Online-Math-Learning-Platform-Cuemath-Raises-USD-40-Million-in-Series-C-Round",
+    "published": "2021-02-03",
+    "retrieved": "2026-12-30",
+    "quote": "The USD 40 million round was led by Lightstone Aspada and Alpha Wave Incubation and saw participation from existing investors Sequoia Capital India, CapitalG (formerly Google Capital) and Manta Ray."
+   },
+   {
+    "field": "investors",
+    "value": "Sequoia Capital India",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20210203005926/en/Online-Math-Learning-Platform-Cuemath-Raises-USD-40-Million-in-Series-C-Round",
+    "published": "2021-02-03",
+    "retrieved": "2026-12-30",
+    "quote": "The USD 40 million round was led by Lightstone Aspada and Alpha Wave Incubation and saw participation from existing investors Sequoia Capital India, CapitalG (formerly Google Capital) and Manta Ray."
+   },
+   {
+    "field": "investors",
+    "value": "CapitalG",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20210203005926/en/Online-Math-Learning-Platform-Cuemath-Raises-USD-40-Million-in-Series-C-Round",
+    "published": "2021-02-03",
+    "retrieved": "2026-12-30",
+    "quote": "The USD 40 million round was led by Lightstone Aspada and Alpha Wave Incubation and saw participation from existing investors Sequoia Capital India, CapitalG (formerly Google Capital) and Manta Ray."
+   },
+   {
+    "field": "investors",
+    "value": "Manta Ray",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20210203005926/en/Online-Math-Learning-Platform-Cuemath-Raises-USD-40-Million-in-Series-C-Round",
+    "published": "2021-02-03",
+    "retrieved": "2026-12-30",
+    "quote": "The USD 40 million round was led by Lightstone Aspada and Alpha Wave Incubation and saw participation from existing investors Sequoia Capital India, CapitalG (formerly Google Capital) and Manta Ray."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Math classes in small digital classrooms (up to 6 students)",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20210203005926/en/Online-Math-Learning-Platform-Cuemath-Raises-USD-40-Million-in-Series-C-Round",
+    "published": "2021-02-03",
+    "retrieved": "2026-12-30",
+    "quote": "Students are given personal attention by a Cuemath-trained Math expert based in India, with real-time intervention in a one to few (maximum of 6 students in a class) digital classroom."
+   },
+   {
+    "field": "customers",
+    "value": "Close to 60,000 students from 10 countries",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20210203005926/en/Online-Math-Learning-Platform-Cuemath-Raises-USD-40-Million-in-Series-C-Round",
+    "published": "2021-02-03",
+    "retrieved": "2026-12-30",
+    "quote": "Currently, close to 60,000 students from across 10 countries spend an average of five hours on the platform each month."
+   },
+   {
+    "field": "founders",
+    "value": "Manan Khurma",
+    "source_name": "Business Wire",
+    "source_url": "https://www.businesswire.com/news/home/20210203005926/en/Online-Math-Learning-Platform-Cuemath-Raises-USD-40-Million-in-Series-C-Round",
+    "published": "2021-02-03",
+    "retrieved": "2026-12-30",
+    "quote": "Cuemath is founded by Manan Khurma, who has personally taught Math to over 10,000 students, “Globally, education is undergoing a massive transformation, driven by digital formats allowing students to leverage best practices from anywhere in the world."
+   }
+  ],
+  "apna": [
+   {
+    "field": "funding_round",
+    "value": "Series C $100 million · Tiger Global Management",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "Professional networking platform for blue and grey collar workers Apna said it has scooped up $100 million in its Series C round led by existing investor Tiger Global Management at a valuation of $1.1 billion, making it one of the fastest startups to achieve the coveted unicorn status."
+   },
+   {
+    "field": "investors",
+    "value": "Tiger Global Management",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "Professional networking platform for blue and grey collar workers Apna said it has scooped up $100 million in its Series C round led by existing investor Tiger Global Management at a valuation of $1.1 billion, making it one of the fastest startups to achieve the coveted unicorn status."
+   },
+   {
+    "field": "investors",
+    "value": "Insight Partners",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "This financing round comes three months after the company had raised $70 million in its Series B fundraise in June, co-led by Insight Partners and Tiger Global."
+   },
+   {
+    "field": "what_it_sells",
+    "value": "Professional networking platform for blue and grey collar workers",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "Professional networking platform for blue and grey collar workers Apna said it has scooped up $100 million in its Series C round led by existing investor Tiger Global Management at a valuation of $1.1 billion, making it one of the fastest startups to achieve the coveted unicorn status."
+   },
+   {
+    "field": "founders",
+    "value": "Nirmit Parikh",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "According to Apna’s founder and CEO Nirmit Parikh, the startup will use the funds to expand its platform across India."
+   },
+   {
+    "field": "founded",
+    "value": "2019",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "The fundraise also made Apna, founded in December 2019, one of the fastest to become a unicorn."
+   },
+   {
+    "field": "named_customers",
+    "value": "Zomato",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "The list includes Zomato, Burger King, Bharti-AXA, Delhivery, Teamlease, G4S Global, Swiggy, Shadowfax and 1mg among others."
+   },
+   {
+    "field": "named_customers",
+    "value": "Burger King",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "The list includes Zomato, Burger King, Bharti-AXA, Delhivery, Teamlease, G4S Global, Swiggy, Shadowfax and 1mg among others."
+   },
+   {
+    "field": "named_customers",
+    "value": "Delhivery",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "The list includes Zomato, Burger King, Bharti-AXA, Delhivery, Teamlease, G4S Global, Swiggy, Shadowfax and 1mg among others."
+   },
+   {
+    "field": "named_customers",
+    "value": "Teamlease",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "The list includes Zomato, Burger King, Bharti-AXA, Delhivery, Teamlease, G4S Global, Swiggy, Shadowfax and 1mg among others."
+   },
+   {
+    "field": "named_customers",
+    "value": "Swiggy",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "The list includes Zomato, Burger King, Bharti-AXA, Delhivery, Teamlease, G4S Global, Swiggy, Shadowfax and 1mg among others."
+   },
+   {
+    "field": "named_customers",
+    "value": "Shadowfax",
+    "source_name": "Entrackr",
+    "source_url": "https://entrackr.com/2021/09/apna-raises-100-mn-led-by-tiger-global-to-become-unicorn/",
+    "published": "2021-09-16",
+    "retrieved": "2026-12-30",
+    "quote": "The list includes Zomato, Burger King, Bharti-AXA, Delhivery, Teamlease, G4S Global, Swiggy, Shadowfax and 1mg among others."
+   }
   ]
  }
 }
